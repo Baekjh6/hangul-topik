@@ -103,6 +103,7 @@ async function boot() {
   setUi(D.ui);
   setLang(store.get().settings.lang);
   tts.setRate(store.get().settings.rate);
+  tts.setVoice(store.get().settings.voice);
   let ttsState = tts.status();
   tts.initTts((s) => {
     // 음성 목록이 늦게 도착해 상태가 바뀌면 안내 문구를 고치기 위해 다시 그린다(시험 중에는 그대로 둔다).

@@ -47,6 +47,7 @@ export function importInput({ onDone } = {}) {
     store.applyImport(incoming, mode);
     setLang(store.get().settings.lang);
     tts.setRate(store.get().settings.rate);
+    tts.setVoice(store.get().settings.voice);
     toast(ko('set.import.ok'), sub('set.import.ok'));
     if (onDone) onDone();
     else rerender();

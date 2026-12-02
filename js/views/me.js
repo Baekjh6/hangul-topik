@@ -4,7 +4,7 @@ import { bi, ko, sub, LANGS, LANG_NAMES, NEEDS_REVIEW, setLang, getLang } from '
 import * as store from '../store.js';
 import * as tts from '../tts.js';
 import { D, getUnit, isListening } from '../data.js';
-import { pageHead, trEl, sayBtn, questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer } from '../components.js';
+import { pageHead, trEl, sayBtn, questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer, ttsNoneKey } from '../components.js';
 import { rerender } from '../bus.js';
 import { exportFile, importInput } from '../backup.js';
 import { historyList } from './topik.js';
@@ -107,6 +107,33 @@ function wrongTab() {
   );
 }
 
+// 음성 고르기: 기기에 한국어 음성이 둘 이상 있을 때 고를 수 있다. 누르면 그 음성으로 한 문장을 읽어 준다.
+function voiceSection(st, setting) {
+  const list = tts.koreanVoices();
+  if (!list.length) return null;
+  const picked = list.some((v) => v.name === st.settings.voice) ? st.settings.voice : '';
+  const choose = (name) => {
+    tts.setVoice(name);
+    setting((s) => (s.settings.voice = name));
+    tts.speak('안녕하세요. 만나서 반갑습니다.');
+  };
+  const item = (name, label) =>
+    h(
+      'button',
+      { type: 'button', class: 'country' + (picked === name ? ' on' : ''), 'aria-pressed': picked === name ? 'true' : 'false', onclick: () => choose(name) },
+      h('span', { class: 'country-local' }, label),
+    );
+  return h(
+    'section',
+    null,
+    h('h2', null, bi('set.voice')),
+    list.length > 1
+      ? h('div', { class: 'lang-grid voice-grid' }, item('', bi('set.voice.auto')), list.map((v) => item(v.name, v.name)))
+      : h('p', { class: 'desc' }, list[0].name),
+    h('p', { class: 'note' }, bi('set.voice.tip')),
+  );
+}
+
 function settingsTab() {
   const st = store.get();
   const fileInput = importInput();
@@ -151,6 +178,7 @@ function settingsTab() {
         bi('set.hideTr'),
       ),
     ),
+    voiceSection(st, setting),
     h(
       'section',
       null,
@@ -176,13 +204,23 @@ function settingsTab() {
           ),
         ),
       ),
-      h('button', { class: 'btn', type: 'button', onclick: () => tts.speak('안녕하세요. 한국어 음성을 시험합니다.') || toast(ko('tts.none.title'), sub('tts.none.title')) }, icon('sound'), bi('set.testVoice')),
+      h('button', { class: 'btn', type: 'button', onclick: () => tts.speak('안녕하세요. 만나서 반갑습니다.') || toast(ko(ttsNoneKey()), sub(ttsNoneKey())) }, icon('sound'), bi('set.testVoice')),
+      // 소리가 안 날 때 까닭을 알 수 있게 기기가 알려 준 값을 그대로 보여 준다.
+      h('p', { class: 'note' }, tts.why() === 'api' ? bi('tts.inapp.title') : bi('set.voiceInfo', tts.info())),
     ),
-    h('section', null, h('h2', null, bi('set.profile')), h('a', { class: 'btn', href: '#/start' }, `${st.profile.name}, ${st.profile.partner}`)),
+    h(
+      'section',
+      null,
+      h('h2', null, bi('set.profile')),
+      h('p', { class: 'desc' }, [st.profile.name, st.profile.nameKo, st.profile.partner, st.profile.partnerKo].filter(Boolean).join(', ')),
+      // 나라, 이름, 대화 상대, 나이를 처음 화면에서 다시 정한다. 기록은 그대로 남는다.
+      h('a', { class: 'btn', href: '#/start' }, bi('set.profile.go')),
+    ),
     h(
       'section',
       null,
       h('h2', null, bi('set.export')),
+      h('p', { class: 'desc' }, bi('set.where')),
       h('p', { class: 'desc' }, bi('set.export.d')),
       h(
         'div',

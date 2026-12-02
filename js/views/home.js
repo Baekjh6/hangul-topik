@@ -1,14 +1,57 @@
 // 홈: 인사와 메뉴.
-import { h } from '../ui.js';
+import { h, toast } from '../ui.js';
 import { bi, ko, sub } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
 import { values } from '../personalize.js';
 import { gridWord } from '../components.js';
 
+// 소리를 낼 수 없을 때의 안내. 까닭에 따라 문구가 다르다(tts.why).
 export function ttsBanner() {
-  if (tts.status() !== 'none') return null;
-  return h('div', { class: 'banner warn', role: 'note' }, h('strong', null, bi('tts.none.title')), h('p', null, bi('tts.none.body')));
+  const why = tts.why();
+  if (!why) return null;
+  if (why === 'voice') return h('div', { class: 'banner warn', role: 'note' }, h('strong', null, bi('tts.none.title')), h('p', null, bi('tts.none.body')));
+
+  // 다른 앱 안에서 열린 화면: Chrome으로 여는 단추와 주소 복사 단추를 준다.
+  const url = location.origin + location.pathname;
+  const ua = navigator.userAgent || '';
+  let open = '';
+  if (/KAKAOTALK/i.test(ua)) open = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  else if (/Android/i.test(ua))
+    open = `intent://${location.host}${location.pathname}#Intent;scheme=${location.protocol.replace(':', '')};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+  const copy = async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    } catch {
+      const box = h('textarea', { readonly: true, class: 'offscreen' });
+      box.value = url;
+      document.body.append(box);
+      box.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      box.remove();
+    }
+    // 복사가 안 되는 화면에서는 주소를 그대로 보여 준다.
+    if (ok) toast(ko('tts.inapp.copied'), sub('tts.inapp.copied'));
+    else toast(url);
+  };
+  return h(
+    'div',
+    { class: 'banner warn', role: 'note' },
+    h('strong', null, bi('tts.inapp.title')),
+    h('p', null, bi('tts.inapp.body')),
+    h(
+      'div',
+      { class: 'btn-row banner-actions' },
+      open ? h('a', { class: 'btn primary', href: open }, bi('tts.inapp.open')) : null,
+      h('button', { class: 'btn', type: 'button', onclick: copy }, bi('tts.inapp.copy')),
+    ),
+  );
 }
 
 function tile(href, titleKey, descKey, opts = {}) {
@@ -46,6 +89,8 @@ export function home() {
         { class: 'hero-text' },
         h('h1', null, ko('home.hello', { name: v.learner })),
         h('p', { class: 'hero-sub' }, sub('home.hello', { name: st.profile.name })),
+        // 처음 입력 화면으로 돌아가는 길
+        h('a', { class: 'hero-edit', href: '#/start' }, bi('set.profile')),
       ),
     ),
     ttsBanner(),

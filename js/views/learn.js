@@ -6,6 +6,7 @@ import * as tts from '../tts.js';
 import { D, findLessonUnit } from '../data.js';
 import { pageHead, trEl, pairBlock, sayBtn, koNodes, koPlain, questionHead, passageEl, optionsEl, explainEl, recordAnswer } from '../components.js';
 import { values } from '../personalize.js';
+import { ttsBanner } from './home.js';
 
 const titleBi = (T) => h('span', { class: 'bi' }, h('span', { class: 'bi-ko' }, T.ko), h('span', { class: 'bi-sub' }, pick(T)));
 
@@ -211,6 +212,7 @@ export function unitView(id) {
     { class: 'page unit' },
     pageHead(titleBi(unit.title), '#/level/' + levelId),
     h('p', { class: 'goal' }, h('span', { class: 'goal-label' }, ko('unit.goal')), h('span', null, unit.goal.ko), trEl(unit.goal)),
+    ttsBanner(),
     h('div', { class: 'unit-grid' }, h('div', null, vocab, grammar), h('div', null, dialogue, quiz)),
     pager,
   );

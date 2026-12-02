@@ -552,6 +552,37 @@ mark.hl {
   background: #fff6cf;
   border: 1.5px solid #c79a00;
 }
+/* 음성 이름은 길어서 한 줄에 하나씩 */
+.voice-grid {
+  grid-template-columns: 1fr;
+}
+.voice-grid .country {
+  min-height: 3rem;
+}
+.voice-grid .country-local {
+  font-size: 1rem;
+}
+.hero-edit {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--indigo);
+  text-decoration: underline;
+}
+.hero-edit .bi-sub {
+  font-weight: 400;
+}
+.banner-actions {
+  margin-top: 0.6rem;
+}
+/* 주소 복사에 잠깐 쓰는 칸: 화면 밖에 둔다 */
+.offscreen {
+  position: fixed;
+  left: -200vw;
+  top: 0;
+  opacity: 0;
+}
 .banner.go {
   background: var(--seal);
   color: #fff;

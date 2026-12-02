@@ -7,7 +7,7 @@ function blank() {
   return {
     v: VERSION,
     profile: null, // {country, countryText, name, nameKo, rel, partner, partnerKo, age}
-    settings: { lang: 'en', hideTr: false, rate: 0.9, examMode: 'full' },
+    settings: { lang: 'en', hideTr: false, rate: 0.9, examMode: 'full', voice: '' }, // voice: 고른 음성 이름('' = 자동)
     progress: {}, // 학습 항목 id → {done, score, total, at}
     exams: [], // 시험 기록
     wrong: {}, // 문제 id → {unitId, qi, src, chosen, count, at, solved}

@@ -68,7 +68,7 @@ export function hangulStep(id) {
         step.items.map((it) =>
           h(
             'button',
-            { type: 'button', class: 'letter', onclick: () => tts.speak(it.say) },
+            { type: 'button', class: 'letter', onclick: () => tts.speak(it.say, { slow: true }) },
             h('span', { class: 'cell big' }, it.ch),
             h('span', { class: 'letter-rom' }, '[' + it.rom + ']'),
           ),
@@ -100,7 +100,7 @@ export function hangulStep(id) {
       if (!queue.length) queue = shuffle(step.items);
       return queue.pop();
     };
-    const say = () => tts.speak(target.say);
+    const say = () => tts.speak(target.say, { slow: true });
 
     function ask() {
       answered = false;

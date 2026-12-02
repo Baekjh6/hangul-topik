@@ -24,6 +24,11 @@ export function trEl(T, cls = '') {
   return text ? h('span', { class: 'tr ' + cls, lang: getLang() }, text) : null;
 }
 
+// 소리를 낼 수 없을 때 쓰는 문구: 읽어 주는 기능이 없는 화면인지, 한국어 음성이 없는 기기인지에 따라 다르다.
+export function ttsNoneKey() {
+  return tts.why() === 'api' ? 'tts.inapp.title' : 'tts.none.title';
+}
+
 export function sayBtn(text, s = 'N', label) {
   return h(
     'button',
@@ -33,7 +38,7 @@ export function sayBtn(text, s = 'N', label) {
       'aria-label': '듣기',
       onclick: (e) => {
         e.stopPropagation();
-        if (!tts.speak(koPlain(text), { s })) toast(ko('tts.none.title'), sub('tts.none.title'));
+        if (!tts.speak(koPlain(text), { s })) toast(ko(ttsNoneKey()), sub(ttsNoneKey()));
       },
     },
     icon('sound'),
@@ -99,7 +104,7 @@ export function listenEl(unit, { limit = Infinity, used = 0, onPlay } = {}) {
     return h(
       'div',
       { class: 'listen none' },
-      h('p', { class: 'note' }, bi('tts.none.title')),
+      h('p', { class: 'note' }, bi(ttsNoneKey())),
       h('div', { class: 'script' }, unit.script.map((l) => h('p', { class: 'script-line' }, h('b', null, WHO[l.s] || ''), ' ', l.t))),
     );
   }

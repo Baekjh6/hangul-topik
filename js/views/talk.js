@@ -6,6 +6,7 @@ import * as tts from '../tts.js';
 import { D } from '../data.js';
 import { pageHead, trEl, pairBlock, koNodes, koPlain, wordChip } from '../components.js';
 import { values } from '../personalize.js';
+import { ttsBanner } from './home.js';
 
 function ordered() {
   const rel = store.get().profile.rel;
@@ -20,6 +21,7 @@ export function talkList() {
     'div',
     { class: 'page' },
     pageHead(bi('talk.title')),
+    ttsBanner(),
     h('p', { class: 'lead' }, h('span', { class: 'bi' }, h('span', { class: 'bi-ko' }, ko('home.talk.d', { partner: names.partner })), h('span', { class: 'bi-sub' }, sub('home.talk.d', { partner: st.profile.partner })))),
     h(
       'ul',
@@ -79,6 +81,7 @@ export function talkView(id) {
     { class: 'page talk' },
     pageHead(h('span', { class: 'bi' }, h('span', { class: 'bi-ko' }, koNodes(d.title.ko)), h('span', { class: 'bi-sub' }, pick(d.title))), '#/talk'),
     h('p', { class: 'desc' }, h('span', null, koNodes(d.situation.ko)), trEl(d.situation)),
+    ttsBanner(),
     h('button', { class: 'btn', type: 'button', onclick: playAll }, icon('play'), bi('talk.playAll')),
     h('div', { class: 'chat' }, bubbles),
     d.vocab && d.vocab.length ? h('div', { class: 'chips' }, d.vocab.map(wordChip)) : null,
