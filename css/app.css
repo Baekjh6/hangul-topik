@@ -805,6 +805,31 @@ mark.hl {
   margin-left: auto;
   margin-right: auto;
 }
+/* 낱말이 들어가는 칸(이어 읽기): 두 칸씩, 칸은 낱말 길이에 맞게 */
+.letters.words,
+.letters.quiz.words {
+  grid-template-columns: repeat(2, 1fr);
+}
+.letters.quiz.words {
+  max-width: 24rem;
+}
+.letter.wide {
+  align-items: stretch;
+  text-align: center;
+}
+.letter.wide .cell.big {
+  aspect-ratio: auto;
+  min-height: 4.2rem;
+  padding: 0.4rem;
+  font-size: clamp(1.5rem, 7vw, 2.1rem);
+}
+/* 문장 걸음의 한 줄 */
+.pair.phrase {
+  padding: 0.6rem 0.75rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r);
+}
 .letter {
   display: flex;
   flex-direction: column;

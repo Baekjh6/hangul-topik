@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { particleProblems } from '../js/personalize.js';
-import { setProblems } from '../tools/bank-rules.mjs';
+import { setProblems, scriptProblems } from '../tools/bank-rules.mjs';
 import { lessonSetProblems } from '../tools/lesson-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -192,10 +192,24 @@ test('한글 기초: 글자와 듣고 고르기에 필요한 값', () => {
     isT(s.title, s.id + ' 제목');
     if (s.soon) continue;
     isT(s.desc, s.id + ' 설명');
+    assert.deepEqual(scriptProblems(s.desc), [], s.id + ' 설명: 번역 칸의 글자');
     assert.ok(s.items.length >= 4, s.id + ': 보기 4개를 만들려면 글자가 4개 이상');
+    if (s.kind === 'phrases') {
+      // 문장 걸음: 소리를 듣고 뜻을 고르므로 문장도 번역도 서로 달라야 한다.
+      for (const it of s.items) {
+        isT(it, `${s.id} 문장 ${it.ko}`);
+        assert.deepEqual(scriptProblems(it), [], `${s.id} 문장 ${it.ko}: 번역 칸의 글자`);
+        assert.ok(!/[0-9A-Za-z]/.test(it.ko),`${s.id} 문장 ${it.ko}: 소리 내어 읽는 문장에 숫자나 로마자를 쓰지 않음`);
+      }
+      for (const l of LANGS) assert.equal(new Set(s.items.map((i) => i[l])).size, s.items.length, `${s.id}: ${l} 문장이 겹침`);
+      continue;
+    }
     assert.equal(new Set(s.items.map((i) => i.ch)).size, s.items.length, s.id + ': 글자 중복');
     for (const it of s.items) assert.ok(it.ch && it.say && it.rom, s.id + ': 글자 값');
-    for (const w of s.words || []) isT(w, `${s.id} 낱말 ${w.ko}`);
+    for (const w of s.words || []) {
+      isT(w, `${s.id} 낱말 ${w.ko}`);
+      assert.deepEqual(scriptProblems(w), [], `${s.id} 낱말 ${w.ko}: 번역 칸의 글자`);
+    }
   }
 });
 
