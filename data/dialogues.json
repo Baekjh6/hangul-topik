@@ -136,5 +136,431 @@
       {"ko": "약", "vi": "thuốc", "th": "ยา", "my": "ဆေး", "lo": "ຢາ", "en": "medicine"},
       {"ko": "병원", "vi": "bệnh viện", "th": "โรงพยาบาล", "my": "ဆေးရုံ", "lo": "ໂຮງໝໍ", "en": "hospital"}
     ]
+  },
+  {
+    "id": "d-07",
+    "rel": "husband",
+    "title": {"ko": "저녁 메뉴 정하기", "vi": "Chọn món cho bữa tối", "th": "เลือกเมนูอาหารเย็น", "my": "ညစာအတွက် ဟင်းလျာ ရွေးခြင်း", "lo": "ເລືອກເມນູເຂົ້າແລງ", "en": "Deciding What to Have for Dinner"},
+    "situation": {"ko": "저녁에 무엇을 먹을지 남편과 정하고 같이 요리해요.", "vi": "Bạn cùng chồng quyết định tối nay ăn gì rồi cùng nhau nấu ăn.", "th": "ตกลงกับสามีว่าเย็นนี้จะกินอะไร แล้วทำอาหารด้วยกัน", "my": "ညစာ ဘာစားမလဲဆိုတာ ခင်ပွန်းနဲ့ ဆုံးဖြတ်ပြီး အတူတူ ချက်ပြုတ်ပါတယ်။", "lo": "ຕົກລົງກັບຜົວວ່າແລງນີ້ຈະກິນຫຍັງ ແລ້ວແຕ່ງກິນນຳກັນ.", "en": "You and your husband decide what to eat for dinner and cook together."},
+    "lines": [
+      {"s": "partner", "t": {"ko": "{learner} 씨, 오늘 저녁에 뭐 먹고 싶어요?", "vi": "{learner} ơi, tối nay em muốn ăn gì?", "th": "คุณ {learner} เย็นนี้อยากกินอะไร", "my": "{learner}၊ ဒီည ဘာစားချင်လဲ။", "lo": "{learner}, ແລງນີ້ຢາກກິນຫຍັງ?", "en": "{learner}, what do you want to eat for dinner tonight?"}},
+      {"s": "learner", "t": {"ko": "저는 김치찌개를 먹고 싶어요. {partner} 씨는요?", "vi": "Em muốn ăn canh kim chi. Còn anh {partner} thì sao?", "th": "ฉันอยากกินซุปกิมจิ แล้วคุณ {partner} ล่ะ", "my": "ကင်မ်ချီဟင်းရည် စားချင်ပါတယ်။ {partner}ကော။", "lo": "ຂ້ອຍຢາກກິນແກງກິມຈິ. ແລ້ວ {partner} ເດ?", "en": "I want to eat kimchi stew. How about you, {partner}?"}},
+      {"s": "partner", "t": {"ko": "저도 좋아요. 집에 김치가 있어요?", "vi": "Anh cũng thích. Ở nhà có kim chi không em?", "th": "ดีเหมือนกัน ที่บ้านมีกิมจิไหม", "my": "ကျွန်တော်လည်း ကြိုက်တယ်။ အိမ်မှာ ကင်မ်ချီ ရှိလား။", "lo": "ຂ້ອຍກໍມັກ. ຢູ່ເຮືອນມີກິມຈິບໍ?", "en": "That sounds good to me too. Do we have kimchi at home?"}},
+      {"s": "learner", "t": {"ko": "네, 김치는 있어요. 그런데 두부가 없어요.", "vi": "Dạ, kim chi thì có. Nhưng không có đậu phụ.", "th": "ใช่ กิมจิมี แต่ไม่มีเต้าหู้", "my": "ဟုတ်ကဲ့၊ ကင်မ်ချီတော့ ရှိပါတယ်။ ဒါပေမဲ့ တို့ဟူး မရှိဘူး။", "lo": "ເຈົ້າ, ກິມຈິມີຢູ່. ແຕ່ບໍ່ມີເຕົ້າຫູ້.", "en": "Yes, we have kimchi. But we don't have tofu."}},
+      {"s": "partner", "t": {"ko": "괜찮아요. 돼지고기가 있으니까 고기를 많이 넣어요.", "vi": "Không sao. Có thịt lợn nên mình cho nhiều thịt vào nhé.", "th": "ไม่เป็นไร มีเนื้อหมูอยู่ งั้นใส่เนื้อเยอะ ๆ นะ", "my": "ရပါတယ်။ ဝက်သား ရှိလို့ အသား များများ ထည့်ရအောင်။", "lo": "ບໍ່ເປັນຫຍັງ. ມີຊີ້ນໝູຢູ່ ຄັນຊັ້ນໃສ່ຊີ້ນຫຼາຍໆເດີ.", "en": "That's okay. We have pork, so let's put in a lot of meat."}},
+      {"s": "learner", "t": {"ko": "좋아요. 그럼 제가 김치찌개를 만들게요.", "vi": "Được ạ. Vậy em sẽ nấu canh kim chi.", "th": "ดีเลย งั้นฉันจะทำซุปกิมจิเอง", "my": "ကောင်းပြီ။ ဒါဆို ကင်မ်ချီဟင်းရည်ကို ကျွန်မ ချက်မယ်။", "lo": "ດີ. ຄັນຊັ້ນຂ້ອຍຈະເຮັດແກງກິມຈິເອງ.", "en": "Good. Then I'll make the kimchi stew."}},
+      {"s": "partner", "t": {"ko": "제가 도와줄게요. 밥은 제가 할게요.", "vi": "Anh sẽ giúp em. Cơm thì để anh nấu.", "th": "เดี๋ยวช่วยนะ ข้าวเดี๋ยวหุงให้เอง", "my": "ကျွန်တော် ကူပေးမယ်။ ထမင်းကိုတော့ ကျွန်တော် ချက်မယ်။", "lo": "ຂ້ອຍຈະຊ່ວຍ. ສ່ວນເຂົ້າ ຂ້ອຍຈະຫຸງເອງ.", "en": "I'll help you. I'll cook the rice."}},
+      {"s": "learner", "t": {"ko": "고마워요, {partner} 씨. 같이 맛있게 만들어요.", "vi": "Cảm ơn anh {partner}. Mình cùng nấu thật ngon nhé.", "th": "ขอบคุณนะ คุณ {partner} มาทำให้อร่อยด้วยกันนะ", "my": "ကျေးဇူးပါ၊ {partner}။ အတူတူ အရသာရှိအောင် ချက်ရအောင်။", "lo": "ຂອບໃຈ, {partner}. ມາເຮັດໃຫ້ແຊບນຳກັນເດີ.", "en": "Thank you, {partner}. Let's make it delicious together."}}
+    ],
+    "vocab": [
+      {"ko": "김치찌개", "vi": "canh kim chi", "th": "ซุปกิมจิ", "my": "ကင်မ်ချီဟင်းရည်", "lo": "ແກງກິມຈິ", "en": "kimchi stew"},
+      {"ko": "두부", "vi": "đậu phụ", "th": "เต้าหู้", "my": "တို့ဟူး", "lo": "ເຕົ້າຫູ້", "en": "tofu"},
+      {"ko": "돼지고기", "vi": "thịt lợn", "th": "เนื้อหมู", "my": "ဝက်သား", "lo": "ຊີ້ນໝູ", "en": "pork"},
+      {"ko": "만들다", "vi": "làm, nấu (món ăn)", "th": "ทำ", "my": "လုပ်တယ်၊ ချက်တယ်", "lo": "ເຮັດ", "en": "to make"},
+      {"ko": "도와주다", "vi": "giúp, giúp đỡ", "th": "ช่วย", "my": "ကူညီပေးတယ်", "lo": "ຊ່ວຍ", "en": "to help"}
+    ]
+  },
+  {
+    "id": "d-08",
+    "rel": "husband",
+    "title": {"ko": "부모님 댁에 가는 날", "vi": "Ngày đến thăm nhà bố mẹ chồng", "th": "วันไปบ้านพ่อแม่สามี", "my": "ခင်ပွန်းရဲ့ မိဘအိမ် သွားတဲ့နေ့", "lo": "ມື້ໄປເຮືອນພໍ່ແມ່ຜົວ", "en": "The Day You Visit His Parents"},
+    "situation": {"ko": "주말에 남편의 부모님 댁에 가요. 무엇을 가져갈지, 몇 시에 출발할지 이야기해요.", "vi": "Cuối tuần bạn đến nhà bố mẹ chồng. Hai vợ chồng bàn xem mang gì đi và mấy giờ xuất phát.", "th": "สุดสัปดาห์จะไปบ้านพ่อแม่ของสามี คุยกันว่าจะเอาอะไรไปและจะออกเดินทางกี่โมง", "my": "ပိတ်ရက်မှာ ခင်ပွန်းရဲ့ မိဘအိမ်ကို သွားပါမယ်။ ဘာယူသွားမလဲ၊ ဘယ်နှနာရီ ထွက်မလဲဆိုတာ ပြောပါတယ်။", "lo": "ທ້າຍອາທິດຈະໄປເຮືອນພໍ່ແມ່ຂອງຜົວ. ລົມກັນວ່າຈະເອົາຫຍັງໄປ ແລະ ຈະອອກເດີນທາງຈັກໂມງ.", "en": "On the weekend you visit your husband's parents. You talk about what to bring and what time to leave."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "{partner} 씨, 토요일에 부모님 댁에 가지요? 뭘 가져갈까요?", "vi": "Anh {partner}, thứ Bảy mình về nhà bố mẹ phải không anh? Mình mang gì đi nhỉ?", "th": "คุณ {partner} วันเสาร์เราจะไปบ้านคุณพ่อคุณแม่ใช่ไหม จะเอาอะไรไปดี", "my": "{partner}၊ စနေနေ့ မိဘအိမ် သွားမှာနော်။ ဘာယူသွားရမလဲ။", "lo": "{partner}, ວັນເສົາເຮົາຈະໄປເຮືອນພໍ່ແມ່ແມ່ນບໍ? ຈະເອົາຫຍັງໄປດີ?", "en": "{partner}, we're going to your parents' house on Saturday, right? What shall we bring?"}},
+      {"s": "partner", "t": {"ko": "과일을 사 가요. 어머니께서 포도를 좋아하세요.", "vi": "Mình mua hoa quả mang đi nhé. Mẹ thích nho.", "th": "ซื้อผลไม้ไปกันนะ คุณแม่ชอบองุ่น", "my": "သစ်သီး ဝယ်သွားရအောင်။ အမေက စပျစ်သီး ကြိုက်တယ်။", "lo": "ຊື້ໝາກໄມ້ໄປເດີ. ແມ່ມັກໝາກອະງຸ່ນ.", "en": "Let's buy some fruit to take. My mother likes grapes."}},
+      {"s": "learner", "t": {"ko": "그럼 포도를 사요. 아버님은 뭘 좋아하세요?", "vi": "Vậy mình mua nho nhé. Còn bố thì thích gì hả anh?", "th": "งั้นซื้อองุ่นนะ แล้วคุณพ่อชอบอะไร", "my": "ဒါဆို စပျစ်သီး ဝယ်ရအောင်။ အဖေကော ဘာကြိုက်လဲ။", "lo": "ຄັນຊັ້ນຊື້ໝາກອະງຸ່ນເດີ. ແລ້ວພໍ່ມັກຫຍັງ?", "en": "Then let's buy grapes. What does your father like?"}},
+      {"s": "partner", "t": {"ko": "아버지께서는 빵을 좋아하세요. 빵도 조금 사 가요.", "vi": "Bố thì thích bánh mì. Mình mua thêm ít bánh mì mang đi nhé.", "th": "คุณพ่อชอบขนมปัง ซื้อขนมปังไปด้วยนิดหน่อยนะ", "my": "အဖေကတော့ ပေါင်မုန့် ကြိုက်တယ်။ ပေါင်မုန့်လည်း နည်းနည်း ဝယ်သွားရအောင်။", "lo": "ພໍ່ມັກເຂົ້າຈີ່. ຊື້ເຂົ້າຈີ່ໄປນຳໜ້ອຍໜຶ່ງເດີ.", "en": "My father likes bread. Let's take some bread too."}},
+      {"s": "learner", "t": {"ko": "네, 좋아요. 몇 시에 출발해요?", "vi": "Dạ, được ạ. Mấy giờ mình xuất phát?", "th": "ได้ ดีเลย จะออกเดินทางกี่โมง", "my": "ဟုတ်ကဲ့၊ ကောင်းပါတယ်။ ဘယ်နှနာရီ ထွက်မလဲ။", "lo": "ເຈົ້າ, ດີ. ຈະອອກເດີນທາງຈັກໂມງ?", "en": "Okay, good. What time do we leave?"}},
+      {"s": "partner", "t": {"ko": "아침 열 시에 출발해요. 부모님하고 같이 점심을 먹을 거예요.", "vi": "Mười giờ sáng mình xuất phát. Mình sẽ ăn trưa cùng bố mẹ.", "th": "ออกเดินทางสิบโมงเช้า เราจะกินข้าวเที่ยงกับคุณพ่อคุณแม่", "my": "မနက် ဆယ်နာရီ ထွက်မယ်။ မိဘတွေနဲ့ နေ့လယ်စာ အတူတူ စားမယ်။", "lo": "ອອກເດີນທາງສິບໂມງເຊົ້າ. ເຮົາຈະກິນເຂົ້າທ່ຽງນຳພໍ່ແມ່.", "en": "We leave at ten in the morning. We'll have lunch with my parents."}},
+      {"s": "learner", "t": {"ko": "알겠어요. 그런데 저는 한국어를 잘 못해서 걱정이에요.", "vi": "Em biết rồi. Nhưng em nói tiếng Hàn chưa giỏi nên em lo.", "th": "เข้าใจแล้ว แต่ฉันพูดภาษาเกาหลีไม่เก่ง เลยกังวล", "my": "ဟုတ်ကဲ့။ ဒါပေမဲ့ ကိုရီးယားစကား ကောင်းကောင်း မပြောတတ်လို့ စိုးရိမ်တယ်။", "lo": "ເຂົ້າໃຈແລ້ວ. ແຕ່ຂ້ອຍເວົ້າພາສາເກົາຫຼີບໍ່ເກັ່ງ ເລີຍເປັນຫ່ວງ.", "en": "Okay. But I'm worried because I can't speak Korean well."}},
+      {"s": "partner", "t": {"ko": "걱정하지 마세요. 부모님께서 {learner} 씨를 아주 좋아하세요.", "vi": "Em đừng lo, {learner}. Bố mẹ rất quý em.", "th": "ไม่ต้องกังวลนะ คุณพ่อคุณแม่ชอบคุณ {learner} มาก", "my": "မစိုးရိမ်ပါနဲ့။ မိဘတွေက {learner}ကို အရမ်း သဘောကျကြတယ်။", "lo": "ບໍ່ຕ້ອງເປັນຫ່ວງເດີ. ພໍ່ແມ່ມັກ {learner} ຫຼາຍ.", "en": "Don't worry. My parents like you very much, {learner}."}}
+    ],
+    "vocab": [
+      {"ko": "댁", "vi": "nhà (cách nói kính trọng)", "th": "บ้าน (คำยกย่อง)", "my": "အိမ် (ရိုသေသုံး စကား)", "lo": "ເຮືອນ (ຄຳຍົກຍ້ອງ)", "en": "home, house (honorific word)"},
+      {"ko": "과일", "vi": "hoa quả, trái cây", "th": "ผลไม้", "my": "သစ်သီး", "lo": "ໝາກໄມ້", "en": "fruit"},
+      {"ko": "가져가다", "vi": "mang đi", "th": "เอาไป", "my": "ယူသွားတယ်", "lo": "ເອົາໄປ", "en": "to take along, to bring"},
+      {"ko": "출발하다", "vi": "xuất phát", "th": "ออกเดินทาง", "my": "ထွက်ခွာတယ်", "lo": "ອອກເດີນທາງ", "en": "to leave, to depart"},
+      {"ko": "아버님", "vi": "bố chồng (cách con dâu gọi)", "th": "คุณพ่อ (คำที่ลูกสะใภ้ใช้เรียกพ่อสามี)", "my": "ယောက္ခထီး (ချွေးမက ခေါ်တဲ့ စကား)", "lo": "ພໍ່ຂອງຜົວ (ຄຳທີ່ລູກໃພ້ໃຊ້ເອີ້ນ)", "en": "father-in-law (how a wife addresses her husband's father)"}
+    ]
+  },
+  {
+    "id": "d-09",
+    "rel": "husband",
+    "title": {"ko": "집안일 나누기", "vi": "Chia việc nhà", "th": "แบ่งงานบ้าน", "my": "အိမ်အလုပ် ခွဲဝေလုပ်ခြင်း", "lo": "ແບ່ງວຽກເຮືອນ", "en": "Sharing the Housework"},
+    "situation": {"ko": "주말 아침에 남편과 집안일을 나눠요.", "vi": "Sáng cuối tuần, bạn và chồng chia nhau làm việc nhà.", "th": "เช้าวันสุดสัปดาห์ แบ่งงานบ้านกับสามี", "my": "ပိတ်ရက် မနက်မှာ ခင်ပွန်းနဲ့ အိမ်အလုပ်တွေကို ခွဲဝေလုပ်ပါတယ်။", "lo": "ເຊົ້າວັນທ້າຍອາທິດ ແບ່ງວຽກເຮືອນກັບຜົວ.", "en": "On a weekend morning, you and your husband share the housework."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "{partner} 씨, 오늘은 집안일이 많아요. 같이 해요.", "vi": "Anh {partner}, hôm nay nhiều việc nhà lắm. Mình cùng làm nhé.", "th": "คุณ {partner} วันนี้งานบ้านเยอะ มาทำด้วยกันนะ", "my": "{partner}၊ ဒီနေ့ အိမ်အလုပ်တွေ များတယ်။ အတူတူ လုပ်ရအောင်။", "lo": "{partner}, ມື້ນີ້ວຽກເຮືອນຫຼາຍ. ມາເຮັດນຳກັນເດີ.", "en": "{partner}, there's a lot of housework today. Let's do it together."}},
+      {"s": "partner", "t": {"ko": "좋아요. 저는 뭘 할까요?", "vi": "Được. Anh làm gì đây?", "th": "ได้ แล้วให้ทำอะไรดี", "my": "ကောင်းပြီ။ ကျွန်တော်က ဘာလုပ်ရမလဲ။", "lo": "ໄດ້. ຂ້ອຍຈະເຮັດຫຍັງດີ?", "en": "Sure. What shall I do?"}},
+      {"s": "learner", "t": {"ko": "저는 빨래를 할게요. {partner} 씨는 청소를 해 주세요.", "vi": "Em sẽ giặt quần áo. Anh {partner} dọn dẹp nhà giúp em nhé.", "th": "ฉันจะซักผ้า คุณ {partner} ช่วยทำความสะอาดนะ", "my": "ကျွန်မက အဝတ်လျှော်မယ်။ {partner}က သန့်ရှင်းရေး လုပ်ပေးပါ။", "lo": "ຂ້ອຍຈະຊັກເຄື່ອງ. {partner} ຊ່ວຍອະນາໄມເຮືອນແດ່.", "en": "I'll do the laundry. {partner}, please do the cleaning."}},
+      {"s": "partner", "t": {"ko": "네, 제가 청소할게요. 설거지도 제가 할까요?", "vi": "Ừ, anh sẽ dọn dẹp. Anh rửa bát luôn nhé?", "th": "ได้ เดี๋ยวทำความสะอาดเอง ให้ล้างจานด้วยไหม", "my": "အင်း၊ သန့်ရှင်းရေး ကျွန်တော် လုပ်မယ်။ ပန်းကန်လည်း ကျွန်တော် ဆေးရမလား။", "lo": "ໄດ້, ຂ້ອຍຈະອະນາໄມເອງ. ໃຫ້ຂ້ອຍລ້າງຖ້ວຍນຳບໍ?", "en": "Okay, I'll clean. Shall I do the dishes too?"}},
+      {"s": "learner", "t": {"ko": "아니요, 설거지는 제가 할게요. 쓰레기를 좀 버려 주세요.", "vi": "Không, bát để em rửa. Anh đổ rác giúp em nhé.", "th": "ไม่ต้อง ล้างจานฉันทำเอง ช่วยเอาขยะไปทิ้งหน่อยนะ", "my": "ဟင့်အင်း၊ ပန်းကန်ကို ကျွန်မ ဆေးမယ်။ အမှိုက် သွားပစ်ပေးပါနော်။", "lo": "ບໍ່, ລ້າງຖ້ວຍ ຂ້ອຍຈະເຮັດເອງ. ຊ່ວຍເອົາຂີ້ເຫຍື້ອໄປຖິ້ມແດ່.", "en": "No, I'll do the dishes. Please take out the trash."}},
+      {"s": "partner", "t": {"ko": "알겠어요. 청소하고 쓰레기도 버릴게요.", "vi": "Anh biết rồi. Anh sẽ dọn dẹp rồi đổ rác luôn.", "th": "ได้เลย จะทำความสะอาดแล้วเอาขยะไปทิ้งด้วย", "my": "ဟုတ်ပြီ။ သန့်ရှင်းရေးလုပ်ပြီး အမှိုက်လည်း ပစ်လိုက်မယ်။", "lo": "ເຂົ້າໃຈແລ້ວ. ຈະອະນາໄມແລ້ວເອົາຂີ້ເຫຍື້ອໄປຖິ້ມນຳ.", "en": "Got it. I'll clean and take out the trash too."}},
+      {"s": "learner", "t": {"ko": "고마워요. 같이 하면 빨리 끝나요.", "vi": "Cảm ơn anh. Cùng làm thì sẽ nhanh xong.", "th": "ขอบคุณนะ ถ้าทำด้วยกันก็เสร็จเร็ว", "my": "ကျေးဇူးပါ။ အတူတူ လုပ်ရင် မြန်မြန် ပြီးတယ်။", "lo": "ຂອບໃຈ. ຖ້າເຮັດນຳກັນຈະແລ້ວໄວ.", "en": "Thank you. If we do it together, it finishes quickly."}},
+      {"s": "partner", "t": {"ko": "맞아요. 다 끝나면 같이 커피를 마셔요, {learner} 씨.", "vi": "Đúng rồi. Xong hết mình cùng uống cà phê nhé, {learner}.", "th": "ใช่เลย เสร็จหมดแล้วมาดื่มกาแฟด้วยกันนะ คุณ {learner}", "my": "ဟုတ်တယ်။ အားလုံးပြီးရင် ကော်ဖီ အတူတူ သောက်ရအောင်၊ {learner}။", "lo": "ແມ່ນແລ້ວ. ເມື່ອແລ້ວໝົດທຸກຢ່າງ ມາດື່ມກາເຟນຳກັນເດີ, {learner}.", "en": "That's right. When we're all done, let's have coffee together, {learner}."}}
+    ],
+    "vocab": [
+      {"ko": "청소", "vi": "việc dọn dẹp, lau dọn", "th": "การทำความสะอาด", "my": "သန့်ရှင်းရေး", "lo": "ການອະນາໄມ", "en": "cleaning"},
+      {"ko": "빨래", "vi": "việc giặt giũ; đồ giặt", "th": "การซักผ้า; ผ้าที่ต้องซัก", "my": "အဝတ်လျှော်ခြင်း; လျှော်စရာအဝတ်", "lo": "ການຊັກເຄື່ອງ; ເຄື່ອງທີ່ຕ້ອງຊັກ", "en": "laundry"},
+      {"ko": "설거지", "vi": "việc rửa bát", "th": "การล้างจาน", "my": "ပန်းကန်ဆေးခြင်း", "lo": "ການລ້າງຖ້ວຍ", "en": "dishwashing"},
+      {"ko": "쓰레기", "vi": "rác", "th": "ขยะ", "my": "အမှိုက်", "lo": "ຂີ້ເຫຍື້ອ", "en": "trash, garbage"},
+      {"ko": "끝나다", "vi": "xong, kết thúc", "th": "เสร็จ, จบ", "my": "ပြီးတယ်", "lo": "ແລ້ວ, ຈົບ", "en": "to finish, to be over"}
+    ]
+  },
+  {
+    "id": "d-10",
+    "rel": "husband",
+    "title": {"ko": "남편의 생일", "vi": "Sinh nhật của chồng", "th": "วันเกิดของสามี", "my": "ခင်ပွန်းရဲ့ မွေးနေ့", "lo": "ວັນເກີດຂອງຜົວ", "en": "Your Husband's Birthday"},
+    "situation": {"ko": "오늘은 남편의 생일이에요. 아침에 미역국을 끓이고 축하해요.", "vi": "Hôm nay là sinh nhật chồng. Buổi sáng bạn nấu canh rong biển và chúc mừng chồng.", "th": "วันนี้เป็นวันเกิดของสามี ตอนเช้าต้มซุปสาหร่ายและอวยพรวันเกิด", "my": "ဒီနေ့က ခင်ပွန်းရဲ့ မွေးနေ့ပါ။ မနက်မှာ ပင်လယ်ရေညှိဟင်းချို ချက်ပြီး မွေးနေ့ဆုတောင်းပေးပါတယ်။", "lo": "ມື້ນີ້ແມ່ນວັນເກີດຂອງຜົວ. ຕອນເຊົ້າຕົ້ມແກງສາຫຼ່າຍ ແລະ ອວຍພອນວັນເກີດ.", "en": "Today is your husband's birthday. In the morning you make seaweed soup and wish him a happy birthday."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "{partner} 씨, 생일 축하해요!", "vi": "Anh {partner}, chúc mừng sinh nhật anh!", "th": "คุณ {partner} สุขสันต์วันเกิดนะ!", "my": "{partner}၊ မွေးနေ့မှာ ပျော်ရွှင်ပါစေ။", "lo": "{partner}, ສຸກສັນວັນເກີດເດີ!", "en": "{partner}, happy birthday!"}},
+      {"s": "partner", "t": {"ko": "고마워요, {learner} 씨. 어, 미역국이네요!", "vi": "Cảm ơn em, {learner}. Ồ, có canh rong biển này!", "th": "ขอบคุณนะ คุณ {learner} โอ้ มีซุปสาหร่ายด้วย!", "my": "ကျေးဇူးပါ၊ {learner}။ ဟာ၊ ပင်လယ်ရေညှိဟင်းချိုပဲ။", "lo": "ຂອບໃຈ, {learner}. ໂອ້, ມີແກງສາຫຼ່າຍນຳ!", "en": "Thank you, {learner}. Oh, it's seaweed soup!"}},
+      {"s": "learner", "t": {"ko": "네, 제가 끓였어요. 한국에서는 생일에 미역국을 먹지요?", "vi": "Dạ, em nấu đấy. Ở Hàn Quốc, sinh nhật thì ăn canh rong biển phải không anh?", "th": "ใช่ ฉันต้มเอง ที่เกาหลีกินซุปสาหร่ายในวันเกิดใช่ไหม", "my": "ဟုတ်ကဲ့၊ ကျွန်မ ချက်ထားတာပါ။ ကိုရီးယားမှာ မွေးနေ့ဆို ပင်လယ်ရေညှိဟင်းချို သောက်တယ်မဟုတ်လား။", "lo": "ເຈົ້າ, ຂ້ອຍຕົ້ມເອງ. ຢູ່ເກົາຫຼີກິນແກງສາຫຼ່າຍໃນວັນເກີດແມ່ນບໍ?", "en": "Yes, I made it. In Korea, you eat seaweed soup on your birthday, right?"}},
+      {"s": "partner", "t": {"ko": "맞아요. 정말 맛있어요!", "vi": "Đúng rồi. Ngon thật đấy!", "th": "ใช่แล้ว อร่อยจริง ๆ!", "my": "ဟုတ်တယ်။ တကယ် အရသာရှိတယ်။", "lo": "ແມ່ນແລ້ວ. ແຊບແທ້ໆ!", "en": "That's right. It's really delicious!"}},
+      {"s": "learner", "t": {"ko": "그리고 이거 선물이에요. 한번 열어 보세요.", "vi": "Còn đây là quà. Anh mở ra xem đi.", "th": "แล้วนี่ของขวัญ ลองเปิดดูสิ", "my": "ပြီးတော့ ဒါက လက်ဆောင်ပါ။ ဖွင့်ကြည့်ပါဦး။", "lo": "ແລ້ວອັນນີ້ແມ່ນຂອງຂວັນ. ລອງເປີດເບິ່ງເດີ.", "en": "And this is a present. Try opening it."}},
+      {"s": "partner", "t": {"ko": "와, 지갑이네요! 정말 마음에 들어요.", "vi": "Ồ, cái ví! Anh thích lắm.", "th": "ว้าว กระเป๋าสตางค์นี่เอง! ชอบมากจริง ๆ", "my": "အိုး၊ ပိုက်ဆံအိတ်ပဲ။ တကယ် သဘောကျတယ်။", "lo": "ໂອ້, ກະເປົາເງິນນີ້ເອງ! ມັກຫຼາຍແທ້ໆ.", "en": "Wow, it's a wallet! I really like it."}},
+      {"s": "learner", "t": {"ko": "{partner} 씨, 저녁에는 밖에서 먹어요. 제가 맛있는 식당을 알아요.", "vi": "Anh {partner}, tối nay mình ra ngoài ăn nhé. Em biết một quán ăn ngon.", "th": "คุณ {partner} ตอนเย็นไปกินข้าวข้างนอกกันนะ ฉันรู้จักร้านอาหารอร่อย", "my": "{partner}၊ ညနေကျရင် အပြင်မှာ စားရအောင်။ အရသာရှိတဲ့ ဆိုင်တစ်ဆိုင် သိတယ်။", "lo": "{partner}, ຕອນແລງໄປກິນເຂົ້ານອກບ້ານເດີ. ຂ້ອຍຮູ້ຈັກຮ້ານອາຫານແຊບ.", "en": "{partner}, let's eat out this evening. I know a good restaurant."}},
+      {"s": "partner", "t": {"ko": "좋아요. 오늘은 집에 일찍 올게요.", "vi": "Được. Hôm nay anh sẽ về nhà sớm.", "th": "ดีเลย วันนี้จะกลับบ้านเร็ว", "my": "ကောင်းပြီ။ ဒီနေ့ အိမ် စောစော ပြန်လာမယ်။", "lo": "ດີ. ມື້ນີ້ຈະກັບບ້ານໄວ.", "en": "Great. I'll come home early today."}}
+    ],
+    "vocab": [
+      {"ko": "생일", "vi": "sinh nhật", "th": "วันเกิด", "my": "မွေးနေ့", "lo": "ວັນເກີດ", "en": "birthday"},
+      {"ko": "축하하다", "vi": "chúc mừng", "th": "แสดงความยินดี, อวยพร", "my": "ဂုဏ်ပြုတယ်", "lo": "ສະແດງຄວາມຍິນດີ, ອວຍພອນ", "en": "to congratulate"},
+      {"ko": "미역국", "vi": "canh rong biển", "th": "ซุปสาหร่าย", "my": "ပင်လယ်ရေညှိဟင်းချို", "lo": "ແກງສາຫຼ່າຍ", "en": "seaweed soup"},
+      {"ko": "끓이다", "vi": "nấu, đun sôi", "th": "ต้ม", "my": "ပြုတ်တယ်၊ ချက်တယ်", "lo": "ຕົ້ມ", "en": "to boil, to cook (soup)"},
+      {"ko": "선물", "vi": "quà, món quà", "th": "ของขวัญ", "my": "လက်ဆောင်", "lo": "ຂອງຂວັນ", "en": "present, gift"}
+    ]
+  },
+  {
+    "id": "d-11",
+    "rel": "husband",
+    "title": {"ko": "고향에 전화하기", "vi": "Gọi điện về quê", "th": "โทรกลับบ้านเกิด", "my": "ဇာတိကို ဖုန်းဆက်ခြင်း", "lo": "ໂທຫາບ້ານເກີດ", "en": "Calling Home"},
+    "situation": {"ko": "고향에 있는 가족에게 영상 통화를 하려고 해요. 남편과 이야기해요.", "vi": "Bạn định gọi video cho gia đình ở quê. Bạn nói chuyện với chồng.", "th": "กำลังจะวิดีโอคอลหาครอบครัวที่บ้านเกิด แล้วคุยกับสามี", "my": "ဇာတိမှာ ရှိတဲ့ မိသားစုဆီ ဗီဒီယိုကောလ် ခေါ်မလို့ပါ။ ခင်ပွန်းနဲ့ စကားပြောပါတယ်။", "lo": "ກຳລັງຈະໂທວິດີໂອຫາຄອບຄົວຢູ່ບ້ານເກີດ. ລົມກັບຜົວ.", "en": "You are about to video call your family back home. You talk with your husband."},
+    "lines": [
+      {"s": "partner", "t": {"ko": "{learner} 씨, 지금 뭐 해요?", "vi": "{learner} ơi, em đang làm gì đấy?", "th": "คุณ {learner} ตอนนี้ทำอะไรอยู่", "my": "{learner}၊ အခု ဘာလုပ်နေလဲ။", "lo": "{learner}, ດຽວນີ້ເຮັດຫຍັງຢູ່?", "en": "{learner}, what are you doing now?"}},
+      {"s": "learner", "t": {"ko": "{country}에 있는 가족한테 영상 통화를 하려고 해요.", "vi": "Em định gọi video cho gia đình ở {country}.", "th": "ฉันกำลังจะวิดีโอคอลหาครอบครัวที่{country}", "my": "{country}မှာ ရှိတဲ့ မိသားစုဆီ ဗီဒီယိုကောလ် ခေါ်မလို့ပါ။", "lo": "ຂ້ອຍກຳລັງຈະໂທວິດີໂອຫາຄອບຄົວຢູ່{country}.", "en": "I'm going to video call my family in {country}."}},
+      {"s": "partner", "t": {"ko": "가족이 많이 보고 싶지요?", "vi": "Em nhớ gia đình lắm phải không?", "th": "คิดถึงครอบครัวมากใช่ไหม", "my": "မိသားစုကို အရမ်း လွမ်းတယ်မဟုတ်လား။", "lo": "ຄິດຮອດຄອບຄົວຫຼາຍແມ່ນບໍ?", "en": "You miss your family a lot, don't you?"}},
+      {"s": "learner", "t": {"ko": "네, 정말 보고 싶어요. {partner} 씨도 같이 인사해요.", "vi": "Dạ, em nhớ lắm. Anh {partner} cũng chào cả nhà cùng em nhé.", "th": "ใช่ คิดถึงมากจริง ๆ คุณ {partner} ก็มาทักทายด้วยกันนะ", "my": "ဟုတ်ကဲ့၊ တကယ် လွမ်းပါတယ်။ {partner}လည်း အတူတူ နှုတ်ဆက်ရအောင်။", "lo": "ເຈົ້າ, ຄິດຮອດຫຼາຍແທ້ໆ. {partner} ກໍມາທັກທາຍນຳກັນເດີ.", "en": "Yes, I really miss them. {partner}, come and say hello with me."}},
+      {"s": "partner", "t": {"ko": "좋아요. 그런데 저는 {country} 말을 잘 못해요.", "vi": "Được. Nhưng anh nói tiếng {country} chưa giỏi.", "th": "ได้ แต่พูดภาษา{country}ไม่เก่งนะ", "my": "ကောင်းပြီ။ ဒါပေမဲ့ ကျွန်တော်က {country}စကား ကောင်းကောင်း မပြောတတ်ဘူး။", "lo": "ໄດ້. ແຕ່ຂ້ອຍເວົ້າພາສາ{country}ບໍ່ເກັ່ງ.", "en": "Sure. But I can't speak the language of {country} well."}},
+      {"s": "learner", "t": {"ko": "괜찮아요. 인사는 제가 가르쳐 줄게요.", "vi": "Không sao đâu. Em sẽ dạy anh cách chào.", "th": "ไม่เป็นไร ฉันจะสอนคำทักทายให้", "my": "ရပါတယ်။ နှုတ်ဆက်စကားကို ကျွန်မ သင်ပေးမယ်။", "lo": "ບໍ່ເປັນຫຍັງ. ຂ້ອຍຈະສອນຄຳທັກທາຍໃຫ້.", "en": "That's okay. I'll teach you how to say hello."}},
+      {"s": "partner", "t": {"ko": "고마워요. 다음에는 같이 {country}에 가요.", "vi": "Cảm ơn em. Lần sau mình cùng đi {country} nhé.", "th": "ขอบคุณนะ คราวหน้าไป{country}ด้วยกันนะ", "my": "ကျေးဇူးပါ။ နောက်တစ်ခါ {country}ကို အတူတူ သွားရအောင်။", "lo": "ຂອບໃຈ. ເທື່ອໜ້າໄປ{country}ນຳກັນເດີ.", "en": "Thank you. Next time, let's go to {country} together."}},
+      {"s": "learner", "t": {"ko": "정말요? 가족들이 아주 좋아할 거예요.", "vi": "Thật ạ? Cả nhà em sẽ vui lắm.", "th": "จริงเหรอ ครอบครัวของฉันจะดีใจมาก", "my": "တကယ်လား။ မိသားစုတွေ အရမ်း ဝမ်းသာကြမှာပါ။", "lo": "ແທ້ບໍ? ຄອບຄົວຂອງຂ້ອຍຈະດີໃຈຫຼາຍ.", "en": "Really? My family will be very happy."}}
+    ],
+    "vocab": [
+      {"ko": "가족", "vi": "gia đình", "th": "ครอบครัว", "my": "မိသားစု", "lo": "ຄອບຄົວ", "en": "family"},
+      {"ko": "영상 통화", "vi": "cuộc gọi video", "th": "วิดีโอคอล", "my": "ဗီဒီယိုကောလ်", "lo": "ການໂທວິດີໂອ", "en": "video call"},
+      {"ko": "보고 싶다", "vi": "nhớ, muốn gặp", "th": "คิดถึง, อยากเจอ", "my": "လွမ်းတယ်၊ တွေ့ချင်တယ်", "lo": "ຄິດຮອດ, ຢາກພົບ", "en": "to miss, to want to see"},
+      {"ko": "인사하다", "vi": "chào hỏi", "th": "ทักทาย", "my": "နှုတ်ဆက်တယ်", "lo": "ທັກທາຍ", "en": "to greet, to say hello"},
+      {"ko": "가르치다", "vi": "dạy", "th": "สอน", "my": "သင်ပေးတယ်", "lo": "ສອນ", "en": "to teach"}
+    ]
+  },
+  {
+    "id": "d-12",
+    "rel": "husband",
+    "title": {"ko": "한국어 숙제", "vi": "Bài tập tiếng Hàn", "th": "การบ้านภาษาเกาหลี", "my": "ကိုရီးယားစာ အိမ်စာ", "lo": "ວຽກບ້ານພາສາເກົາຫຼີ", "en": "Korean Homework"},
+    "situation": {"ko": "한국어 숙제를 하다가 모르는 것을 남편에게 물어봐요.", "vi": "Đang làm bài tập tiếng Hàn, bạn hỏi chồng những chỗ chưa hiểu.", "th": "ระหว่างทำการบ้านภาษาเกาหลี ถามสามีเรื่องที่ไม่รู้", "my": "ကိုရီးယားစာ အိမ်စာ လုပ်ရင်း မသိတာကို ခင်ပွန်းကို မေးပါတယ်။", "lo": "ລະຫວ່າງເຮັດວຽກບ້ານພາສາເກົາຫຼີ ຖາມຜົວເລື່ອງທີ່ບໍ່ຮູ້.", "en": "While doing your Korean homework, you ask your husband about things you don't know."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "{partner} 씨, 숙제를 좀 도와주세요. 이 단어는 무슨 뜻이에요?", "vi": "Anh {partner}, giúp em làm bài tập với. Từ này nghĩa là gì hả anh?", "th": "คุณ {partner} ช่วยดูการบ้านให้หน่อย คำนี้แปลว่าอะไร", "my": "{partner}၊ အိမ်စာ နည်းနည်း ကူညီပေးပါ။ ဒီစကားလုံးက ဘာအဓိပ္ပာယ်လဲ။", "lo": "{partner}, ຊ່ວຍວຽກບ້ານແດ່. ຄຳນີ້ໝາຍຄວາມວ່າແນວໃດ?", "en": "{partner}, please help me with my homework. What does this word mean?"}},
+      {"s": "partner", "t": {"ko": "아, 휴일이에요. 휴일은 쉬는 날이에요.", "vi": "À, từ này là 휴일. 휴일 là ngày nghỉ.", "th": "อ๋อ คำว่า 휴일 นะ หมายถึงวันหยุดพักผ่อน", "my": "ဪ၊ 휴일 ပါ။ 휴일 ဆိုတာ အနားယူတဲ့နေ့ပါ။", "lo": "ໂອ້, ຄຳວ່າ 휴일. ໝາຍເຖິງມື້ພັກຜ່ອນ.", "en": "Oh, it's 휴일. 휴일 means a day off."}},
+      {"s": "learner", "t": {"ko": "아, 알겠어요. 그럼 이 문장을 한번 읽어 주세요.", "vi": "À, em hiểu rồi. Vậy anh đọc thử câu này giúp em nhé.", "th": "อ๋อ เข้าใจแล้ว งั้นช่วยอ่านประโยคนี้ให้ฟังหน่อย", "my": "ဪ၊ နားလည်ပြီ။ ဒါဆို ဒီဝါကျကို တစ်ခါလောက် ဖတ်ပြပါ။", "lo": "ໂອ້, ເຂົ້າໃຈແລ້ວ. ຄັນຊັ້ນຊ່ວຍອ່ານປະໂຫຍກນີ້ໃຫ້ຟັງແດ່.", "en": "Oh, I see. Then please read this sentence for me."}},
+      {"s": "partner", "t": {"ko": "네. 휴일에 가족하고 공원에 가요.", "vi": "Ừ. “Ngày nghỉ, tôi đi công viên với gia đình.”", "th": "ได้ “วันหยุดไปสวนสาธารณะกับครอบครัว”", "my": "အင်း။ “အားလပ်ရက်မှာ မိသားစုနဲ့ ပန်းခြံ သွားတယ်။”", "lo": "ໄດ້. “ວັນພັກໄປສວນສາທາລະນະກັບຄອບຄົວ.”", "en": "Sure. “On my day off, I go to the park with my family.”"}},
+      {"s": "learner", "t": {"ko": "발음이 어려워요. 다시 한번 천천히 읽어 주세요.", "vi": "Phát âm khó quá. Anh đọc chậm lại một lần nữa giúp em nhé.", "th": "ออกเสียงยาก ช่วยอ่านช้า ๆ อีกครั้งหน่อย", "my": "အသံထွက်က ခက်တယ်။ နောက်တစ်ခါ ဖြည်းဖြည်း ဖတ်ပြပါဦး။", "lo": "ອອກສຽງຍາກ. ຊ່ວຍອ່ານຊ້າໆອີກເທື່ອໜຶ່ງແດ່.", "en": "The pronunciation is difficult. Please read it slowly one more time."}},
+      {"s": "partner", "t": {"ko": "네, 천천히 읽을게요. 휴일에, 가족하고, 공원에 가요.", "vi": "Ừ, anh sẽ đọc chậm. “Ngày nghỉ, tôi đi công viên với gia đình.”", "th": "ได้ จะอ่านช้า ๆ นะ “วันหยุดไปสวนสาธารณะกับครอบครัว”", "my": "အင်း၊ ဖြည်းဖြည်း ဖတ်မယ်။ “အားလပ်ရက်မှာ မိသားစုနဲ့ ပန်းခြံ သွားတယ်။”", "lo": "ໄດ້, ຈະອ່ານຊ້າໆ. “ວັນພັກໄປສວນສາທາລະນະກັບຄອບຄົວ.”", "en": "Okay, I'll read it slowly. “On my day off, I go to the park with my family.”"}},
+      {"s": "learner", "t": {"ko": "휴일에 가족하고 공원에 가요. 맞아요?", "vi": "“Ngày nghỉ, tôi đi công viên với gia đình.” Em đọc đúng không anh?", "th": "“วันหยุดไปสวนสาธารณะกับครอบครัว” ถูกไหม", "my": "“အားလပ်ရက်မှာ မိသားစုနဲ့ ပန်းခြံ သွားတယ်။” မှန်လား။", "lo": "“ວັນພັກໄປສວນສາທາລະນະກັບຄອບຄົວ.” ຖືກບໍ?", "en": "“On my day off, I go to the park with my family.” Is that right?"}},
+      {"s": "partner", "t": {"ko": "네, 맞아요. 정말 잘했어요, {learner} 씨.", "vi": "Ừ, đúng rồi. Em giỏi lắm, {learner}.", "th": "ใช่ ถูกแล้ว เก่งมากจริง ๆ คุณ {learner}", "my": "အင်း၊ မှန်တယ်။ တကယ် တော်တယ်၊ {learner}။", "lo": "ແມ່ນ, ຖືກແລ້ວ. ເກັ່ງຫຼາຍແທ້ໆ, {learner}.", "en": "Yes, that's right. You did really well, {learner}."}}
+    ],
+    "vocab": [
+      {"ko": "단어", "vi": "từ, từ vựng", "th": "คำศัพท์", "my": "စကားလုံး", "lo": "ຄຳສັບ", "en": "word"},
+      {"ko": "뜻", "vi": "nghĩa, ý nghĩa", "th": "ความหมาย", "my": "အဓိပ္ပာယ်", "lo": "ຄວາມໝາຍ", "en": "meaning"},
+      {"ko": "문장", "vi": "câu", "th": "ประโยค", "my": "ဝါကျ", "lo": "ປະໂຫຍກ", "en": "sentence"},
+      {"ko": "발음", "vi": "phát âm", "th": "การออกเสียง", "my": "အသံထွက်", "lo": "ການອອກສຽງ", "en": "pronunciation"},
+      {"ko": "천천히", "vi": "chậm, từ từ", "th": "ช้า ๆ", "my": "ဖြည်းဖြည်း", "lo": "ຊ້າໆ", "en": "slowly"}
+    ]
+  },
+  {
+    "id": "d-13",
+    "rel": "friend",
+    "title": {"ko": "카페에서 주문하기", "vi": "Gọi đồ uống ở quán cà phê", "th": "สั่งเครื่องดื่มที่ร้านกาแฟ", "my": "ကော်ဖီဆိုင်မှာ မှာယူခြင်း", "lo": "ສັ່ງເຄື່ອງດື່ມຢູ່ຮ້ານກາເຟ", "en": "Ordering at a Cafe"},
+    "situation": {"ko": "친구와 카페에 갔어요. 마실 것을 고르고 주문해요.", "vi": "Bạn đến quán cà phê với một người bạn. Hai người chọn đồ uống rồi gọi món.", "th": "ไปร้านกาแฟกับเพื่อน เลือกเครื่องดื่มแล้วสั่ง", "my": "သူငယ်ချင်းနဲ့ ကော်ဖီဆိုင် သွားပါတယ်။ သောက်စရာ ရွေးပြီး မှာပါတယ်။", "lo": "ໄປຮ້ານກາເຟກັບໝູ່. ເລືອກເຄື່ອງດື່ມແລ້ວສັ່ງ.", "en": "You went to a cafe with a friend. You choose your drinks and order."},
+    "lines": [
+      {"s": "partner", "t": {"ko": "{learner} 씨, 뭐 마시고 싶어요?", "vi": "{learner} ơi, bạn muốn uống gì?", "th": "คุณ {learner} อยากดื่มอะไร", "my": "{learner}၊ ဘာသောက်ချင်လဲ။", "lo": "{learner}, ຢາກດື່ມຫຍັງ?", "en": "{learner}, what would you like to drink?"}},
+      {"s": "learner", "t": {"ko": "저는 따뜻한 커피를 마시고 싶어요. {partner} 씨는요?", "vi": "Mình muốn uống cà phê nóng. Còn {partner} thì sao?", "th": "ฉันอยากดื่มกาแฟร้อน แล้วคุณ {partner} ล่ะ", "my": "ကော်ဖီပူပူ သောက်ချင်တယ်။ {partner}ကော။", "lo": "ຂ້ອຍຢາກດື່ມກາເຟຮ້ອນ. ແລ້ວ {partner} ເດ?", "en": "I'd like a hot coffee. How about you, {partner}?"}},
+      {"s": "partner", "t": {"ko": "저는 오렌지 주스를 마실래요.", "vi": "Mình sẽ uống nước cam.", "th": "ฉันจะดื่มน้ำส้ม", "my": "လိမ္မော်ရည် သောက်မယ်။", "lo": "ຂ້ອຍຈະດື່ມນ້ຳໝາກກ້ຽງ.", "en": "I'll have orange juice."}},
+      {"s": "learner", "t": {"ko": "좋아요. 오늘은 제가 살게요.", "vi": "Được. Hôm nay mình mời nhé.", "th": "ได้เลย วันนี้ฉันเลี้ยงเอง", "my": "ကောင်းပြီ။ ဒီနေ့ ကျွန်မ ဝယ်တိုက်မယ်။", "lo": "ດີ. ມື້ນີ້ຂ້ອຍລ້ຽງເອງ.", "en": "Okay. It's my treat today."}},
+      {"s": "other", "name": {"ko": "직원", "vi": "Nhân viên", "th": "พนักงาน", "my": "ဝန်ထမ်း", "lo": "ພະນັກງານ", "en": "Staff"}, "t": {"ko": "어서 오세요. 뭐 드릴까요?", "vi": "Xin chào quý khách. Quý khách dùng gì ạ?", "th": "ยินดีต้อนรับ รับอะไรดี", "my": "ကြိုဆိုပါတယ်။ ဘာ သုံးဆောင်မလဲ။", "lo": "ຍິນດີຕ້ອນຮັບ. ຮັບຫຍັງດີ?", "en": "Welcome. What can I get you?"}},
+      {"s": "learner", "t": {"ko": "따뜻한 커피 한 잔하고 오렌지 주스 한 잔 주세요.", "vi": "Cho tôi một ly cà phê nóng và một ly nước cam.", "th": "ขอกาแฟร้อนหนึ่งแก้วกับน้ำส้มหนึ่งแก้ว", "my": "ကော်ဖီပူပူ တစ်ခွက်နဲ့ လိမ္မော်ရည် တစ်ခွက် ပေးပါ။", "lo": "ຂໍກາເຟຮ້ອນໜຶ່ງຈອກ ກັບນ້ຳໝາກກ້ຽງໜຶ່ງຈອກ.", "en": "One hot coffee and one orange juice, please."}},
+      {"s": "other", "name": {"ko": "직원", "vi": "Nhân viên", "th": "พนักงาน", "my": "ဝန်ထမ်း", "lo": "ພະນັກງານ", "en": "Staff"}, "t": {"ko": "네. 드시고 가세요?", "vi": "Vâng. Quý khách dùng tại quán ạ?", "th": "ได้ ทานที่นี่ไหม", "my": "ဟုတ်ကဲ့။ ဒီမှာပဲ သုံးဆောင်မလား။", "lo": "ໄດ້. ດື່ມຢູ່ນີ້ບໍ?", "en": "Sure. Is it for here?"}},
+      {"s": "learner", "t": {"ko": "네, 여기에서 마시고 갈게요.", "vi": "Vâng, chúng tôi uống ở đây.", "th": "ใช่ ดื่มที่นี่", "my": "ဟုတ်ကဲ့၊ ဒီမှာပဲ သောက်သွားမယ်။", "lo": "ແມ່ນ, ດື່ມຢູ່ນີ້.", "en": "Yes, we'll drink them here."}},
+      {"s": "other", "name": {"ko": "직원", "vi": "Nhân viên", "th": "พนักงาน", "my": "ဝန်ထမ်း", "lo": "ພະນັກງານ", "en": "Staff"}, "t": {"ko": "네, 모두 구천 원입니다.", "vi": "Vâng, tất cả là 9.000 won ạ.", "th": "ได้ ทั้งหมด 9,000 วอน", "my": "ဟုတ်ကဲ့၊ စုစုပေါင်း ဝမ် 9,000 ပါ။", "lo": "ໄດ້, ທັງໝົດ 9,000 ວອນ.", "en": "All right, that's 9,000 won in total."}},
+      {"s": "partner", "t": {"ko": "{learner} 씨, 고마워요. 다음에는 제가 살게요.", "vi": "Cảm ơn {learner} nhé. Lần sau mình mời.", "th": "ขอบคุณนะ คุณ {learner} คราวหน้าฉันเลี้ยงเอง", "my": "{learner}၊ ကျေးဇူးပါ။ နောက်တစ်ခါ ပြန်ဝယ်တိုက်မယ်နော်။", "lo": "{learner}, ຂອບໃຈເດີ. ເທື່ອໜ້າຂ້ອຍລ້ຽງເອງ.", "en": "Thank you, {learner}. Next time it's on me."}}
+    ],
+    "vocab": [
+      {"ko": "마시다", "vi": "uống", "th": "ดื่ม", "my": "သောက်တယ်", "lo": "ດື່ມ", "en": "to drink"},
+      {"ko": "따뜻하다", "vi": "ấm, nóng ấm", "th": "อุ่น", "my": "နွေးတယ်", "lo": "ອຸ່ນ", "en": "to be warm"},
+      {"ko": "커피", "vi": "cà phê", "th": "กาแฟ", "my": "ကော်ဖီ", "lo": "ກາເຟ", "en": "coffee"},
+      {"ko": "주스", "vi": "nước ép trái cây", "th": "น้ำผลไม้", "my": "ဖျော်ရည်", "lo": "ນ້ຳໝາກໄມ້", "en": "juice"},
+      {"ko": "한 잔", "vi": "một ly, một cốc", "th": "หนึ่งแก้ว", "my": "တစ်ခွက်", "lo": "ໜຶ່ງຈອກ", "en": "one cup, one glass"}
+    ]
+  },
+  {
+    "id": "d-14",
+    "rel": "friend",
+    "title": {"ko": "옷 가게에서", "vi": "Ở cửa hàng quần áo", "th": "ที่ร้านเสื้อผ้า", "my": "အဝတ်အထည်ဆိုင်မှာ", "lo": "ຢູ່ຮ້ານເສື້ອຜ້າ", "en": "At the Clothing Store"},
+    "situation": {"ko": "친구와 옷 가게에서 옷을 골라요.", "vi": "Bạn chọn quần áo ở cửa hàng cùng một người bạn.", "th": "เลือกเสื้อผ้าที่ร้านเสื้อผ้ากับเพื่อน", "my": "သူငယ်ချင်းနဲ့ အဝတ်အထည်ဆိုင်မှာ အဝတ်အစား ရွေးပါတယ်။", "lo": "ເລືອກເສື້ອຜ້າຢູ່ຮ້ານເສື້ອຜ້າກັບໝູ່.", "en": "You pick out clothes at a clothing store with a friend."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "{partner} 씨, 이 옷 어때요?", "vi": "{partner} ơi, cái áo này thế nào?", "th": "คุณ {partner} เสื้อตัวนี้เป็นยังไง", "my": "{partner}၊ ဒီအင်္ကျီ ဘယ်လိုလဲ။", "lo": "{partner}, ເສື້ອໂຕນີ້ເປັນແນວໃດ?", "en": "{partner}, how about this top?"}},
+      {"s": "partner", "t": {"ko": "예쁘네요. 한번 입어 보세요.", "vi": "Đẹp đấy. Bạn mặc thử xem.", "th": "สวยนะ ลองใส่ดูสิ", "my": "လှတယ်နော်။ တစ်ခါ ဝတ်ကြည့်ပါဦး။", "lo": "ງາມເນາະ. ລອງໃສ່ເບິ່ງແມ້.", "en": "It's pretty. Try it on."}},
+      {"s": "learner", "t": {"ko": "입어 봤어요. 저한테 조금 크지요?", "vi": "Mình mặc thử rồi. Hơi rộng với mình nhỉ?", "th": "ลองใส่แล้ว ใหญ่ไปหน่อยสำหรับฉันใช่ไหม", "my": "ဝတ်ကြည့်ပြီးပြီ။ ကျွန်မအတွက် နည်းနည်း ကြီးတယ် မဟုတ်လား။", "lo": "ລອງໃສ່ແລ້ວ. ໃຫຍ່ໄປໜ້ອຍໜຶ່ງສຳລັບຂ້ອຍແມ່ນບໍ?", "en": "I tried it on. It's a little big on me, isn't it?"}},
+      {"s": "partner", "t": {"ko": "네, 조금 커요. 여기 작은 것도 있어요.", "vi": "Ừ, hơi rộng. Ở đây có cả cái nhỏ hơn này.", "th": "ใช่ ใหญ่ไปหน่อย ตรงนี้มีตัวเล็กด้วย", "my": "ဟုတ်တယ်၊ နည်းနည်း ကြီးတယ်။ ဒီမှာ အသေးလည်း ရှိတယ်။", "lo": "ແມ່ນ, ໃຫຍ່ໄປໜ້ອຍໜຶ່ງ. ຢູ່ນີ້ມີໂຕນ້ອຍນຳ.", "en": "Yes, it's a little big. There's a smaller one here too."}},
+      {"s": "learner", "t": {"ko": "이 옷은 잘 맞아요. 다른 색도 있어요?", "vi": "Cái này mặc vừa. Có màu khác nữa không?", "th": "ตัวนี้ใส่พอดี มีสีอื่นด้วยไหม", "my": "ဒီအင်္ကျီက အတော်ပဲ။ တခြားအရောင်လည်း ရှိလား။", "lo": "ໂຕນີ້ໃສ່ພໍດີ. ມີສີອື່ນນຳບໍ?", "en": "This one fits well. Is there another color too?"}},
+      {"s": "partner", "t": {"ko": "네, 검은색도 있어요. 그런데 {learner} 씨한테는 흰색이 더 잘 어울려요.", "vi": "Có, có cả màu đen nữa. Nhưng màu trắng hợp với {learner} hơn.", "th": "มี มีสีดำด้วย แต่สีขาวเหมาะกับคุณ {learner} มากกว่า", "my": "ရှိတယ်၊ အနက်ရောင်လည်း ရှိတယ်။ ဒါပေမဲ့ {learner}နဲ့က အဖြူရောင်က ပိုလိုက်တယ်။", "lo": "ມີ, ມີສີດຳນຳ. ແຕ່ສີຂາວເໝາະກັບ {learner} ຫຼາຍກວ່າ.", "en": "Yes, there's black too. But white looks better on you, {learner}."}},
+      {"s": "learner", "t": {"ko": "그래요? 그럼 흰색으로 살게요.", "vi": "Thế à? Vậy mình mua màu trắng.", "th": "เหรอ งั้นฉันซื้อสีขาว", "my": "ဟုတ်လား။ ဒါဆို အဖြူရောင် ဝယ်မယ်။", "lo": "ແທ້ບໍ? ຄັນຊັ້ນຂ້ອຍຈະຊື້ສີຂາວ.", "en": "Really? Then I'll buy the white one."}},
+      {"s": "partner", "t": {"ko": "잘 골랐어요. 이제 계산하러 가요.", "vi": "Bạn chọn khéo đấy. Giờ mình đi tính tiền nhé.", "th": "เลือกได้ดีเลย ทีนี้ไปจ่ายเงินกันเถอะ", "my": "ရွေးတာ တော်တယ်။ အခု ငွေရှင်းဖို့ သွားရအောင်။", "lo": "ເລືອກໄດ້ດີ. ບາດນີ້ໄປຈ່າຍເງິນກັນເທາະ.", "en": "Good choice. Now let's go and pay."}}
+    ],
+    "vocab": [
+      {"ko": "옷", "vi": "quần áo", "th": "เสื้อผ้า", "my": "အဝတ်အစား", "lo": "ເສື້ອຜ້າ", "en": "clothes"},
+      {"ko": "입다", "vi": "mặc", "th": "ใส่, สวม", "my": "ဝတ်တယ်", "lo": "ນຸ່ງ, ໃສ່", "en": "to wear, to put on"},
+      {"ko": "크다", "vi": "to, lớn; rộng (quần áo)", "th": "ใหญ่", "my": "ကြီးတယ်", "lo": "ໃຫຍ່", "en": "to be big"},
+      {"ko": "색", "vi": "màu", "th": "สี", "my": "အရောင်", "lo": "ສີ", "en": "color"},
+      {"ko": "어울리다", "vi": "hợp", "th": "เหมาะ, เข้ากัน", "my": "လိုက်ဖက်တယ်", "lo": "ເໝາະ, ເຂົ້າກັນ", "en": "to suit, to look good on"}
+    ]
+  },
+  {
+    "id": "d-15",
+    "rel": "friend",
+    "title": {"ko": "한국어 수업 이야기", "vi": "Chuyện lớp học tiếng Hàn", "th": "คุยเรื่องเรียนภาษาเกาหลี", "my": "ကိုရီးယားစကားအတန်းအကြောင်း", "lo": "ລົມເລື່ອງຫ້ອງຮຽນພາສາເກົາຫຼີ", "en": "Talking About Korean Class"},
+    "situation": {"ko": "한국어 수업이 끝났어요. 친구와 수업 이야기를 해요.", "vi": "Buổi học tiếng Hàn vừa kết thúc. Bạn nói chuyện với một người bạn về buổi học.", "th": "เรียนภาษาเกาหลีเสร็จแล้ว คุยกับเพื่อนเรื่องการเรียน", "my": "ကိုရီးယားစကားအတန်း ပြီးသွားပါပြီ။ သူငယ်ချင်းနဲ့ အတန်းအကြောင်း ပြောပါတယ်။", "lo": "ຫ້ອງຮຽນພາສາເກົາຫຼີເລີກແລ້ວ. ລົມກັບໝູ່ເລື່ອງການຮຽນ.", "en": "Korean class has just ended. You talk with a friend about the class."},
+    "lines": [
+      {"s": "partner", "t": {"ko": "{learner} 씨, 오늘 수업 어땠어요?", "vi": "{learner} ơi, buổi học hôm nay thế nào?", "th": "คุณ {learner} วันนี้เรียนเป็นยังไงบ้าง", "my": "{learner}၊ ဒီနေ့ အတန်း ဘယ်လိုလဲ။", "lo": "{learner}, ມື້ນີ້ຮຽນເປັນແນວໃດ?", "en": "{learner}, how was class today?"}},
+      {"s": "learner", "t": {"ko": "재미있었지만 조금 어려웠어요. {partner} 씨는요?", "vi": "Vui nhưng hơi khó. Còn {partner} thì sao?", "th": "สนุกแต่ยากนิดหน่อย แล้วคุณ {partner} ล่ะ", "my": "စိတ်ဝင်စားစရာကောင်းပေမဲ့ နည်းနည်း ခက်တယ်။ {partner}ကော။", "lo": "ມ່ວນ ແຕ່ຍາກໜ້ອຍໜຶ່ງ. ແລ້ວ {partner} ເດ?", "en": "It was fun, but a little hard. How about you, {partner}?"}},
+      {"s": "partner", "t": {"ko": "저도 어려웠어요. 오늘은 숙제도 많아요.", "vi": "Mình cũng thấy khó. Hôm nay bài tập về nhà cũng nhiều nữa.", "th": "ฉันก็ว่ายาก วันนี้การบ้านก็เยอะด้วย", "my": "အတူတူပဲ၊ ခက်တယ်။ ဒီနေ့ အိမ်စာလည်း များတယ်။", "lo": "ຂ້ອຍກໍວ່າຍາກ. ມື້ນີ້ວຽກບ້ານກໍຫຼາຍ.", "en": "It was hard for me too. And there's a lot of homework today."}},
+      {"s": "learner", "t": {"ko": "맞아요. 다음 주에 시험도 있어요.", "vi": "Đúng vậy. Tuần sau còn có bài kiểm tra nữa.", "th": "ใช่ สัปดาห์หน้ามีสอบด้วย", "my": "ဟုတ်တယ်။ နောက်အပတ် စာမေးပွဲလည်း ရှိတယ်။", "lo": "ແມ່ນ. ອາທິດໜ້າມີສອບເສັງນຳ.", "en": "That's right. There's a test next week too."}},
+      {"s": "partner", "t": {"ko": "아, 시험이 무슨 요일이에요?", "vi": "À, bài kiểm tra vào thứ mấy vậy?", "th": "อ้อ สอบวันอะไร", "my": "ဪ၊ စာမေးပွဲက ဘာနေ့လဲ။", "lo": "ໂອ້, ສອບເສັງວັນໃດ?", "en": "Oh, what day is the test?"}},
+      {"s": "learner", "t": {"ko": "수요일이에요. 우리 같이 공부할까요?", "vi": "Thứ Tư. Mình cùng học với nhau nhé?", "th": "วันพุธ เราเรียนด้วยกันดีไหม", "my": "ဗုဒ္ဓဟူးနေ့ပါ။ အတူတူ စာကျက်ကြမလား။", "lo": "ວັນພຸດ. ພວກເຮົາຮຽນນຳກັນບໍ?", "en": "It's on Wednesday. Shall we study together?"}},
+      {"s": "partner", "t": {"ko": "좋아요. 내일 수업이 끝나고 도서관에 가요.", "vi": "Được đấy. Ngày mai học xong mình đi thư viện nhé.", "th": "ดีเลย พรุ่งนี้เรียนเสร็จแล้วไปห้องสมุดกันนะ", "my": "ကောင်းတယ်။ မနက်ဖြန် အတန်းပြီးရင် စာကြည့်တိုက် သွားရအောင်။", "lo": "ດີ. ມື້ອື່ນຮຽນແລ້ວໄປຫ້ອງສະໝຸດນຳກັນເດີ.", "en": "Sounds good. Let's go to the library after class tomorrow."}},
+      {"s": "learner", "t": {"ko": "네, 좋아요. 열심히 공부해서 시험을 잘 봐요.", "vi": "Ừ, được. Mình học chăm chỉ để làm bài kiểm tra thật tốt nhé.", "th": "ได้เลย ตั้งใจเรียนแล้วทำข้อสอบให้ดีกันนะ", "my": "အင်း၊ ကောင်းတယ်။ ကြိုးကြိုးစားစား စာကျက်ပြီး စာမေးပွဲ ကောင်းကောင်း ဖြေကြရအောင်။", "lo": "ໄດ້. ຕັ້ງໃຈຮຽນ ແລ້ວສອບເສັງໃຫ້ໄດ້ດີເດີ.", "en": "Okay, great. Let's study hard and do well on the test."}}
+    ],
+    "vocab": [
+      {"ko": "수업", "vi": "buổi học, tiết học", "th": "คาบเรียน, ชั้นเรียน", "my": "အတန်း၊ သင်တန်း", "lo": "ຊົ່ວໂມງຮຽນ, ຫ້ອງຮຽນ", "en": "class, lesson"},
+      {"ko": "어렵다", "vi": "khó", "th": "ยาก", "my": "ခက်တယ်", "lo": "ຍາກ", "en": "to be difficult"},
+      {"ko": "다음 주", "vi": "tuần sau", "th": "สัปดาห์หน้า", "my": "နောက်အပတ်", "lo": "ອາທິດໜ້າ", "en": "next week"},
+      {"ko": "시험", "vi": "bài kiểm tra, kỳ thi", "th": "การสอบ, ข้อสอบ", "my": "စာမေးပွဲ", "lo": "ການສອບເສັງ", "en": "test, exam"},
+      {"ko": "도서관", "vi": "thư viện", "th": "ห้องสมุด", "my": "စာကြည့်တိုက်", "lo": "ຫ້ອງສະໝຸດ", "en": "library"}
+    ]
+  },
+  {
+    "id": "d-16",
+    "rel": "friend",
+    "title": {"ko": "친구 집 찾아가기", "vi": "Tìm đường đến nhà bạn mình", "th": "หาทางไปบ้านเพื่อน", "my": "သူငယ်ချင်းအိမ်ကို ရှာသွားခြင်း", "lo": "ຊອກທາງໄປເຮືອນໝູ່", "en": "Finding a Friend's House"},
+    "situation": {"ko": "친구 집에 놀러 가요. 전화로 가는 길을 물어요.", "vi": "Bạn đến nhà một người bạn chơi. Bạn gọi điện hỏi đường đi.", "th": "ไปเที่ยวบ้านเพื่อน โทรศัพท์ถามทางไป", "my": "သူငယ်ချင်းအိမ်ကို အလည်သွားပါတယ်။ ဖုန်းနဲ့ သွားရမယ့်လမ်းကို မေးပါတယ်။", "lo": "ໄປຫຼິ້ນເຮືອນໝູ່. ໂທລະສັບຖາມທາງໄປ.", "en": "You are going to visit a friend's home. You ask for directions on the phone."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "여보세요? {partner} 씨 집에 어떻게 가요?", "vi": "A lô? Đến nhà {partner} thì đi thế nào?", "th": "ฮัลโหล ไปบ้านคุณ {partner} ยังไง", "my": "ဟဲလို။ {partner}အိမ်ကို ဘယ်လိုသွားရမလဲ။", "lo": "ຮາໂຫຼ? ໄປເຮືອນ {partner} ແນວໃດ?", "en": "Hello? How do I get to your house, {partner}?"}},
+      {"s": "partner", "t": {"ko": "지하철 이 호선을 타고 강남역에서 내리세요.", "vi": "Bạn đi tàu điện ngầm tuyến số 2 rồi xuống ở ga Gangnam nhé.", "th": "นั่งรถไฟใต้ดินสาย 2 แล้วลงที่สถานีคังนัมนะ", "my": "မြေအောက်ရထား လိုင်း 2 ကို စီးပြီး ဂန်နမ်ဘူတာမှာ ဆင်းပါ။", "lo": "ນັ່ງລົດໄຟໃຕ້ດິນສາຍ 2 ແລ້ວລົງທີ່ສະຖານີຄັງນຳເດີ.", "en": "Take subway Line 2 and get off at Gangnam Station."}},
+      {"s": "learner", "t": {"ko": "네. 몇 번 출구로 나가요?", "vi": "Ừ. Mình ra cửa số mấy?", "th": "ได้ ออกทางออกหมายเลขอะไร", "my": "ဟုတ်ကဲ့။ ထွက်ပေါက် နံပါတ် ဘယ်လောက်က ထွက်ရမလဲ။", "lo": "ໄດ້. ອອກທາງອອກເລກໃດ?", "en": "Okay. Which exit should I take?"}},
+      {"s": "partner", "t": {"ko": "삼 번 출구로 나오세요.", "vi": "Bạn ra cửa số 3 nhé.", "th": "ออกทางออก 3 นะ", "my": "ထွက်ပေါက် နံပါတ် 3 က ထွက်ခဲ့ပါ။", "lo": "ອອກທາງອອກເລກ 3 ເດີ.", "en": "Come out of Exit 3."}},
+      {"s": "learner", "t": {"ko": "출구에서 집까지 멀어요?", "vi": "Từ cửa ra đến nhà bạn có xa không?", "th": "จากทางออกถึงบ้านไกลไหม", "my": "ထွက်ပေါက်ကနေ အိမ်အထိ ဝေးလား။", "lo": "ຈາກທາງອອກຫາເຮືອນໄກບໍ?", "en": "Is it far from the exit to your house?"}},
+      {"s": "partner", "t": {"ko": "아니요, 가까워요. 똑바로 오면 편의점이 있어요.", "vi": "Không, gần thôi. Bạn đi thẳng sẽ thấy cửa hàng tiện lợi.", "th": "ไม่ ใกล้ ๆ เอง เดินตรงมาจะมีร้านสะดวกซื้อ", "my": "ဟင့်အင်း၊ နီးပါတယ်။ တည့်တည့်လာရင် စတိုးဆိုင် ရှိတယ်။", "lo": "ບໍ່, ໃກ້ໆ. ຍ່າງຊື່ມາຈະມີຮ້ານສະດວກຊື້.", "en": "No, it's close. If you come straight, there's a convenience store."}},
+      {"s": "learner", "t": {"ko": "네, 알겠어요. 편의점에서 다시 전화할게요.", "vi": "Ừ, mình biết rồi. Đến cửa hàng tiện lợi mình sẽ gọi lại.", "th": "ได้ เข้าใจแล้ว ฉันจะโทรหาอีกทีจากร้านสะดวกซื้อ", "my": "ဟုတ်ကဲ့၊ သိပါပြီ။ စတိုးဆိုင်ကနေ ဖုန်းထပ်ဆက်မယ်။", "lo": "ໄດ້, ເຂົ້າໃຈແລ້ວ. ຂ້ອຍຈະໂທຫາອີກຈາກຮ້ານສະດວກຊື້.", "en": "Okay, got it. I'll call you again from the convenience store."}},
+      {"s": "partner", "t": {"ko": "제가 편의점 앞에서 기다릴게요. 조심해서 오세요, {learner} 씨.", "vi": "Mình sẽ đợi trước cửa hàng tiện lợi. {learner} đi cẩn thận nhé.", "th": "ฉันจะรออยู่หน้าร้านสะดวกซื้อ เดินทางดี ๆ นะ คุณ {learner}", "my": "စတိုးဆိုင်ရှေ့မှာ စောင့်နေမယ်။ ဂရုစိုက်ပြီး လာခဲ့နော်၊ {learner}။", "lo": "ຂ້ອຍຈະລໍຖ້າຢູ່ໜ້າຮ້ານສະດວກຊື້. ເດີນທາງດີໆເດີ, {learner}.", "en": "I'll wait in front of the convenience store. Come safely, {learner}."}}
+    ],
+    "vocab": [
+      {"ko": "지하철", "vi": "tàu điện ngầm", "th": "รถไฟใต้ดิน", "my": "မြေအောက်ရထား", "lo": "ລົດໄຟໃຕ້ດິນ", "en": "subway"},
+      {"ko": "타다", "vi": "đi, lên (xe, tàu)", "th": "ขึ้น, นั่ง (รถ)", "my": "စီးတယ်", "lo": "ຂີ່, ນັ່ງ (ລົດ)", "en": "to ride, to take"},
+      {"ko": "내리다", "vi": "xuống (xe, tàu)", "th": "ลง (รถ)", "my": "ဆင်းတယ်", "lo": "ລົງ (ລົດ)", "en": "to get off"},
+      {"ko": "출구", "vi": "cửa ra, lối ra", "th": "ทางออก", "my": "ထွက်ပေါက်", "lo": "ທາງອອກ", "en": "exit"},
+      {"ko": "편의점", "vi": "cửa hàng tiện lợi", "th": "ร้านสะดวกซื้อ", "my": "စတိုးဆိုင် (၂၄ နာရီဆိုင်)", "lo": "ຮ້ານສະດວກຊື້", "en": "convenience store"}
+    ]
+  },
+  {
+    "id": "d-17",
+    "rel": "friend",
+    "title": {"ko": "고향 음식 대접하기", "vi": "Đãi bạn mình món ăn quê hương", "th": "เลี้ยงอาหารบ้านเกิด", "my": "ဇာတိမြေအစားအစာနဲ့ ဧည့်ခံခြင်း", "lo": "ລ້ຽງອາຫານບ້ານເກີດ", "en": "Serving Food from Home"},
+    "situation": {"ko": "친구를 집에 초대해서 {country} 음식을 대접해요.", "vi": "Bạn mời một người bạn đến nhà và đãi món ăn {country}.", "th": "เชิญเพื่อนมาที่บ้านและเลี้ยงอาหาร{country}", "my": "သူငယ်ချင်းကို အိမ်ဖိတ်ပြီး {country}အစားအစာနဲ့ ဧည့်ခံပါတယ်။", "lo": "ເຊີນໝູ່ມາເຮືອນ ແລະ ລ້ຽງອາຫານ{country}.", "en": "You invite a friend to your home and serve food from {country}."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "어서 오세요, {partner} 씨. 여기 앉으세요.", "vi": "Mời {partner} vào. Bạn ngồi đây nhé.", "th": "เชิญเลย คุณ {partner} นั่งตรงนี้นะ", "my": "ဝင်ခဲ့ပါ၊ {partner}။ ဒီမှာ ထိုင်ပါ။", "lo": "ເຊີນເຂົ້າມາ, {partner}. ນັ່ງຢູ່ນີ້ເດີ.", "en": "Welcome, {partner}. Please sit here."}},
+      {"s": "partner", "t": {"ko": "초대해 줘서 고마워요. 와, 음식이 많네요!", "vi": "Cảm ơn bạn đã mời mình. Ồ, nhiều món quá!", "th": "ขอบคุณที่ชวนมานะ ว้าว อาหารเยอะจัง!", "my": "ဖိတ်ပေးလို့ ကျေးဇူးပါ။ ဝါး၊ အစားအစာတွေ အများကြီးပဲ။", "lo": "ຂອບໃຈທີ່ເຊີນມາ. ໂອ້, ອາຫານຫຼາຍແທ້!", "en": "Thank you for inviting me. Wow, there's so much food!"}},
+      {"s": "learner", "t": {"ko": "오늘은 {country} 음식을 만들었어요. 한번 드셔 보세요.", "vi": "Hôm nay mình nấu món ăn {country}. Bạn ăn thử nhé.", "th": "วันนี้ฉันทำอาหาร{country} ลองชิมดูนะ", "my": "ဒီနေ့ {country}အစားအစာ ချက်ထားတယ်။ တစ်ခါ စားကြည့်ပါဦး။", "lo": "ມື້ນີ້ຂ້ອຍເຮັດອາຫານ{country}. ລອງຊີມເບິ່ງເດີ.", "en": "Today I made food from {country}. Please try some."}},
+      {"s": "partner", "t": {"ko": "{country} 음식은 처음 먹어 봐요. 잘 먹겠습니다.", "vi": "Lần đầu mình ăn món ăn {country} đấy. Cảm ơn bạn, mình ăn nhé.", "th": "ฉันกินอาหาร{country}เป็นครั้งแรก ขอบคุณสำหรับอาหารนะ", "my": "{country}အစားအစာကို ပထမဆုံး စားဖူးတာပါ။ စားပါမယ်။", "lo": "ຂ້ອຍກິນອາຫານ{country}ເປັນເທື່ອທຳອິດ. ຂອບໃຈສຳລັບອາຫານ.", "en": "It's my first time eating food from {country}. Thank you for the meal."}},
+      {"s": "learner", "t": {"ko": "맛이 어때요? 맵지 않아요?", "vi": "Vị thế nào? Không cay chứ?", "th": "รสชาติเป็นยังไง ไม่เผ็ดใช่ไหม", "my": "အရသာ ဘယ်လိုလဲ။ မစပ်ဘူးလား။", "lo": "ລົດຊາດເປັນແນວໃດ? ບໍ່ເຜັດບໍ?", "en": "How does it taste? Isn't it spicy?"}},
+      {"s": "partner", "t": {"ko": "괜찮아요. 안 맵고 아주 맛있어요.", "vi": "Không sao. Không cay mà rất ngon.", "th": "ไม่เป็นไร ไม่เผ็ดและอร่อยมาก", "my": "ရပါတယ်။ မစပ်ဘဲ အရမ်း စားကောင်းတယ်။", "lo": "ບໍ່ເປັນຫຍັງ. ບໍ່ເຜັດ ແລະ ແຊບຫຼາຍ.", "en": "It's fine. It's not spicy, and it's very tasty."}},
+      {"s": "learner", "t": {"ko": "다행이에요. 많이 있으니까 더 드세요.", "vi": "May quá. Còn nhiều lắm, bạn ăn thêm đi nhé.", "th": "ดีจังเลย มีเยอะ กินอีกนะ", "my": "တော်သေးတာပေါ့။ အများကြီး ရှိလို့ ထပ်စားပါဦး။", "lo": "ດີແລ້ວ. ມີຫຼາຍ, ກິນຕື່ມອີກເດີ.", "en": "I'm glad. There's plenty, so please have some more."}},
+      {"s": "partner", "t": {"ko": "네, 고마워요. {learner} 씨는 요리를 정말 잘하네요.", "vi": "Ừ, cảm ơn bạn. {learner} nấu ăn giỏi thật đấy.", "th": "ได้ ขอบคุณนะ คุณ {learner} ทำอาหารเก่งจริง ๆ", "my": "ဟုတ်ကဲ့၊ ကျေးဇူးပါ။ {learner}က ဟင်းချက် တကယ်တော်တာပဲ။", "lo": "ໄດ້, ຂອບໃຈ. {learner} ເຮັດອາຫານເກັ່ງແທ້ໆ.", "en": "Okay, thank you. You're a really good cook, {learner}."}}
+    ],
+    "vocab": [
+      {"ko": "초대하다", "vi": "mời", "th": "เชิญ, ชวน", "my": "ဖိတ်တယ်", "lo": "ເຊີນ", "en": "to invite"},
+      {"ko": "음식", "vi": "món ăn, thức ăn", "th": "อาหาร", "my": "အစားအစာ", "lo": "ອາຫານ", "en": "food"},
+      {"ko": "맛", "vi": "vị, mùi vị", "th": "รสชาติ", "my": "အရသာ", "lo": "ລົດຊາດ", "en": "taste"},
+      {"ko": "맵다", "vi": "cay", "th": "เผ็ด", "my": "စပ်တယ်", "lo": "ເຜັດ", "en": "to be spicy"},
+      {"ko": "요리", "vi": "việc nấu ăn; món ăn", "th": "การทำอาหาร; อาหาร", "my": "ဟင်းချက်ခြင်း; ဟင်းလျာ", "lo": "ການເຮັດອາຫານ; ອາຫານ", "en": "cooking; dish"}
+    ]
+  },
+  {
+    "id": "d-18",
+    "rel": "friend",
+    "title": {"ko": "같이 운동하기", "vi": "Cùng nhau tập thể dục", "th": "ออกกำลังกายด้วยกัน", "my": "အတူတူ လေ့ကျင့်ခန်းလုပ်ခြင်း", "lo": "ອອກກຳລັງກາຍນຳກັນ", "en": "Exercising Together"},
+    "situation": {"ko": "친구와 같이 운동을 시작하기로 해요.", "vi": "Bạn và một người bạn quyết định bắt đầu tập thể dục cùng nhau.", "th": "ตกลงกับเพื่อนว่าจะเริ่มออกกำลังกายด้วยกัน", "my": "သူငယ်ချင်းနဲ့ အတူတူ လေ့ကျင့်ခန်း စလုပ်ဖို့ ဆုံးဖြတ်ပါတယ်။", "lo": "ຕົກລົງກັບໝູ່ວ່າຈະເລີ່ມອອກກຳລັງກາຍນຳກັນ.", "en": "You and a friend decide to start exercising together."},
+    "lines": [
+      {"s": "partner", "t": {"ko": "{learner} 씨, 요즘 운동해요?", "vi": "{learner} ơi, dạo này bạn có tập thể dục không?", "th": "คุณ {learner} ช่วงนี้ออกกำลังกายไหม", "my": "{learner}၊ အခုတလော လေ့ကျင့်ခန်း လုပ်လား။", "lo": "{learner}, ໄລຍະນີ້ອອກກຳລັງກາຍບໍ?", "en": "{learner}, do you exercise these days?"}},
+      {"s": "learner", "t": {"ko": "아니요, 요즘 운동을 안 해요. 그래서 자주 피곤해요.", "vi": "Không, dạo này mình không tập. Vì thế mình hay bị mệt.", "th": "ไม่ ช่วงนี้ไม่ได้ออกกำลังกาย ก็เลยเหนื่อยบ่อย", "my": "ဟင့်အင်း၊ အခုတလော လေ့ကျင့်ခန်း မလုပ်ဘူး။ ဒါကြောင့် ခဏခဏ ပင်ပန်းတယ်။", "lo": "ບໍ່, ໄລຍະນີ້ບໍ່ໄດ້ອອກກຳລັງກາຍ. ກໍເລີຍເມື່ອຍເລື້ອຍໆ.", "en": "No, I don't exercise these days. So I often feel tired."}},
+      {"s": "partner", "t": {"ko": "저도 그래요. 우리 공원에서 같이 걸을까요?", "vi": "Mình cũng vậy. Mình cùng đi bộ ở công viên nhé?", "th": "ฉันก็เหมือนกัน เราไปเดินที่สวนสาธารณะด้วยกันไหม", "my": "အတူတူပဲ။ ပန်းခြံမှာ အတူတူ လမ်းလျှောက်ကြမလား။", "lo": "ຂ້ອຍກໍຄືກັນ. ພວກເຮົາໄປຍ່າງຢູ່ສວນສາທາລະນະນຳກັນບໍ?", "en": "Me too. Shall we walk in the park together?"}},
+      {"s": "learner", "t": {"ko": "좋아요! 같이 하면 재미있을 거예요.", "vi": "Hay đấy! Tập cùng nhau chắc sẽ vui.", "th": "ดีเลย! ทำด้วยกันน่าจะสนุก", "my": "ကောင်းတယ်။ အတူတူလုပ်ရင် ပျော်စရာကောင်းမှာပါ။", "lo": "ດີ! ເຮັດນຳກັນຄົງຈະມ່ວນ.", "en": "Sounds good! It'll be fun if we do it together."}},
+      {"s": "partner", "t": {"ko": "그럼 내일부터 시작해요. 아침 일곱 시에 공원 앞에서 만나요.", "vi": "Vậy mình bắt đầu từ ngày mai nhé. Bảy giờ sáng gặp nhau trước công viên.", "th": "งั้นเริ่มตั้งแต่พรุ่งนี้นะ เจอกันเจ็ดโมงเช้าที่หน้าสวนสาธารณะ", "my": "ဒါဆို မနက်ဖြန်ကစပြီး လုပ်ရအောင်။ မနက် ခုနစ်နာရီ ပန်းခြံရှေ့မှာ တွေ့မယ်။", "lo": "ຄັນຊັ້ນເລີ່ມແຕ່ມື້ອື່ນເດີ. ພົບກັນເຈັດໂມງເຊົ້າຢູ່ໜ້າສວນສາທາລະນະ.", "en": "Then let's start tomorrow. Let's meet in front of the park at seven in the morning."}},
+      {"s": "learner", "t": {"ko": "일곱 시요? 저는 아침에 잘 못 일어나요.", "vi": "Bảy giờ à? Buổi sáng mình khó dậy lắm.", "th": "เจ็ดโมงเหรอ ตอนเช้าฉันตื่นไม่ค่อยไหว", "my": "ခုနစ်နာရီလား။ မနက်ဆို အိပ်ရာက သိပ်မထနိုင်ဘူး။", "lo": "ເຈັດໂມງບໍ? ຕອນເຊົ້າຂ້ອຍຕື່ນບໍ່ຄ່ອຍໄຫວ.", "en": "Seven? I'm not good at getting up in the morning."}},
+      {"s": "partner", "t": {"ko": "괜찮아요. 제가 여섯 시 반에 전화할게요.", "vi": "Không sao. Sáu rưỡi mình sẽ gọi điện cho bạn.", "th": "ไม่เป็นไร ฉันจะโทรหาตอนหกโมงครึ่ง", "my": "ရပါတယ်။ ခြောက်နာရီခွဲမှာ ဖုန်းဆက်ပေးမယ်။", "lo": "ບໍ່ເປັນຫຍັງ. ຂ້ອຍຈະໂທຫາຕອນຫົກໂມງເຄິ່ງ.", "en": "That's okay. I'll call you at six thirty."}},
+      {"s": "learner", "t": {"ko": "고마워요, {partner} 씨. 그럼 내일 아침에 봐요.", "vi": "Cảm ơn {partner} nhé. Vậy hẹn gặp bạn sáng mai.", "th": "ขอบคุณนะ คุณ {partner} งั้นเจอกันพรุ่งนี้เช้า", "my": "ကျေးဇူးပါ၊ {partner}။ ဒါဆို မနက်ဖြန်မနက် တွေ့မယ်နော်။", "lo": "ຂອບໃຈ, {partner}. ຄັນຊັ້ນພົບກັນມື້ອື່ນເຊົ້າເດີ.", "en": "Thank you, {partner}. See you tomorrow morning, then."}}
+    ],
+    "vocab": [
+      {"ko": "운동하다", "vi": "tập thể dục, vận động", "th": "ออกกำลังกาย", "my": "လေ့ကျင့်ခန်းလုပ်တယ်", "lo": "ອອກກຳລັງກາຍ", "en": "to exercise"},
+      {"ko": "피곤하다", "vi": "mệt", "th": "เหนื่อย", "my": "ပင်ပန်းတယ်", "lo": "ເມື່ອຍ", "en": "to be tired"},
+      {"ko": "공원", "vi": "công viên", "th": "สวนสาธารณะ", "my": "ပန်းခြံ", "lo": "ສວນສາທາລະນະ", "en": "park"},
+      {"ko": "걷다", "vi": "đi bộ", "th": "เดิน", "my": "လမ်းလျှောက်တယ်", "lo": "ຍ່າງ", "en": "to walk"},
+      {"ko": "시작하다", "vi": "bắt đầu", "th": "เริ่ม, เริ่มต้น", "my": "စတယ်", "lo": "ເລີ່ມ, ເລີ່ມຕົ້ນ", "en": "to start"}
+    ]
+  },
+  {
+    "id": "d-19",
+    "rel": "both",
+    "title": {"ko": "병원에서", "vi": "Ở bệnh viện", "th": "ที่โรงพยาบาล", "my": "ဆေးရုံမှာ", "lo": "ຢູ່ໂຮງໝໍ", "en": "At the Hospital"},
+    "situation": {"ko": "몸이 아파서 같이 병원에 왔어요. 의사 선생님을 만나요.", "vi": "Bạn bị ốm nên hai người cùng đến bệnh viện. Bạn gặp bác sĩ.", "th": "ไม่สบายจึงมาโรงพยาบาลด้วยกัน และพบคุณหมอ", "my": "နေမကောင်းလို့ ဆေးရုံကို အတူတူ လာပါတယ်။ ဆရာဝန်နဲ့ တွေ့ပါတယ်။", "lo": "ບໍ່ສະບາຍ ຈຶ່ງມາໂຮງໝໍນຳກັນ. ພົບທ່ານໝໍ.", "en": "You are sick, so the two of you came to the hospital together. You see the doctor."},
+    "lines": [
+      {"s": "partner", "t": {"ko": "{learner} 씨, 많이 아프지요? 이제 같이 들어가요.", "vi": "{learner}, bạn đau lắm phải không? Giờ chúng ta cùng vào nhé.", "th": "คุณ {learner} ปวดมากใช่ไหม ตอนนี้เข้าไปด้วยกันนะ", "my": "{learner}၊ အရမ်း နာနေတယ် မဟုတ်လား။ အခု အတူတူ ဝင်ရအောင်။", "lo": "{learner}, ເຈັບຫຼາຍແມ່ນບໍ? ດຽວນີ້ເຂົ້າໄປນຳກັນເດີ.", "en": "{learner}, it hurts a lot, doesn't it? Let's go in together now."}},
+      {"s": "other", "name": {"ko": "의사", "vi": "Bác sĩ", "th": "หมอ", "my": "ဆရာဝန်", "lo": "ທ່ານໝໍ", "en": "Doctor"}, "t": {"ko": "안녕하세요? 어디가 아프세요?", "vi": "Xin chào. Anh/chị đau ở đâu?", "th": "สวัสดี ไม่สบายตรงไหน", "my": "မင်္ဂလာပါ။ ဘယ်နား နာလို့လဲ။", "lo": "ສະບາຍດີ. ເຈັບບ່ອນໃດ?", "en": "Hello. Where does it hurt?"}},
+      {"s": "learner", "t": {"ko": "배가 많이 아파요. 밥도 못 먹었어요.", "vi": "Tôi đau bụng lắm. Cơm cũng không ăn được.", "th": "ฉันปวดท้องมาก กินข้าวก็ไม่ได้", "my": "ဗိုက် အရမ်း နာနေပါတယ်။ ထမင်းလည်း မစားနိုင်ခဲ့ပါဘူး။", "lo": "ຂ້ອຍເຈັບທ້ອງຫຼາຍ. ກິນເຂົ້າກໍບໍ່ໄດ້.", "en": "My stomach hurts a lot. I couldn't eat, either."}},
+      {"s": "other", "name": {"ko": "의사", "vi": "Bác sĩ", "th": "หมอ", "my": "ဆရာဝန်", "lo": "ທ່ານໝໍ", "en": "Doctor"}, "t": {"ko": "언제부터 아프셨어요?", "vi": "Anh/chị đau từ khi nào?", "th": "ปวดมาตั้งแต่เมื่อไร", "my": "ဘယ်တုန်းကစပြီး နာတာလဲ။", "lo": "ເຈັບມາຕັ້ງແຕ່ຕອນໃດ?", "en": "Since when has it been hurting?"}},
+      {"s": "learner", "t": {"ko": "어제 저녁부터 아팠어요.", "vi": "Tôi đau từ tối hôm qua.", "th": "ปวดตั้งแต่เย็นเมื่อวาน", "my": "မနေ့ညနေကစပြီး နာတာပါ။", "lo": "ເຈັບຕັ້ງແຕ່ຕອນແລງມື້ວານນີ້.", "en": "It has hurt since yesterday evening."}},
+      {"s": "other", "name": {"ko": "의사", "vi": "Bác sĩ", "th": "หมอ", "my": "ဆရာဝန်", "lo": "ທ່ານໝໍ", "en": "Doctor"}, "t": {"ko": "약을 드릴게요. 오늘은 매운 음식을 드시지 마세요.", "vi": "Tôi sẽ kê thuốc cho anh/chị. Hôm nay anh/chị đừng ăn đồ cay nhé.", "th": "จะให้ยาไปนะ วันนี้อย่ากินอาหารเผ็ด", "my": "ဆေး ပေးလိုက်ပါမယ်။ ဒီနေ့ စပ်တဲ့ အစားအစာ မစားပါနဲ့။", "lo": "ຈະໃຫ້ຢາເດີ. ມື້ນີ້ຢ່າກິນອາຫານເຜັດ.", "en": "I'll give you some medicine. Don't eat spicy food today."}},
+      {"s": "learner", "t": {"ko": "선생님, 밥은 먹어도 돼요?", "vi": "Thưa bác sĩ, tôi ăn cơm có được không?", "th": "คุณหมอ กินข้าวได้ไหม", "my": "ဒေါက်တာ၊ ထမင်း စားလို့ရလား။", "lo": "ທ່ານໝໍ, ກິນເຂົ້າໄດ້ບໍ?", "en": "Doctor, is it okay for me to eat?"}},
+      {"s": "other", "name": {"ko": "의사", "vi": "Bác sĩ", "th": "หมอ", "my": "ဆရာဝန်", "lo": "ທ່ານໝໍ", "en": "Doctor"}, "t": {"ko": "네, 오늘은 죽을 드세요. 그리고 집에서 푹 쉬세요.", "vi": "Được, hôm nay anh/chị hãy ăn cháo. Và hãy nghỉ ngơi thật nhiều ở nhà nhé.", "th": "ได้ วันนี้กินโจ๊กนะ แล้วก็พักผ่อนเยอะ ๆ ที่บ้าน", "my": "ရပါတယ်၊ ဒီနေ့ ဆန်ပြုတ် သောက်ပါ။ ပြီးတော့ အိမ်မှာ ကောင်းကောင်း အနားယူပါ။", "lo": "ໄດ້, ມື້ນີ້ກິນເຂົ້າປຽກເດີ. ແລ້ວກໍພັກຜ່ອນຫຼາຍໆຢູ່ເຮືອນ.", "en": "Yes, have rice porridge today. And get plenty of rest at home."}},
+      {"s": "learner", "t": {"ko": "네, 알겠습니다. 감사합니다.", "vi": "Vâng, tôi hiểu rồi. Cảm ơn bác sĩ.", "th": "ได้ เข้าใจแล้ว ขอบคุณ", "my": "ဟုတ်ကဲ့၊ နားလည်ပါပြီ။ ကျေးဇူးတင်ပါတယ်။", "lo": "ເຈົ້າ, ເຂົ້າໃຈແລ້ວ. ຂອບໃຈ.", "en": "Yes, I understand. Thank you."}},
+      {"s": "partner", "t": {"ko": "{learner} 씨, 제가 죽을 사 줄게요.", "vi": "{learner}, tôi sẽ mua cháo cho bạn.", "th": "คุณ {learner} ฉันจะซื้อโจ๊กให้นะ", "my": "{learner}၊ ဆန်ပြုတ် ဝယ်ပေးမယ်နော်။", "lo": "{learner}, ຂ້ອຍຈະຊື້ເຂົ້າປຽກໃຫ້ເດີ.", "en": "{learner}, I'll buy you some porridge."}}
+    ],
+    "vocab": [
+      {"ko": "배", "vi": "bụng", "th": "ท้อง", "my": "ဗိုက်", "lo": "ທ້ອງ", "en": "stomach, belly"},
+      {"ko": "언제부터", "vi": "từ khi nào", "th": "ตั้งแต่เมื่อไร", "my": "ဘယ်တုန်းကစပြီး", "lo": "ຕັ້ງແຕ່ຕອນໃດ", "en": "since when"},
+      {"ko": "맵다", "vi": "cay", "th": "เผ็ด", "my": "စပ်တယ်", "lo": "ເຜັດ", "en": "to be spicy"},
+      {"ko": "죽", "vi": "cháo", "th": "โจ๊ก, ข้าวต้ม", "my": "ဆန်ပြုတ်", "lo": "ເຂົ້າປຽກ", "en": "rice porridge"},
+      {"ko": "쉬다", "vi": "nghỉ, nghỉ ngơi", "th": "พักผ่อน", "my": "အနားယူတယ်", "lo": "ພັກຜ່ອນ", "en": "to rest"}
+    ]
+  },
+  {
+    "id": "d-20",
+    "rel": "both",
+    "title": {"ko": "약국에서", "vi": "Ở hiệu thuốc", "th": "ที่ร้านขายยา", "my": "ဆေးဆိုင်မှာ", "lo": "ຢູ່ຮ້ານຂາຍຢາ", "en": "At the Pharmacy"},
+    "situation": {"ko": "약국에서 감기약을 사요.", "vi": "Bạn mua thuốc cảm ở hiệu thuốc.", "th": "ซื้อยาแก้หวัดที่ร้านขายยา", "my": "ဆေးဆိုင်မှာ အအေးမိပျောက်ဆေး ဝယ်ပါတယ်။", "lo": "ຊື້ຢາແກ້ຫວັດຢູ່ຮ້ານຂາຍຢາ.", "en": "You buy cold medicine at the pharmacy."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "{partner} 씨, 저기 약국이 있어요. 감기약을 사야 돼요.", "vi": "{partner}, đằng kia có hiệu thuốc. Tôi phải mua thuốc cảm.", "th": "คุณ {partner} ตรงนั้นมีร้านขายยา ฉันต้องซื้อยาแก้หวัด", "my": "{partner}၊ ဟိုမှာ ဆေးဆိုင် ရှိတယ်။ အအေးမိပျောက်ဆေး ဝယ်ရမယ်။", "lo": "{partner}, ຢູ່ພຸ້ນມີຮ້ານຂາຍຢາ. ຂ້ອຍຕ້ອງຊື້ຢາແກ້ຫວັດ.", "en": "{partner}, there's a pharmacy over there. I need to buy cold medicine."}},
+      {"s": "partner", "t": {"ko": "아직 목이 아파요? 같이 들어가요.", "vi": "Bạn vẫn còn đau họng à? Chúng ta cùng vào nhé.", "th": "ยังเจ็บคออยู่เหรอ เข้าไปด้วยกันนะ", "my": "လည်ချောင်း နာနေတုန်းပဲလား။ အတူတူ ဝင်ရအောင်။", "lo": "ຍັງເຈັບຄໍຢູ່ບໍ? ເຂົ້າໄປນຳກັນເດີ.", "en": "Does your throat still hurt? Let's go in together."}},
+      {"s": "other", "name": {"ko": "약사", "vi": "Dược sĩ", "th": "เภสัชกร", "my": "ဆေးဝါးကျွမ်းကျင်သူ", "lo": "ເພສັດຊະກອນ", "en": "Pharmacist"}, "t": {"ko": "어서 오세요. 뭘 드릴까요?", "vi": "Xin chào anh/chị. Anh/chị cần gì ạ?", "th": "ยินดีต้อนรับ รับอะไรดี", "my": "ကြိုဆိုပါတယ်။ ဘာပေးရမလဲ။", "lo": "ຍິນດີຕ້ອນຮັບ. ຮັບຫຍັງດີ?", "en": "Welcome. What can I get you?"}},
+      {"s": "learner", "t": {"ko": "감기약 주세요. 목이 아프고 기침을 해요.", "vi": "Cho tôi thuốc cảm. Tôi bị đau họng và ho.", "th": "ขอยาแก้หวัดหน่อย ฉันเจ็บคอและไอ", "my": "အအေးမိပျောက်ဆေး ပေးပါ။ လည်ချောင်းနာပြီး ချောင်းဆိုးနေပါတယ်။", "lo": "ຂໍຢາແກ້ຫວັດແດ່. ຂ້ອຍເຈັບຄໍ ແລະ ໄອ.", "en": "Cold medicine, please. My throat hurts and I have a cough."}},
+      {"s": "other", "name": {"ko": "약사", "vi": "Dược sĩ", "th": "เภสัชกร", "my": "ဆေးဝါးကျွမ်းကျင်သူ", "lo": "ເພສັດຊະກອນ", "en": "Pharmacist"}, "t": {"ko": "그럼 이 약이 좋아요. 하루에 세 번, 식사 후에 드세요.", "vi": "Vậy thì thuốc này tốt đấy. Anh/chị uống ngày 3 lần, sau bữa ăn nhé.", "th": "ถ้าอย่างนั้นยานี้ดี กินวันละ 3 ครั้ง หลังอาหาร", "my": "ဒါဆို ဒီဆေး ကောင်းပါတယ်။ တစ်နေ့ သုံးကြိမ်၊ အစာစားပြီးမှ သောက်ပါ။", "lo": "ຄັນຊັ້ນຢານີ້ດີ. ກິນມື້ລະ 3 ເທື່ອ ຫຼັງອາຫານ.", "en": "Then this medicine is good. Take it three times a day, after meals."}},
+      {"s": "learner", "t": {"ko": "네, 알겠습니다. 얼마예요?", "vi": "Vâng, tôi hiểu rồi. Bao nhiêu tiền ạ?", "th": "ได้ เข้าใจแล้ว ราคาเท่าไร", "my": "ဟုတ်ကဲ့၊ နားလည်ပါပြီ။ ဘယ်လောက်လဲ။", "lo": "ເຈົ້າ, ເຂົ້າໃຈແລ້ວ. ລາຄາເທົ່າໃດ?", "en": "Okay, I understand. How much is it?"}},
+      {"s": "other", "name": {"ko": "약사", "vi": "Dược sĩ", "th": "เภสัชกร", "my": "ဆေးဝါးကျွမ်းကျင်သူ", "lo": "ເພສັດຊະກອນ", "en": "Pharmacist"}, "t": {"ko": "사천 원입니다.", "vi": "4.000 won ạ.", "th": "4,000 วอน", "my": "ဝမ် 4,000 ပါ။", "lo": "4,000 ວອນ.", "en": "It's 4,000 won."}},
+      {"s": "learner", "t": {"ko": "여기 있어요. 감사합니다.", "vi": "Tiền đây ạ. Cảm ơn.", "th": "นี่เงิน ขอบคุณ", "my": "ဒီမှာပါ။ ကျေးဇူးတင်ပါတယ်။", "lo": "ນີ້ເດີ. ຂອບໃຈ.", "en": "Here you are. Thank you."}},
+      {"s": "partner", "t": {"ko": "{learner} 씨, 오늘은 약을 먹고 일찍 자요.", "vi": "{learner}, hôm nay bạn uống thuốc rồi đi ngủ sớm nhé.", "th": "คุณ {learner} วันนี้กินยาแล้วนอนเร็ว ๆ นะ", "my": "{learner}၊ ဒီနေ့ ဆေးသောက်ပြီး စောစော အိပ်နော်။", "lo": "{learner}, ມື້ນີ້ກິນຢາແລ້ວນອນໄວໆເດີ.", "en": "{learner}, take your medicine and go to bed early today."}},
+      {"s": "learner", "t": {"ko": "네, 일찍 잘게요. 고마워요.", "vi": "Vâng, tôi sẽ ngủ sớm. Cảm ơn bạn.", "th": "ได้ ฉันจะนอนเร็ว ขอบคุณนะ", "my": "ဟုတ်ကဲ့၊ စောစော အိပ်ပါ့မယ်။ ကျေးဇူးပါ။", "lo": "ໄດ້, ຂ້ອຍຈະນອນໄວ. ຂອບໃຈ.", "en": "Okay, I'll go to bed early. Thanks."}}
+    ],
+    "vocab": [
+      {"ko": "약국", "vi": "hiệu thuốc, nhà thuốc", "th": "ร้านขายยา", "my": "ဆေးဆိုင်", "lo": "ຮ້ານຂາຍຢາ", "en": "pharmacy"},
+      {"ko": "감기약", "vi": "thuốc cảm", "th": "ยาแก้หวัด", "my": "အအေးမိပျောက်ဆေး", "lo": "ຢາແກ້ຫວັດ", "en": "cold medicine"},
+      {"ko": "기침", "vi": "ho, cơn ho", "th": "อาการไอ", "my": "ချောင်းဆိုးခြင်း", "lo": "ອາການໄອ", "en": "cough"},
+      {"ko": "하루", "vi": "một ngày", "th": "หนึ่งวัน", "my": "တစ်ရက်၊ တစ်နေ့", "lo": "ໜຶ່ງມື້", "en": "one day"},
+      {"ko": "식사", "vi": "bữa ăn", "th": "มื้ออาหาร", "my": "ထမင်းစားခြင်း၊ အစာ", "lo": "ຄາບເຂົ້າ, ມື້ອາຫານ", "en": "meal"}
+    ]
+  },
+  {
+    "id": "d-21",
+    "rel": "both",
+    "title": {"ko": "시장에서 과일 사기", "vi": "Mua hoa quả ở chợ", "th": "ซื้อผลไม้ที่ตลาด", "my": "ဈေးမှာ သစ်သီး ဝယ်ခြင်း", "lo": "ຊື້ໝາກໄມ້ຢູ່ຕະຫຼາດ", "en": "Buying Fruit at the Market"},
+    "situation": {"ko": "시장에서 과일을 사요.", "vi": "Bạn mua hoa quả ở chợ.", "th": "ซื้อผลไม้ที่ตลาด", "my": "ဈေးမှာ သစ်သီး ဝယ်ပါတယ်။", "lo": "ຊື້ໝາກໄມ້ຢູ່ຕະຫຼາດ.", "en": "You buy fruit at the market."},
+    "lines": [
+      {"s": "other", "name": {"ko": "가게 주인", "vi": "Chủ cửa hàng", "th": "เจ้าของร้าน", "my": "ဆိုင်ရှင်", "lo": "ເຈົ້າຂອງຮ້ານ", "en": "Shopkeeper"}, "t": {"ko": "어서 오세요. 오늘 과일이 싸고 맛있어요.", "vi": "Mời anh/chị vào xem. Hôm nay hoa quả rẻ và ngon lắm.", "th": "ยินดีต้อนรับ วันนี้ผลไม้ถูกและอร่อย", "my": "ကြိုဆိုပါတယ်။ ဒီနေ့ သစ်သီးတွေ ဈေးပေါပြီး စားလို့ကောင်းပါတယ်။", "lo": "ຍິນດີຕ້ອນຮັບ. ມື້ນີ້ໝາກໄມ້ຖືກ ແລະ ແຊບ.", "en": "Welcome. The fruit is cheap and tasty today."}},
+      {"s": "learner", "t": {"ko": "안녕하세요? 사과가 얼마예요?", "vi": "Xin chào. Táo bao nhiêu tiền ạ?", "th": "สวัสดี แอปเปิลราคาเท่าไร", "my": "မင်္ဂလာပါ။ ပန်းသီးက ဘယ်လောက်လဲ။", "lo": "ສະບາຍດີ. ໝາກໂປມລາຄາເທົ່າໃດ?", "en": "Hello. How much are the apples?"}},
+      {"s": "other", "name": {"ko": "가게 주인", "vi": "Chủ cửa hàng", "th": "เจ้าของร้าน", "my": "ဆိုင်ရှင်", "lo": "ເຈົ້າຂອງຮ້ານ", "en": "Shopkeeper"}, "t": {"ko": "다섯 개에 오천 원이에요.", "vi": "5 quả 5.000 won.", "th": "5 ลูก 5,000 วอน", "my": "ငါးလုံးကို ဝမ် 5,000 ပါ။", "lo": "5 ໜ່ວຍ 5,000 ວອນ.", "en": "They're 5,000 won for five."}},
+      {"s": "learner", "t": {"ko": "{partner} 씨, 사과를 살까요?", "vi": "{partner}, chúng ta mua táo nhé?", "th": "คุณ {partner} ซื้อแอปเปิลกันดีไหม", "my": "{partner}၊ ပန်းသီး ဝယ်ကြမလား။", "lo": "{partner}, ຊື້ໝາກໂປມດີບໍ?", "en": "{partner}, shall we buy apples?"}},
+      {"s": "partner", "t": {"ko": "네, 사과가 크고 좋네요. 열 개 사요.", "vi": "Được, táo to và đẹp quá. Mua 10 quả đi.", "th": "ได้ แอปเปิลลูกใหญ่และดีนะ ซื้อ 10 ลูกเลย", "my": "ကောင်းပြီ၊ ပန်းသီးတွေက ကြီးပြီး ကောင်းတယ်နော်။ ဆယ်လုံး ဝယ်ရအောင်။", "lo": "ໄດ້, ໝາກໂປມໜ່ວຍໃຫຍ່ ແລະ ດີເນາະ. ຊື້ 10 ໜ່ວຍເດີ.", "en": "Yes, the apples are big and look good. Let's buy ten."}},
+      {"s": "learner", "t": {"ko": "사과 열 개 주세요. 조금 깎아 주세요.", "vi": "Cho tôi 10 quả táo. Bớt cho tôi một chút nhé.", "th": "ขอแอปเปิล 10 ลูก ลดให้หน่อยนะ", "my": "ပန်းသီး ဆယ်လုံး ပေးပါ။ ဈေးနည်းနည်း လျှော့ပေးပါ။", "lo": "ຂໍໝາກໂປມ 10 ໜ່ວຍ. ຫຼຸດລາຄາໃຫ້ໜ້ອຍໜຶ່ງແດ່.", "en": "Ten apples, please. Could you give me a small discount?"}},
+      {"s": "other", "name": {"ko": "가게 주인", "vi": "Chủ cửa hàng", "th": "เจ้าของร้าน", "my": "ဆိုင်ရှင်", "lo": "ເຈົ້າຂອງຮ້ານ", "en": "Shopkeeper"}, "t": {"ko": "그럼 사과를 하나 더 드릴게요. 모두 만 원이에요.", "vi": "Vậy tôi cho thêm 1 quả táo nhé. Tất cả là 10.000 won.", "th": "งั้นแถมแอปเปิลให้อีก 1 ลูก ทั้งหมด 10,000 วอน", "my": "ဒါဆို ပန်းသီး တစ်လုံး ပိုပေးပါမယ်။ အားလုံး ဝမ် 10,000 ပါ။", "lo": "ຄັນຊັ້ນຈະແຖມໝາກໂປມໃຫ້ອີກ 1 ໜ່ວຍ. ທັງໝົດ 10,000 ວອນ.", "en": "Then I'll give you one more apple. It's 10,000 won in all."}},
+      {"s": "learner", "t": {"ko": "감사합니다. 여기 만 원 있어요.", "vi": "Cảm ơn. 10.000 won đây ạ.", "th": "ขอบคุณ นี่ 10,000 วอน", "my": "ကျေးဇူးတင်ပါတယ်။ ဒီမှာ ဝမ် 10,000 ပါ။", "lo": "ຂອບໃຈ. ນີ້ 10,000 ວອນ.", "en": "Thank you. Here is 10,000 won."}},
+      {"s": "other", "name": {"ko": "가게 주인", "vi": "Chủ cửa hàng", "th": "เจ้าของร้าน", "my": "ဆိုင်ရှင်", "lo": "ເຈົ້າຂອງຮ້ານ", "en": "Shopkeeper"}, "t": {"ko": "고맙습니다. 맛있게 드세요.", "vi": "Cảm ơn anh/chị. Chúc ăn ngon miệng.", "th": "ขอบคุณ กินให้อร่อยนะ", "my": "ကျေးဇူးတင်ပါတယ်။ အရသာရှိရှိ သုံးဆောင်ပါ။", "lo": "ຂອບໃຈ. ກິນໃຫ້ແຊບເດີ.", "en": "Thank you. Enjoy them."}},
+      {"s": "partner", "t": {"ko": "{learner} 씨, 사과는 제가 들게요.", "vi": "{learner}, táo để tôi xách cho.", "th": "คุณ {learner} ฉันจะถือแอปเปิลเอง", "my": "{learner}၊ ပန်းသီးတွေ သယ်ပေးမယ်နော်။", "lo": "{learner}, ຂ້ອຍຈະຖືໝາກໂປມເອງ.", "en": "{learner}, I'll carry the apples."}}
+    ],
+    "vocab": [
+      {"ko": "과일", "vi": "hoa quả, trái cây", "th": "ผลไม้", "my": "သစ်သီး", "lo": "ໝາກໄມ້", "en": "fruit"},
+      {"ko": "사과", "vi": "táo", "th": "แอปเปิล", "my": "ပန်းသီး", "lo": "ໝາກໂປມ", "en": "apple"},
+      {"ko": "얼마", "vi": "bao nhiêu", "th": "เท่าไร", "my": "ဘယ်လောက်", "lo": "ເທົ່າໃດ", "en": "how much"},
+      {"ko": "개", "vi": "cái, quả (từ đếm đồ vật)", "th": "ลูก, อัน (ลักษณนาม)", "my": "ခု၊ လုံး (ရေတွက်ရာတွင်သုံးသည်)", "lo": "ໜ່ວຍ, ອັນ (ຄຳລັກສະນະນາມ)", "en": "piece (counter for things)"},
+      {"ko": "깎다", "vi": "giảm giá, bớt giá", "th": "ลดราคา", "my": "ဈေးလျှော့တယ်", "lo": "ຫຼຸດລາຄາ", "en": "to give a discount"}
+    ]
+  },
+  {
+    "id": "d-22",
+    "rel": "both",
+    "title": {"ko": "택시 타기", "vi": "Đi taxi", "th": "นั่งแท็กซี่", "my": "တက္ကစီ စီးခြင်း", "lo": "ຂີ່ລົດແທັກຊີ", "en": "Taking a Taxi"},
+    "situation": {"ko": "같이 택시를 타고 서울역에 가요.", "vi": "Hai người cùng đi taxi đến ga Seoul.", "th": "นั่งแท็กซี่ไปสถานีโซลด้วยกัน", "my": "တက္ကစီ အတူတူ စီးပြီး ဆိုးလ်ဘူတာကို သွားပါတယ်။", "lo": "ຂີ່ລົດແທັກຊີໄປສະຖານີໂຊລນຳກັນ.", "en": "You take a taxi together to Seoul Station."},
+    "lines": [
+      {"s": "other", "name": {"ko": "기사님", "vi": "Tài xế", "th": "คนขับ", "my": "ယာဉ်မောင်း", "lo": "ຄົນຂັບລົດ", "en": "Driver"}, "t": {"ko": "안녕하세요? 어디로 가세요?", "vi": "Xin chào. Anh/chị đi đâu ạ?", "th": "สวัสดี ไปที่ไหน", "my": "မင်္ဂလာပါ။ ဘယ်ကို သွားမလဲ။", "lo": "ສະບາຍດີ. ໄປໃສ?", "en": "Hello. Where would you like to go?"}},
+      {"s": "learner", "t": {"ko": "서울역으로 가 주세요.", "vi": "Cho tôi đến ga Seoul.", "th": "ช่วยไปสถานีโซลหน่อย", "my": "ဆိုးလ်ဘူတာကို ပို့ပေးပါ။", "lo": "ໄປສົ່ງສະຖານີໂຊລໃຫ້ແດ່.", "en": "Please take us to Seoul Station."}},
+      {"s": "partner", "t": {"ko": "기사님, 서울역까지 얼마나 걸려요?", "vi": "Bác tài ơi, đến ga Seoul mất bao lâu?", "th": "คุณคนขับ ไปถึงสถานีโซลใช้เวลานานเท่าไร", "my": "ဆရာ၊ ဆိုးလ်ဘူတာအထိ ဘယ်လောက် ကြာမလဲ။", "lo": "ຄົນຂັບລົດ, ໄປຮອດສະຖານີໂຊລໃຊ້ເວລາດົນປານໃດ?", "en": "Driver, how long does it take to Seoul Station?"}},
+      {"s": "other", "name": {"ko": "기사님", "vi": "Tài xế", "th": "คนขับ", "my": "ယာဉ်မောင်း", "lo": "ຄົນຂັບລົດ", "en": "Driver"}, "t": {"ko": "길이 안 막히면 이십 분쯤 걸려요.", "vi": "Nếu không tắc đường thì mất khoảng 20 phút.", "th": "ถ้ารถไม่ติดก็ประมาณ 20 นาที", "my": "လမ်းမပိတ်ရင် မိနစ် 20 လောက် ကြာပါမယ်။", "lo": "ຖ້າລົດບໍ່ຕິດ ກໍປະມານ 20 ນາທີ.", "en": "If there's no traffic, it takes about 20 minutes."}},
+      {"s": "learner", "t": {"ko": "{partner} 씨, 우리 기차 시간에 안 늦어요?", "vi": "{partner}, chúng ta có bị muộn giờ tàu không?", "th": "คุณ {partner} เราจะไปไม่ทันรถไฟหรือเปล่า", "my": "{partner}၊ ရထားချိန် နောက်မကျဘူးလား။", "lo": "{partner}, ພວກເຮົາຈະໄປບໍ່ທັນລົດໄຟບໍ?", "en": "{partner}, won't we be late for our train?"}},
+      {"s": "partner", "t": {"ko": "괜찮아요, {learner} 씨. 기차는 세 시에 출발해요.", "vi": "Không sao đâu, {learner}. Tàu khởi hành lúc 3 giờ.", "th": "ไม่เป็นไร คุณ {learner} รถไฟออกบ่ายสามโมง", "my": "ရပါတယ်၊ {learner}။ ရထားက သုံးနာရီမှာ ထွက်မှာပါ။", "lo": "ບໍ່ເປັນຫຍັງ, {learner}. ລົດໄຟອອກບ່າຍສາມໂມງ.", "en": "It's okay, {learner}. The train leaves at three."}},
+      {"s": "other", "name": {"ko": "기사님", "vi": "Tài xế", "th": "คนขับ", "my": "ယာဉ်မောင်း", "lo": "ຄົນຂັບລົດ", "en": "Driver"}, "t": {"ko": "서울역에 다 왔습니다.", "vi": "Đến ga Seoul rồi ạ.", "th": "ถึงสถานีโซลแล้ว", "my": "ဆိုးလ်ဘူတာ ရောက်ပါပြီ။", "lo": "ຮອດສະຖານີໂຊລແລ້ວ.", "en": "We've arrived at Seoul Station."}},
+      {"s": "learner", "t": {"ko": "여기에서 세워 주세요. 얼마예요?", "vi": "Dừng xe ở đây giúp tôi. Bao nhiêu tiền ạ?", "th": "ช่วยจอดตรงนี้หน่อย ราคาเท่าไร", "my": "ဒီမှာ ရပ်ပေးပါ။ ဘယ်လောက်လဲ။", "lo": "ຈອດຢູ່ນີ້ໃຫ້ແດ່. ລາຄາເທົ່າໃດ?", "en": "Please stop here. How much is it?"}},
+      {"s": "other", "name": {"ko": "기사님", "vi": "Tài xế", "th": "คนขับ", "my": "ယာဉ်မောင်း", "lo": "ຄົນຂັບລົດ", "en": "Driver"}, "t": {"ko": "만 이천 원입니다.", "vi": "12.000 won ạ.", "th": "12,000 วอน", "my": "ဝမ် 12,000 ပါ။", "lo": "12,000 ວອນ.", "en": "It's 12,000 won."}},
+      {"s": "learner", "t": {"ko": "카드로 계산할게요. 감사합니다.", "vi": "Tôi sẽ trả bằng thẻ. Cảm ơn.", "th": "ฉันจะจ่ายด้วยบัตร ขอบคุณ", "my": "ကတ်နဲ့ ပေးပါမယ်။ ကျေးဇူးတင်ပါတယ်။", "lo": "ຂ້ອຍຈະຈ່າຍດ້ວຍບັດ. ຂອບໃຈ.", "en": "I'll pay by card. Thank you."}}
+    ],
+    "vocab": [
+      {"ko": "기사님", "vi": "tài xế (cách gọi lịch sự)", "th": "คนขับรถ (คำเรียกสุภาพ)", "my": "ယာဉ်မောင်း (ယဉ်ကျေးသော အခေါ်အဝေါ်)", "lo": "ຄົນຂັບລົດ (ຄຳເອີ້ນສຸພາບ)", "en": "driver (polite)"},
+      {"ko": "걸리다", "vi": "mất (thời gian)", "th": "ใช้เวลา", "my": "ကြာတယ်", "lo": "ໃຊ້ເວລາ", "en": "to take (time)"},
+      {"ko": "막히다", "vi": "tắc, kẹt (đường)", "th": "(รถ) ติด", "my": "(လမ်း) ပိတ်တယ်", "lo": "(ລົດ) ຕິດ", "en": "to be jammed (traffic)"},
+      {"ko": "세우다", "vi": "dừng (xe)", "th": "จอด", "my": "ရပ်တယ်", "lo": "ຈອດ", "en": "to stop (a car)"},
+      {"ko": "계산하다", "vi": "thanh toán, tính tiền", "th": "จ่ายเงิน, คิดเงิน", "my": "ငွေရှင်းတယ်", "lo": "ຈ່າຍເງິນ, ໄລ່ເງິນ", "en": "to pay"}
+    ]
+  },
+  {
+    "id": "d-23",
+    "rel": "both",
+    "title": {"ko": "은행에서 통장 만들기", "vi": "Mở tài khoản ở ngân hàng", "th": "เปิดบัญชีที่ธนาคาร", "my": "ဘဏ်မှာ ဘဏ်စာရင်း ဖွင့်ခြင်း", "lo": "ເປີດບັນຊີຢູ່ທະນາຄານ", "en": "Opening a Bank Account"},
+    "situation": {"ko": "은행에서 통장을 만들어요.", "vi": "Bạn mở tài khoản ở ngân hàng.", "th": "เปิดบัญชีที่ธนาคาร", "my": "ဘဏ်မှာ ဘဏ်စာရင်း ဖွင့်ပါတယ်။", "lo": "ເປີດບັນຊີຢູ່ທະນາຄານ.", "en": "You open a bank account at the bank."},
+    "lines": [
+      {"s": "other", "name": {"ko": "직원", "vi": "Nhân viên", "th": "พนักงาน", "my": "ဝန်ထမ်း", "lo": "ພະນັກງານ", "en": "Clerk"}, "t": {"ko": "어서 오세요. 무엇을 도와드릴까요?", "vi": "Xin chào quý khách. Tôi có thể giúp gì cho quý khách?", "th": "ยินดีต้อนรับ มีอะไรให้ช่วยไหม", "my": "ကြိုဆိုပါတယ်။ ဘာကူညီပေးရမလဲ။", "lo": "ຍິນດີຕ້ອນຮັບ. ມີຫຍັງໃຫ້ຊ່ວຍບໍ?", "en": "Welcome. How may I help you?"}},
+      {"s": "learner", "t": {"ko": "안녕하세요? 통장을 만들고 싶어요.", "vi": "Xin chào. Tôi muốn mở tài khoản.", "th": "สวัสดี ฉันอยากเปิดบัญชี", "my": "မင်္ဂလာပါ။ ဘဏ်စာရင်း ဖွင့်ချင်ပါတယ်။", "lo": "ສະບາຍດີ. ຂ້ອຍຢາກເປີດບັນຊີ.", "en": "Hello. I'd like to open a bank account."}},
+      {"s": "other", "name": {"ko": "직원", "vi": "Nhân viên", "th": "พนักงาน", "my": "ဝန်ထမ်း", "lo": "ພະນັກງານ", "en": "Clerk"}, "t": {"ko": "네, 신분증을 주세요.", "vi": "Vâng, quý khách cho tôi xin giấy tờ tùy thân.", "th": "ได้ ขอบัตรประจำตัวหน่อย", "my": "ဟုတ်ကဲ့၊ သက်သေခံကတ် ပေးပါ။", "lo": "ໄດ້, ຂໍບັດປະຈຳຕົວແດ່.", "en": "Sure. Your ID, please."}},
+      {"s": "learner", "t": {"ko": "여기 있어요. 외국인 등록증이에요.", "vi": "Đây ạ. Đây là thẻ đăng ký người nước ngoài.", "th": "นี่ เป็นบัตรประจำตัวคนต่างชาติ", "my": "ဒီမှာပါ။ နိုင်ငံခြားသား မှတ်ပုံတင်ကတ်ပါ။", "lo": "ນີ້ເດີ. ແມ່ນບັດລົງທະບຽນຄົນຕ່າງປະເທດ.", "en": "Here you are. It's my alien registration card."}},
+      {"s": "other", "name": {"ko": "직원", "vi": "Nhân viên", "th": "พนักงาน", "my": "ဝန်ထမ်း", "lo": "ພະນັກງານ", "en": "Clerk"}, "t": {"ko": "감사합니다. 여기에 이름하고 주소를 써 주세요.", "vi": "Cảm ơn quý khách. Quý khách vui lòng viết tên và địa chỉ vào đây.", "th": "ขอบคุณ ช่วยเขียนชื่อและที่อยู่ตรงนี้หน่อย", "my": "ကျေးဇူးတင်ပါတယ်။ ဒီမှာ နာမည်နဲ့ လိပ်စာ ရေးပေးပါ။", "lo": "ຂອບໃຈ. ກະລຸນາຂຽນຊື່ ແລະ ທີ່ຢູ່ໃສ່ບ່ອນນີ້.", "en": "Thank you. Please write your name and address here."}},
+      {"s": "learner", "t": {"ko": "{partner} 씨, 전화번호도 써요?", "vi": "{partner}, tôi có phải viết cả số điện thoại không?", "th": "คุณ {partner} เขียนเบอร์โทรศัพท์ด้วยไหม", "my": "{partner}၊ ဖုန်းနံပါတ်လည်း ရေးရမလား။", "lo": "{partner}, ຂຽນເບີໂທລະສັບນຳບໍ?", "en": "{partner}, do I write my phone number too?"}},
+      {"s": "partner", "t": {"ko": "네, 여기에 전화번호도 쓰세요.", "vi": "Có, bạn viết cả số điện thoại vào đây nhé.", "th": "ใช่ เขียนเบอร์โทรศัพท์ตรงนี้ด้วยนะ", "my": "ဟုတ်တယ်၊ ဒီမှာ ဖုန်းနံပါတ်လည်း ရေးပါ။", "lo": "ແມ່ນ, ຂຽນເບີໂທລະສັບໃສ່ບ່ອນນີ້ນຳເດີ.", "en": "Yes, write your phone number here too."}},
+      {"s": "learner", "t": {"ko": "다 썼어요. 여기 있어요.", "vi": "Tôi viết xong rồi. Đây ạ.", "th": "เขียนเสร็จแล้ว นี่", "my": "ရေးပြီးပါပြီ။ ဒီမှာပါ။", "lo": "ຂຽນແລ້ວ. ນີ້ເດີ.", "en": "I've finished writing. Here you are."}},
+      {"s": "other", "name": {"ko": "직원", "vi": "Nhân viên", "th": "พนักงาน", "my": "ဝန်ထမ်း", "lo": "ພະນັກງານ", "en": "Clerk"}, "t": {"ko": "잠시만 기다려 주세요. 통장을 만들어 드릴게요.", "vi": "Quý khách vui lòng chờ một chút. Tôi sẽ làm sổ tài khoản cho quý khách.", "th": "กรุณารอสักครู่ จะทำสมุดบัญชีให้", "my": "ခဏလောက် စောင့်ပေးပါ။ ဘဏ်စာအုပ် လုပ်ပေးပါမယ်။", "lo": "ກະລຸນາລໍຖ້າບຶດໜຶ່ງ. ຈະເຮັດປຶ້ມບັນຊີໃຫ້.", "en": "Please wait a moment. I'll make your bankbook."}},
+      {"s": "partner", "t": {"ko": "{learner} 씨, 저기에 앉아서 기다려요.", "vi": "{learner}, chúng ta ngồi đằng kia chờ nhé.", "th": "คุณ {learner} ไปนั่งรอตรงนั้นกันนะ", "my": "{learner}၊ ဟိုမှာ ထိုင်ပြီး စောင့်ရအောင်။", "lo": "{learner}, ໄປນັ່ງລໍຖ້າຢູ່ພຸ້ນເດີ.", "en": "{learner}, let's sit over there and wait."}}
+    ],
+    "vocab": [
+      {"ko": "통장", "vi": "sổ tài khoản ngân hàng", "th": "สมุดบัญชีธนาคาร", "my": "ဘဏ်စာအုပ်", "lo": "ປຶ້ມບັນຊີທະນາຄານ", "en": "bankbook, bank account"},
+      {"ko": "신분증", "vi": "giấy tờ tùy thân", "th": "บัตรประจำตัว", "my": "သက်သေခံကတ်", "lo": "ບັດປະຈຳຕົວ", "en": "ID card"},
+      {"ko": "외국인 등록증", "vi": "thẻ đăng ký người nước ngoài", "th": "บัตรประจำตัวคนต่างชาติ", "my": "နိုင်ငံခြားသား မှတ်ပုံတင်ကတ်", "lo": "ບັດລົງທະບຽນຄົນຕ່າງປະເທດ", "en": "alien registration card"},
+      {"ko": "쓰다", "vi": "viết", "th": "เขียน", "my": "ရေးတယ်", "lo": "ຂຽນ", "en": "to write"},
+      {"ko": "기다리다", "vi": "chờ, đợi", "th": "รอ", "my": "စောင့်တယ်", "lo": "ລໍຖ້າ", "en": "to wait"}
+    ]
+  },
+  {
+    "id": "d-24",
+    "rel": "both",
+    "title": {"ko": "날씨와 우산", "vi": "Thời tiết và chiếc ô", "th": "อากาศกับร่ม", "my": "ရာသီဥတုနဲ့ ထီး", "lo": "ອາກາດ ແລະ ຄັນຮົ່ມ", "en": "The Weather and an Umbrella"},
+    "situation": {"ko": "나가기 전에 날씨를 확인하고 우산을 챙겨요.", "vi": "Trước khi ra ngoài, bạn xem thời tiết và mang theo ô.", "th": "ก่อนออกไปข้างนอก ดูสภาพอากาศแล้วเตรียมร่มไปด้วย", "my": "အပြင်မထွက်ခင် ရာသီဥတုကို ကြည့်ပြီး ထီး ယူသွားပါတယ်။", "lo": "ກ່ອນອອກໄປນອກ ກວດເບິ່ງອາກາດ ແລະ ກຽມຄັນຮົ່ມໄປນຳ.", "en": "Before going out, you check the weather and take an umbrella."},
+    "lines": [
+      {"s": "learner", "t": {"ko": "{partner} 씨, 지금 밖에 비가 와요?", "vi": "{partner}, bây giờ bên ngoài có mưa không?", "th": "คุณ {partner} ตอนนี้ข้างนอกฝนตกไหม", "my": "{partner}၊ အခု အပြင်မှာ မိုးရွာနေလား။", "lo": "{partner}, ດຽວນີ້ຢູ່ນອກຝົນຕົກບໍ?", "en": "{partner}, is it raining outside now?"}},
+      {"s": "partner", "t": {"ko": "아니요, 지금은 안 와요. 하지만 오후에 비가 올 거예요.", "vi": "Không, bây giờ không mưa. Nhưng buổi chiều trời sẽ mưa.", "th": "ไม่ ตอนนี้ยังไม่ตก แต่ช่วงบ่ายฝนจะตก", "my": "ဟင့်အင်း၊ အခုတော့ မရွာဘူး။ ဒါပေမဲ့ နေ့လယ်ပိုင်း မိုးရွာလိမ့်မယ်။", "lo": "ບໍ່, ດຽວນີ້ບໍ່ຕົກ. ແຕ່ຕອນບ່າຍຝົນຈະຕົກ.", "en": "No, not right now. But it will rain in the afternoon."}},
+      {"s": "learner", "t": {"ko": "그래요? 그럼 우산을 가져갈까요?", "vi": "Thế à? Vậy tôi có nên mang ô theo không?", "th": "เหรอ งั้นฉันเอาร่มไปด้วยดีไหม", "my": "ဟုတ်လား။ ဒါဆို ထီး ယူသွားရမလား။", "lo": "ແທ້ບໍ? ຄັນຊັ້ນເອົາຄັນຮົ່ມໄປນຳດີບໍ?", "en": "Really? Then should I take an umbrella?"}},
+      {"s": "partner", "t": {"ko": "네, 우산을 꼭 가져가세요.", "vi": "Có, bạn nhớ mang ô theo nhé.", "th": "ใช่ ต้องเอาร่มไปด้วยนะ", "my": "ဟုတ်တယ်၊ ထီးကို သေချာ ယူသွားပါနော်။", "lo": "ແມ່ນ, ຕ້ອງເອົາຄັນຮົ່ມໄປນຳເດີ.", "en": "Yes, be sure to take an umbrella."}},
+      {"s": "learner", "t": {"ko": "알겠어요. 오늘 날씨가 많이 추워요?", "vi": "Tôi biết rồi. Hôm nay thời tiết có lạnh lắm không?", "th": "เข้าใจแล้ว วันนี้อากาศหนาวมากไหม", "my": "ဟုတ်ကဲ့။ ဒီနေ့ ရာသီဥတုက အရမ်း အေးလား။", "lo": "ເຂົ້າໃຈແລ້ວ. ມື້ນີ້ອາກາດໜາວຫຼາຍບໍ?", "en": "Okay. Is the weather very cold today?"}},
+      {"s": "partner", "t": {"ko": "네, 바람이 불어서 추워요. 따뜻하게 입으세요.", "vi": "Có, trời có gió nên lạnh. Bạn mặc ấm vào nhé.", "th": "ใช่ ลมพัดก็เลยหนาว แต่งตัวให้อุ่น ๆ นะ", "my": "ဟုတ်တယ်၊ လေတိုက်လို့ အေးတယ်။ နွေးနွေးထွေးထွေး ဝတ်ပါ။", "lo": "ແມ່ນ, ລົມພັດຈຶ່ງໜາວ. ນຸ່ງເຄື່ອງໃຫ້ອຸ່ນໆເດີ.", "en": "Yes, it's windy, so it's cold. Dress warmly."}},
+      {"s": "learner", "t": {"ko": "그럼 코트를 입을게요. {partner} 씨도 따뜻하게 입으세요.", "vi": "Vậy tôi sẽ mặc áo khoác. {partner} cũng mặc ấm vào nhé.", "th": "งั้นฉันจะใส่เสื้อโค้ต คุณ {partner} ก็แต่งตัวให้อุ่น ๆ นะ", "my": "ဒါဆို ကုတ်အင်္ကျီ ဝတ်မယ်။ {partner}လည်း နွေးနွေးထွေးထွေး ဝတ်ပါနော်။", "lo": "ຄັນຊັ້ນຂ້ອຍຈະໃສ່ເສື້ອກັນໜາວ. {partner} ກໍນຸ່ງເຄື່ອງໃຫ້ອຸ່ນໆເດີ.", "en": "Then I'll wear my coat. You dress warmly too, {partner}."}},
+      {"s": "partner", "t": {"ko": "고마워요, {learner} 씨. 이제 같이 나가요.", "vi": "Cảm ơn bạn, {learner}. Giờ chúng ta cùng ra ngoài nhé.", "th": "ขอบคุณนะ คุณ {learner} ออกไปด้วยกันเลยนะ", "my": "ကျေးဇူးပါ၊ {learner}။ အခု အတူတူ ထွက်ရအောင်။", "lo": "ຂອບໃຈ, {learner}. ດຽວນີ້ອອກໄປນຳກັນເດີ.", "en": "Thanks, {learner}. Let's head out together now."}}
+    ],
+    "vocab": [
+      {"ko": "날씨", "vi": "thời tiết", "th": "อากาศ, สภาพอากาศ", "my": "ရာသီဥတု", "lo": "ອາກາດ", "en": "weather"},
+      {"ko": "비가 오다", "vi": "trời mưa", "th": "ฝนตก", "my": "မိုးရွာတယ်", "lo": "ຝົນຕົກ", "en": "to rain"},
+      {"ko": "우산", "vi": "ô, dù", "th": "ร่ม", "my": "ထီး", "lo": "ຄັນຮົ່ມ", "en": "umbrella"},
+      {"ko": "춥다", "vi": "lạnh", "th": "หนาว", "my": "အေးတယ်", "lo": "ໜາວ", "en": "to be cold"},
+      {"ko": "따뜻하다", "vi": "ấm, ấm áp", "th": "อุ่น", "my": "နွေးတယ်", "lo": "ອຸ່ນ", "en": "to be warm"}
+    ]
   }
 ]

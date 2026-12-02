@@ -1,7 +1,7 @@
 // 오프라인 사용: 처음 열 때 앱 파일을 기기에 저장한다.
 // 인터넷이 되면 새 파일을 먼저 받고, 안 되면 저장해 둔 파일을 쓴다.
 // 파일을 고치면 VERSION 숫자를 올린다(node --test tests/ 가 목록이 맞는지 검사한다).
-const VERSION = 'v6-2026-12-02';
+const VERSION = 'v7-2026-12-02';
 const CACHE = 'hangul-topik-' + VERSION;
 const FILES = [
   './',

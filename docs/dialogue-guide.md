@@ -1,0 +1,118 @@
+# 회화 작성 지침 (writing guide for practice dialogues)
+
+새 회화를 쓰는 사람(또는 AI 도우미)에게 그대로 건네는 지침이다. 2026-12-02에 회화 d-07~d-24를 이 지침으로 썼다.
+형식 규칙은 `tools/dialogue-rules.mjs`가 자동으로 검사한다.
+
+## What you are writing
+
+A Korean-learning web app for adults who start from zero. The first learner is a Vietnamese woman married to a
+Korean man; friends from Thailand, Myanmar and Laos use it too. The app has a "회화 연습" (conversation
+practice) menu: short dialogues between the learner and her conversation partner (her husband or a friend),
+with the learner's and the partner's own names filled in. Every Korean line is shown with a translation in the
+learner's language and can be played aloud.
+
+One dialogue has a title, a one-line situation, 8 to 10 lines, and 3 to 5 vocabulary words (the 2026-12-02
+set has 5 each), all in six languages: ko, vi, th, my, lo, en.
+
+## Files and commands
+
+- `data/dialogues.json`: the dialogues in the app. They are the model for shape, sentence length, tone and
+  translation style. New ids continue the numbering (`d-25`, …).
+- Write new dialogues into a separate JSON file outside `data/` (one dialogue as an object, or several as an
+  array).
+- `node tools/add-dialogues.mjs --check <file>`: checks the format rules. Repeat until it prints `통과`.
+- `node tools/add-dialogues.mjs <file>`: puts the dialogues into `data/dialogues.json` (refuses if a rule is
+  broken, or an id or a title repeats). Then raise `VERSION` in `sw.js` and run `node --test tests/`.
+- Do not copy from the textbook PDF files, and do not use the web.
+
+## Shape
+
+```json
+{
+  "id": "d-07",
+  "rel": "husband",
+  "title": {"ko": "저녁 메뉴 정하기", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"},
+  "situation": {"ko": "…", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"},
+  "lines": [
+    {"s": "partner", "t": {"ko": "…", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"}},
+    {"s": "learner", "t": {}},
+    {"s": "other", "name": {"ko": "직원", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"}, "t": {}}
+  ],
+  "vocab": [
+    {"ko": "…", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"}
+  ]
+}
+```
+
+`rel` is `husband`, `friend` or `both`. Files are UTF-8 without BOM.
+
+## Rules
+
+1. **Original writing.** Do not quote or imitate textbook dialogues. Write what two real people would say in
+   this situation.
+
+2. **Level.** Beginner (TOPIK I, levels 1 to 2). Short sentences, everyday words, one or two sentences per
+   line. Grammar you may use: N이에요/예요, 은/는, 이/가, 을/를, 도, 만, 에, 에서, 한테, 하고, (이)랑, (으)로,
+   보다, 부터, 까지; -아요/어요, -습니다, -았어요/었어요, -(으)ㄹ 거예요, -(으)ㄹ게요, -고, -지만, -아서/어서,
+   -(으)니까, -(으)면, -(으)러, -(으)려고, -고 싶어요, -(으)ㄹ 수 있어요, -고 있어요, -(으)세요, -지 마세요,
+   -아/어 주세요, -아/어 보세요, -아야/어야 돼요, -(으)ㄹ까요?, -(으)ㄹ래요?, -네요, -지요?, -아/어도 돼요?,
+   안, 못, -지 않아요, noun modifiers (-는, -(으)ㄴ, -(으)ㄹ) in simple phrases, honorific -(으)시- and
+   드리다, 계시다, 드시다 where a customer, an elder or a professional is addressed.
+   Leave out intermediate forms (-더라고요, -거든요, -잖아요, -(으)ㄹ 텐데, -도록, -(으)ㄴ/는 편이다) and hard
+   Sino-Korean words.
+
+3. **Speakers.** `learner` and `partner` both speak. Lines alternate: nobody speaks twice in a row.
+   - Two speakers: 8 lines between learner and partner.
+   - With a third speaker (`other`, with a `name` such as 직원, 의사, 약사, 가게 주인, 기사님): 8 to 10
+     lines; the partner speaks at least once (they came along).
+   - Staff, doctors, drivers and shopkeepers speak politely to customers (-(으)세요, -습니다, 드릴게요).
+   - `rel: "husband"`: the partner is the learner's Korean husband; they live together and talk warmly in
+     해요체 with "{partner} 씨" / "{learner} 씨" (no 여보, no 반말).
+   - `rel: "friend"`: the partner is a friend whose gender is unknown; say nothing that fixes it.
+   - `rel: "both"`: write nothing that fits only a husband or only a friend.
+
+4. **Name slots.** `{learner}` (the learner's name), `{partner}` (the partner's name), `{country}` (the
+   learner's country), `{age}` (her age). The app fills them in, so the Korean around a slot must work for any
+   name:
+   - `{learner}` and `{partner}` are followed by ` 씨` (then any particle: `{partner} 씨는`) or by `입니다`, or
+     by punctuation.
+   - `{country}` is followed by a space or by 에서, 에, 의, 도, 만, 하고 (never 은/는, 이/가, 을/를, 와/과,
+     (으)로, (이)랑, 예요).
+   - `{age}` is followed by ` 살`.
+   - Each translation has the same slots as its Korean line.
+   - The learner calls herself 저. Use `{learner} 씨` / `{partner} 씨` two to four times per dialogue, where
+     people really would say a name.
+
+5. **Lines are read aloud** by a speech engine: no digits, no Latin letters, no symbols in the Korean lines.
+   Write numbers as they are said (오천 원, 세 번, 일곱 시, 이 호선). Translations use digits normally.
+
+6. **Korean must be right**: conjugation, particles by final consonant, spacing, natural word choice. The
+   dialogue has a small beginning, middle and end.
+
+7. **Vocabulary.** Words or short expressions that appear in the dialogue and are worth learning; verbs and
+   adjectives in dictionary form (사다, 맵다). Six languages each. Do not pick 저, 네, 이, 그.
+
+8. **Translations.** Natural, simple, faithful to the Korean line; follow the existing dialogues:
+   - vi: `husband`: the couple say "anh" (husband) and "em" (wife), and she calls him "Anh {partner}".
+     `friend`: "mình" / "bạn" between the two friends. `both`: "tôi" / "bạn". When 친구 means some other
+     friend, write "bạn tôi" or "bạn mình", because bare "bạn" reads as "you". Staff and customers: "tôi",
+     and "anh/chị" or "quý khách" for the customer.
+   - th: neutral polite sentences without ครับ/ค่ะ; ฉัน for 저.
+   - my: polite spoken style (…ပါတယ်။ …လား။ …လဲ။); write ကျွန်တော်/ကျွန်မ only when the subject is needed.
+   - lo: ຂ້ອຍ for 저. Lao script only: never mix Thai letters into Lao.
+   - en: plain English.
+   - Word glosses: dictionary style.
+
+## Before a dialogue goes in
+
+Read each dialogue as a Korean speaker with sample names filled in: is every line something a person would
+say here? Does each translation say what the Korean line says? Are the slots only in the safe forms?
+
+## 지금 들어 있는 상황 (24개)
+
+- 남편과: 아침 인사와 오늘 할 일, 장보기 부탁, 저녁 메뉴 정하기, 부모님 댁에 가는 날, 집안일 나누기, 남편의 생일,
+  고향에 전화하기, 한국어 숙제
+- 친구와: 주말 약속, 안부 전화, 카페에서 주문하기, 옷 가게에서, 한국어 수업 이야기, 친구 집 찾아가기, 고향 음식
+  대접하기, 같이 운동하기
+- 누구와도: 처음 만나서 자기소개하기, 어디 아파요?, 병원에서, 약국에서, 시장에서 과일 사기, 택시 타기, 은행에서
+  통장 만들기, 날씨와 우산

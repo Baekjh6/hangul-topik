@@ -7,6 +7,7 @@ import path from 'node:path';
 import { particleProblems } from '../js/personalize.js';
 import { setProblems, scriptProblems } from '../tools/bank-rules.mjs';
 import { lessonSetProblems } from '../tools/lesson-rules.mjs';
+import { dialogueSetProblems } from '../tools/dialogue-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
@@ -159,6 +160,8 @@ test('초급 단원: 형식과 이름 자리 규칙', () => {
 test('회화: 형식, 관계, 이름 자리 규칙', () => {
   const ds = json('data/dialogues.json');
   assert.ok(ds.length >= 6);
+  // 회화 규칙(줄 수, 말하는 사람이 번갈아, 단어 3~5개, 이름 자리, 번역 칸 글자, 소리 내어 읽는 줄의 숫자)은 tools/dialogue-rules.mjs에 있다.
+  assert.deepEqual(dialogueSetProblems(ds), [], '회화 규칙');
   const rels = new Set(ds.map((d) => d.rel));
   for (const r of ['husband', 'friend', 'both']) assert.ok(rels.has(r), '관계 ' + r + ' 회화가 없음');
   const ids = new Set();

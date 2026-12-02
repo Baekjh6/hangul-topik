@@ -21,7 +21,7 @@ export function holderProblems(koText) {
 }
 
 // 번역 묶음 하나를 본다. spoken: 음성으로 읽는 문장(숫자를 한글로), holdersOk: 이름 자리를 써도 되는지
-function tProblems(T, { spoken = false, holdersOk = true } = {}) {
+export function tProblems(T, { spoken = false, holdersOk = true } = {}) {
   if (!isT(T)) return ['여섯 언어가 다 있어야 함'];
   const out = [...scriptProblems(T)];
   const want = holders(T.ko);
@@ -150,3 +150,5 @@ function text(v, ind) {
   return '{\n' + Object.entries(v).map(([k, x]) => `${inner}${J(k)}: ${text(x, inner)}`).join(',\n') + '\n' + ind + '}';
 }
 export const lessonText = (lesson) => text(lesson, '') + '\n';
+// 회화 파일처럼 다른 내용 파일도 같은 줄 모양으로 쓴다.
+export const compactText = (value) => text(value, '') + '\n';
