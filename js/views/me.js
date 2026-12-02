@@ -129,7 +129,7 @@ function voiceSection(st, setting) {
     h('h2', null, bi('set.voice')),
     list.length > 1
       ? h('div', { class: 'lang-grid voice-grid' }, item('', bi('set.voice.auto')), list.map((v) => item(v.name, v.name)))
-      : h('p', { class: 'desc' }, list[0].name),
+      : [h('p', { class: 'desc' }, list[0].name), h('p', { class: 'note' }, bi('set.voice.one'))],
     h('p', { class: 'note' }, bi('set.voice.tip')),
   );
 }
