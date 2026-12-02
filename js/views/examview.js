@@ -1,0 +1,379 @@
+// 모의시험: 실제 시험처럼 시간 제한이 있고, 제출하기 전에는 정답을 보여 주지 않는다.
+import { h, add, clear, icon, ask, toast, mmss, dateText } from '../ui.js';
+import { bi, ko, sub } from '../i18n.js';
+import * as store from '../store.js';
+import * as tts from '../tts.js';
+import { D, getUnit, isListening } from '../data.js';
+import { questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer, pageHead } from '../components.js';
+import { buildExam, grade } from '../exam.js';
+import { rerender } from '../bus.js';
+import { examPlan, topikHome } from './topik.js';
+
+const LISTEN_LIMIT = 2;
+const MARK = ['①', '②', '③', '④'];
+
+function flat(exam) {
+  return exam.sections.flatMap((s) => s.items.map((it) => ({ ...it, sec: s.id })));
+}
+
+function rules() {
+  const plan = examPlan();
+  const choose = (mode) => {
+    store.update((s) => {
+      s.settings.examMode = mode;
+    });
+    rerender();
+  };
+  const start = () => {
+    // 최근 세 번의 시험에 나온 묶음은 뒤로 미뤄서, 은행을 한 바퀴 돌 때까지 되도록 새 문제가 나오게 한다.
+    const avoid = new Set(
+      store
+        .get()
+        .exams.slice(-3)
+        .flatMap((e) => flat(e).map((it) => it.unitId)),
+    );
+    const exam = buildExam({ blueprint: D.blueprint, bank: D.bank, mode: plan.mode, only: plan.only, avoid });
+    const now = Date.now();
+    store.update((s) => {
+      s.active = { ...exam, id: 'e' + now.toString(36), startedAt: now, deadline: now + exam.minutes * 60000, answers: {}, plays: {}, idx: 0 };
+    });
+    rerender();
+  };
+  const el = h(
+    'div',
+    { class: 'page rules' },
+    pageHead(bi('exam.rules.title'), '#/topik'),
+    h(
+      'div',
+      { class: 'mock-card' },
+      h('div', { class: 'mock-top' }, h('h2', null, D.blueprint.title + ' ', ko('topik.mock')), h('span', { class: 'tag seal' }, ko('topik.' + plan.mode))),
+      plan.modes.length > 1
+        ? h(
+            'div',
+            { class: 'seg', role: 'group', 'aria-label': ko('exam.choose') },
+            plan.modes.map((m) =>
+              h(
+                'button',
+                { type: 'button', class: 'seg-btn' + (m.mode === plan.mode ? ' on' : ''), 'aria-pressed': String(m.mode === plan.mode), onclick: () => choose(m.mode) },
+                bi('topik.' + m.mode),
+              ),
+            ),
+          )
+        : null,
+      h('p', { class: 'mock-info' }, ko('topik.info', { n: plan.count, m: plan.minutes })),
+      h(
+        'ul',
+        { class: 'rule-list' },
+        ['exam.rule1', 'exam.rule2', plan.readingOnly ? 'topik.readingOnly' : 'exam.rule3', 'exam.rule4'].map((k) => h('li', null, bi(k))),
+      ),
+      h('p', { class: 'note' }, bi(plan.mode === 'full' ? 'topik.fullNote' : 'topik.miniNote')),
+      h('button', { class: 'btn primary big', type: 'button', onclick: start }, bi('exam.begin')),
+    ),
+  );
+  return { el, nav: 'topik' };
+}
+
+export function examView() {
+  const a = store.get().active;
+  if (!a) return rules();
+  const items = flat(a);
+  let idx = Math.min(Math.max(0, a.idx || 0), items.length - 1);
+  let ended = false;
+
+  const timerEl = h('span', { class: 'timer', role: 'timer' });
+  const secEl = h('span', { class: 'exam-sec' });
+  const main = h('div', { class: 'exam-main' });
+  const omr = h('aside', { class: 'omr', 'aria-label': ko('exam.sheet') });
+  const sheetBtn = h('button', { class: 'btn sheet-btn', type: 'button', onclick: openSheet }, icon('sheet'), h('span', null, ko('exam.sheet')));
+
+  // 폰에서는 답안지가 아래에서 올라온다. 열릴 때 지금 푸는 번호가 보이게 다시 맞춘다.
+  function openSheet() {
+    root.classList.toggle('sheet-open');
+    requestAnimationFrame(paintOmr);
+  }
+  function setAnswer(qid, n) {
+    if (ended) return;
+    a.answers[qid] = n;
+    store.save();
+    paintOmr();
+    paintQuestion(false);
+  }
+  function go(i) {
+    if (i < 0 || i >= items.length) return;
+    idx = i;
+    a.idx = i;
+    store.save();
+    tts.stop();
+    root.classList.remove('sheet-open');
+    paintQuestion(true);
+    paintOmr();
+  }
+
+  function paintQuestion(scroll) {
+    const it = items[idx];
+    const unit = getUnit(it.unitId);
+    const q = unit.questions[it.qi];
+    const same = items.filter((x) => x.unitId === it.unitId);
+    const isSet = same.length > 1;
+    const listen = isListening(unit)
+      ? listenEl(unit, {
+          limit: LISTEN_LIMIT,
+          used: a.plays[unit.id] || 0,
+          onPlay: (c) => {
+            a.plays[unit.id] = c;
+            store.save();
+          },
+        })
+      : null;
+    secEl.textContent = ko('topik.' + it.sec);
+    clear(main);
+    add(
+      main,
+      isSet ? h('p', { class: 'set-range' }, `[${same[0].no}~${same[same.length - 1].no}]`) : null,
+      isSet ? listen : null,
+      isSet ? passageEl(unit) : null,
+      questionHead(unit, it.qi, { no: it.no, pts: it.pts, exam: true }),
+      isSet ? null : listen,
+      isSet ? null : passageEl(unit),
+      optionsEl(q, { chosen: a.answers[it.qid], reveal: false, onChoose: (n) => setAnswer(it.qid, n) }),
+      h(
+        'div',
+        { class: 'exam-nav' },
+        h('button', { class: 'btn', type: 'button', disabled: idx === 0 ? true : null, onclick: () => go(idx - 1) }, ko('exam.prev')),
+        h('span', { class: 'exam-pos' }, `${idx + 1} / ${items.length}`),
+        idx === items.length - 1
+          ? h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, ko('exam.submit'))
+          : h('button', { class: 'btn primary', type: 'button', onclick: () => go(idx + 1) }, ko('exam.next')),
+      ),
+    );
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  function paintOmr() {
+    const keep = omr.scrollTop;
+    clear(omr);
+    omr.append(h('div', { class: 'omr-title' }, ko('exam.sheet'), h('button', { class: 'omr-close', type: 'button', 'aria-label': ko('cancel'), onclick: () => root.classList.remove('sheet-open') }, icon('x'))));
+    for (const sec of a.sections) {
+      omr.append(h('div', { class: 'omr-sec' }, ko('topik.' + sec.id)));
+      const grid = h('div', { class: 'omr-grid' });
+      for (const it of sec.items) {
+        const i = items.findIndex((x) => x.qid === it.qid);
+        grid.append(
+          h(
+            'div',
+            { class: 'omr-row' + (i === idx ? ' cur' : '') },
+            h('button', { class: 'omr-no', type: 'button', onclick: () => go(i) }, it.no),
+            [1, 2, 3, 4].map((n) =>
+              h(
+                'button',
+                {
+                  class: 'omr-b' + (a.answers[it.qid] === n ? ' on' : ''),
+                  type: 'button',
+                  'aria-label': `${it.no}번 ${n}`,
+                  'aria-pressed': a.answers[it.qid] === n ? 'true' : 'false',
+                  onclick: () => {
+                    idx = i;
+                    a.idx = i;
+                    setAnswer(it.qid, n);
+                  },
+                },
+                n,
+              ),
+            ),
+          ),
+        );
+      }
+      omr.append(grid);
+    }
+    // 답안지가 길면(70문항) 지금 푸는 번호가 보이는 곳으로 맞춘다.
+    omr.scrollTop = keep;
+    const cur = omr.querySelector('.omr-row.cur');
+    if (cur && omr.scrollHeight > omr.clientHeight) {
+      const box = omr.getBoundingClientRect();
+      const r = cur.getBoundingClientRect();
+      if (r.top < box.top + 48 || r.bottom > box.bottom - 8) omr.scrollTop += r.top - box.top - omr.clientHeight / 2;
+    }
+  }
+
+  function closeDialogs() {
+    document.querySelectorAll('dialog.ask').forEach((d) => {
+      d.close();
+      d.remove();
+    });
+  }
+
+  function finish(auto) {
+    if (ended) return;
+    ended = true;
+    clearInterval(timer);
+    tts.stop();
+    closeDialogs();
+    const res = grade(a, a.answers, getUnit, D.blueprint);
+    let wordsAdded = 0;
+    for (const it of items) {
+      const r = recordAnswer(getUnit(it.unitId), it.qi, a.answers[it.qid] ?? null, 'exam');
+      wordsAdded += r.added;
+    }
+    const rec = {
+      id: a.id,
+      at: Date.now(),
+      examId: a.examId,
+      mode: a.mode,
+      minutes: a.minutes,
+      usedSec: Math.round((Date.now() - a.startedAt) / 1000),
+      sections: a.sections,
+      answers: a.answers,
+      result: res,
+      auto: !!auto,
+      wordsAdded,
+    };
+    store.update((s) => {
+      s.exams.push(rec);
+      s.active = null;
+    });
+    if (auto) toast(ko('exam.timeup'), sub('exam.timeup'));
+    location.hash = '#/result/' + rec.id;
+  }
+
+  async function submit(auto) {
+    if (auto) return finish(true);
+    const left = items.filter((it) => a.answers[it.qid] == null).length;
+    const ok = await ask({
+      title: ko('exam.submit.q'),
+      body: [h('p', null, sub('exam.submit.q')), left ? h('p', { class: 'warn-text' }, bi('exam.submit.left', { n: left })) : null],
+      buttons: [
+        { label: bi('exam.submit'), value: true, kind: 'primary' },
+        { label: bi('cancel'), value: false },
+      ],
+    });
+    if (ok) finish(false);
+  }
+
+  async function quit() {
+    const ok = await ask({
+      title: ko('exam.quit.q'),
+      body: h('p', null, sub('exam.quit.q')),
+      buttons: [
+        { label: bi('exam.quit'), value: true, kind: 'danger' },
+        { label: bi('cancel'), value: false },
+      ],
+    });
+    if (!ok) return;
+    ended = true;
+    clearInterval(timer);
+    tts.stop();
+    store.update((s) => {
+      s.active = null;
+    });
+    location.hash = '#/topik';
+  }
+
+  function tick() {
+    const remain = (a.deadline - Date.now()) / 1000;
+    timerEl.textContent = mmss(remain);
+    timerEl.classList.toggle('low', remain < 60);
+    if (remain <= 0) finish(true);
+  }
+
+  const root = h(
+    'div',
+    { class: 'exam' },
+    h(
+      'header',
+      { class: 'exam-bar' },
+      h('div', { class: 'exam-title' }, h('b', null, D.blueprint.title), secEl, a.mode === 'mini' ? h('span', { class: 'tag seal' }, ko('topik.mini')) : null),
+      h('div', { class: 'exam-time' }, icon('clock'), timerEl),
+      h('div', { class: 'exam-actions' }, sheetBtn, h('button', { class: 'btn', type: 'button', onclick: quit }, ko('exam.quit')), h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, ko('exam.submit'))),
+    ),
+    h('div', { class: 'exam-body' }, main, omr),
+  );
+
+  paintQuestion(false);
+  paintOmr();
+  // 이어서 풀 때: 화면에 붙은 뒤에 답안지를 지금 번호 자리로 맞춘다.
+  requestAnimationFrame(paintOmr);
+  const timer = setInterval(tick, 500);
+  tick();
+
+  return {
+    el: root,
+    bare: true,
+    onKey: (e) => {
+      if (ended || document.querySelector('dialog.ask')) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= 4) {
+        setAnswer(items[idx].qid, n);
+        e.preventDefault();
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        go(idx + 1);
+        e.preventDefault();
+      } else if (e.key === 'ArrowLeft') {
+        go(idx - 1);
+        e.preventDefault();
+      }
+    },
+    cleanup: () => {
+      clearInterval(timer);
+      tts.stop();
+      closeDialogs();
+    },
+  };
+}
+
+// 시험 결과: 점수, 예상 급수, 문항별 정답과 해설
+export function resultView(id) {
+  const rec = store.get().exams.find((e) => e.id === id);
+  if (!rec) return topikHome();
+  const res = rec.result;
+  const items = flat(rec);
+  const gradeText = res.grade == null ? null : res.grade > 0 ? ko('result.grade.n', { n: res.grade }) : ko('result.grade.0');
+
+  const el = h(
+    'div',
+    { class: 'page result' },
+    pageHead(bi('result.title'), '#/topik'),
+    h(
+      'section',
+      { class: 'score-sheet' },
+      h('p', { class: 'score-date' }, dateText(rec.at), ' ', h('span', { class: 'tag seal' }, ko(rec.mode === 'full' ? 'topik.full' : 'topik.mini'))),
+      h('p', { class: 'score-label' }, bi(rec.mode === 'full' ? 'result.scoreFull' : 'result.score'), h('span', { class: 'tag' }, ko('result.ref'))),
+      h('p', { class: 'score-big' }, h('b', null, res.converted), h('span', null, ' / ' + res.outOf)),
+      gradeText ? h('p', { class: 'score-grade' }, bi('result.grade'), h('b', null, gradeText), h('span', { class: 'tag' }, ko('result.ref'))) : null,
+      h(
+        'div',
+        { class: 'score-secs' },
+        res.sections.map((s) => h('div', { class: 'score-sec' }, bi('topik.' + s.id), h('b', null, `${s.converted} / ${s.outOf}`), h('span', null, `${s.correct} / ${s.count}`))),
+      ),
+      h('p', { class: 'desc' }, bi('result.correct', { n: res.count, c: res.correct })),
+      h('p', { class: 'note' }, bi(rec.mode === 'full' ? 'topik.fullNote' : 'topik.miniNote')),
+      res.wrong.length ? h('p', { class: 'note' }, bi('result.saved', { n: res.wrong.length, w: rec.wordsAdded || 0 })) : null,
+      h('div', { class: 'btn-row' }, h('a', { class: 'btn', href: '#/me/wrong' }, bi('result.toWrong')), h('a', { class: 'btn primary', href: '#/exam' }, bi('result.again'))),
+    ),
+    h('h2', null, bi('result.review')),
+    h(
+      'div',
+      { class: 'review-list' },
+      items.map((it) => {
+        const unit = getUnit(it.unitId);
+        if (!unit) return null;
+        const q = unit.questions[it.qi];
+        const chosen = rec.answers[it.qid] ?? null;
+        const ok = chosen === q.answer;
+        return h(
+          'details',
+          { class: 'review-item ' + (ok ? 'ok' : 'no') },
+          h(
+            'summary',
+            null,
+            h('span', { class: 'rv-no' }, it.no),
+            icon(ok ? 'check' : 'x'),
+            h('span', { class: 'rv-ans' }, `${ko('result.yours')} ${chosen ? MARK[chosen - 1] : ko('result.none')}`, ok ? '' : `   ${ko('result.answer')} ${MARK[q.answer - 1]}`),
+            h('span', { class: 'rv-pts' }, it.pts + '점'),
+          ),
+          h('div', { class: 'review-body' }, questionHead(unit, it.qi, { no: it.no }), passageEl(unit), optionsEl(q, { chosen, reveal: true }), explainEl(unit, q, { chosen })),
+        );
+      }),
+    ),
+  );
+  return { el, nav: 'topik' };
+}

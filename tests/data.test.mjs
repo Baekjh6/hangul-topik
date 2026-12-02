@@ -1,0 +1,208 @@
+// 학습 내용(JSON) 자동 검사. 실행: node --test tests/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { particleProblems } from '../js/personalize.js';
+import { setProblems } from '../tools/bank-rules.mjs';
+import { lessonSetProblems } from '../tools/lesson-rules.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(path.join(root, p), 'utf8');
+const json = (p) => JSON.parse(read(p));
+const LANGS = ['ko', 'vi', 'th', 'my', 'lo', 'en'];
+
+function walk(dir) {
+  return readdirSync(path.join(root, dir)).flatMap((name) => {
+    const rel = dir + '/' + name;
+    return statSync(path.join(root, rel)).isDirectory() ? walk(rel) : [rel];
+  });
+}
+
+function isT(x, where) {
+  assert.ok(x && typeof x === 'object', where + ': 번역 객체가 없음');
+  for (const l of LANGS) assert.ok(typeof x[l] === 'string' && x[l].trim(), `${where}: ${l} 번역이 비어 있음`);
+}
+
+const PH = /\{(learner|partner|age|country)\}/g;
+function samePlaceholders(T, where) {
+  const want = [...new Set(T.ko.match(PH) || [])].sort().join();
+  for (const l of LANGS) {
+    const got = [...new Set(T[l].match(PH) || [])].sort().join();
+    assert.equal(got, want, `${where}: ${l} 번역의 이름 자리가 한국어 문장과 다름`);
+  }
+  assert.deepEqual(particleProblems(T.ko), [], `${where}: 이름 뒤 조사 규칙 위반`);
+  assert.ok(!/\{age\}(?! 살)/.test(T.ko), `${where}: {age} 뒤에는 " 살"만`);
+}
+
+function checkQuizUnit(u, where) {
+  assert.ok(u.id && u.type, where + ': id/type');
+  assert.ok(Array.isArray(u.questions) && u.questions.length >= 1, where + ': questions');
+  for (const [i, q] of u.questions.entries()) {
+    const w = `${where} 물음${i + 1}`;
+    assert.equal(q.options.length, 4, w + ': 보기 4개');
+    assert.equal(new Set(q.options).size, 4, w + ': 보기가 겹침');
+    assert.ok([1, 2, 3, 4].includes(q.answer), w + ': answer 1~4');
+    isT(q.exp, w + ' 해설');
+    assert.equal(typeof q.q, 'string', w + ': q');
+  }
+  for (const [i, v] of (u.vocab || []).entries()) isT(v, `${where} 단어${i + 1}`);
+}
+
+test('화면 글자: 모든 항목에 여섯 언어가 있고, 코드가 쓰는 항목이 다 있다', () => {
+  const ui = json('data/ui.json');
+  for (const [k, v] of Object.entries(ui)) isT(v, 'ui ' + k);
+  const used = new Set();
+  for (const f of walk('js')) {
+    const src = read(f);
+    for (const m of src.matchAll(/\b(?:ko|sub|bi)\(\s*'([\w.]+)'/g)) used.add(m[1]);
+    for (const m of src.matchAll(/'((?:nav|start|home|tts|hangul|quiz|learn|level|unit|word|talk|topik|history|practice|exam|result|me|words|wrong|review|set)\.[\w.]+)'/g)) used.add(m[1]);
+  }
+  for (const k of used) {
+    if (k.endsWith('.')) {
+      assert.ok(Object.keys(ui).some((x) => x.startsWith(k)), '화면 글자 묶음 없음: ' + k);
+    } else assert.ok(ui[k], '화면 글자 없음: ' + k);
+  }
+  for (const k of ['start.rel.husband', 'start.rel.friend', 'talk.rel.husband', 'talk.rel.friend', 'talk.rel.both', 'topik.listening', 'topik.reading', 'hangul.learn', 'hangul.quiz', 'words.todo', 'words.all', 'words.src.wrong', 'words.src.star', 'me.words', 'me.wrong', 'me.history', 'me.settings'])
+    assert.ok(ui[k], '화면 글자 없음: ' + k);
+});
+
+test('TOPIK 문제 은행: 형식, 유형, 중복', () => {
+  const bp = json('data/topik/blueprint.json');
+  const L = json('data/topik/topik1-listening.json');
+  const R = json('data/topik/topik1-reading.json');
+  // 유형별 약속(대본 줄 수, 빈칸 표시, 보기 모양, 해설에 보기 번호 금지, 정답 번호 쏠림)은 tools/bank-rules.mjs에 있다.
+  assert.deepEqual(setProblems([...L, ...R], bp), [], '문제 은행 규칙');
+  const ids = new Set();
+  for (const u of [...L, ...R]) {
+    assert.ok(!ids.has(u.id), '중복 id ' + u.id);
+    ids.add(u.id);
+    assert.ok(bp.types[u.type], u.id + ': 구성표에 없는 유형 ' + u.type);
+    checkQuizUnit(u, u.id);
+    const group = bp.sections.flatMap((s) => s.groups).find((g) => g.type === u.type);
+    assert.equal(u.questions.length, group.perUnit, u.id + ': 한 묶음의 문제 수');
+    if (u.questions.length > 1) for (const q of u.questions) assert.ok(q.q.trim(), u.id + ': 두 물음 유형은 q가 있어야 함');
+  }
+  for (const u of L) {
+    assert.ok(Array.isArray(u.script) && u.script.length, u.id + ': 대본');
+    for (const l of u.script) {
+      assert.ok(['M', 'F', 'N'].includes(l.s) && l.t.trim(), u.id + ': 대본 줄');
+      assert.ok(!/\d/.test(l.t), u.id + ': 대본의 숫자는 한글로 (음성이 읽기 쉽게)');
+    }
+  }
+  for (const u of R) assert.ok(typeof u.passage === 'string' && u.passage.trim(), u.id + ': 지문');
+  // 축소판에 쓰는 모든 자리에 후보가 뽑는 수보다 많아야 "다시 풀면 새 문제"가 된다.
+  const count = {};
+  for (const u of [...L, ...R]) count[u.type] = (count[u.type] || 0) + 1;
+  for (const s of bp.sections)
+    for (const m of s.mini) {
+      const have = m.types.reduce((n, t) => n + (count[t] || 0), 0);
+      assert.ok(have >= m.units + 1, `축소판 ${m.types.join('/')} 후보 부족 (${have})`);
+    }
+});
+
+test('초급 단원: 형식과 이름 자리 규칙', () => {
+  const levels = json('data/levels.json');
+  const seen = new Set();
+  for (const lv of levels) {
+    isT(lv.title, lv.id + ' 제목');
+    assert.ok(Array.isArray(lv.topics) && lv.topics.length, lv.id + ' 주제 목록');
+    if (!lv.file) continue;
+    const lesson = json('data/' + lv.file);
+    assert.ok(lesson.units.length >= 1);
+    // 단원 규칙(단어 10~12개, 문법 2~3개, 회화 줄 수, 확인 문제 5개, 이름 자리, 번역 칸 글자, 같은 단어를 두 번 가르치지 않기)은 tools/lesson-rules.mjs에 있다.
+    assert.deepEqual(lessonSetProblems(lesson.units), [], lv.id + ' 단원 규칙');
+    for (const u of lesson.units) {
+      assert.ok(!seen.has(u.id), '중복 단원 ' + u.id);
+      seen.add(u.id);
+      isT(u.title, u.id + ' 제목');
+      isT(u.goal, u.id + ' 목표');
+      assert.ok(u.vocab.length >= 8, u.id + ': 단어 수');
+      for (const w of u.vocab) {
+        isT(w, `${u.id} 단어 ${w.ko}`);
+        if (w.ex) {
+          isT(w.ex, `${u.id} 예문 ${w.ko}`);
+          samePlaceholders(w.ex, `${u.id} 예문 ${w.ko}`);
+        }
+      }
+      assert.ok(u.grammar.length >= 1, u.id + ': 문법');
+      for (const g of u.grammar) {
+        assert.ok(g.pattern, u.id + ': 문형');
+        isT(g.desc, `${u.id} 문법 ${g.pattern}`);
+        for (const ex of g.examples) {
+          isT(ex, `${u.id} 문법 예문`);
+          samePlaceholders(ex, `${u.id} 문법 예문 "${ex.ko}"`);
+        }
+      }
+      isT(u.dialogue.situation, u.id + ' 회화 상황');
+      for (const l of u.dialogue.lines) {
+        assert.ok(['learner', 'partner', 'other'].includes(l.s), u.id + ': 말하는 사람');
+        if (l.s === 'other') isT(l.name, u.id + ' 제3자 이름');
+        isT(l.t, `${u.id} 회화 "${l.t && l.t.ko}"`);
+        samePlaceholders(l.t, `${u.id} 회화 "${l.t.ko}"`);
+      }
+      assert.ok(u.quiz.length >= 3, u.id + ': 확인 문제');
+      for (const q of u.quiz) {
+        assert.ok(!seen.has(q.id), '중복 문제 ' + q.id);
+        seen.add(q.id);
+        assert.equal(q.type, 'LQ');
+        assert.equal(q.questions.length, 1);
+        checkQuizUnit(q, q.id);
+        assert.ok(!PH.test(q.questions[0].q), q.id + ': 확인 문제에는 이름 자리를 쓰지 않는다');
+        PH.lastIndex = 0;
+      }
+    }
+  }
+});
+
+test('회화: 형식, 관계, 이름 자리 규칙', () => {
+  const ds = json('data/dialogues.json');
+  assert.ok(ds.length >= 6);
+  const rels = new Set(ds.map((d) => d.rel));
+  for (const r of ['husband', 'friend', 'both']) assert.ok(rels.has(r), '관계 ' + r + ' 회화가 없음');
+  const ids = new Set();
+  for (const d of ds) {
+    assert.ok(!ids.has(d.id), '중복 ' + d.id);
+    ids.add(d.id);
+    isT(d.title, d.id + ' 제목');
+    isT(d.situation, d.id + ' 상황');
+    samePlaceholders(d.title, d.id + ' 제목');
+    samePlaceholders(d.situation, d.id + ' 상황');
+    assert.ok(d.lines.length >= 4, d.id + ': 줄 수');
+    assert.ok(d.lines.some((l) => l.s === 'learner') && d.lines.some((l) => l.s === 'partner'), d.id + ': 학습자와 상대가 모두 말해야 함');
+    for (const l of d.lines) {
+      assert.ok(['learner', 'partner', 'other'].includes(l.s), d.id + ': 말하는 사람');
+      if (l.s === 'other') isT(l.name, d.id + ' 제3자 이름');
+      isT(l.t, `${d.id} "${l.t && l.t.ko}"`);
+      samePlaceholders(l.t, `${d.id} "${l.t.ko}"`);
+    }
+    for (const v of d.vocab || []) isT(v, `${d.id} 단어 ${v.ko}`);
+  }
+  const all = JSON.stringify(ds);
+  assert.ok(all.includes('{age}') && all.includes('{country}'), '나이와 나라를 쓰는 자기소개 회화가 있어야 함');
+});
+
+test('한글 기초: 글자와 듣고 고르기에 필요한 값', () => {
+  const hg = json('data/hangul.json');
+  const ids = new Set();
+  for (const s of hg.steps) {
+    assert.ok(!ids.has(s.id));
+    ids.add(s.id);
+    isT(s.title, s.id + ' 제목');
+    if (s.soon) continue;
+    isT(s.desc, s.id + ' 설명');
+    assert.ok(s.items.length >= 4, s.id + ': 보기 4개를 만들려면 글자가 4개 이상');
+    assert.equal(new Set(s.items.map((i) => i.ch)).size, s.items.length, s.id + ': 글자 중복');
+    for (const it of s.items) assert.ok(it.ch && it.say && it.rom, s.id + ': 글자 값');
+    for (const w of s.words || []) isT(w, `${s.id} 낱말 ${w.ko}`);
+  }
+});
+
+test('오프라인 목록(sw.js)이 실제 파일과 맞는다', () => {
+  const sw = read('sw.js');
+  const listed = [...sw.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]).filter((p) => p !== './');
+  const actual = ['index.html', 'manifest.webmanifest', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')];
+  for (const f of actual) assert.ok(listed.includes(f), 'sw.js 목록에 없음: ' + f);
+  for (const f of listed) assert.ok(actual.includes(f), 'sw.js 목록에만 있고 파일이 없음: ' + f);
+});

@@ -1,0 +1,7 @@
+# 학습 자료 원본(PDF)은 저장소에 올리지 않는다.
+*.pdf
+node_modules/
+.DS_Store
+Thumbs.db
+# 이 컴퓨터에서만 쓰는 설정
+.claude/

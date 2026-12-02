@@ -1,0 +1,154 @@
+{
+  "id": "topik1",
+  "title": "TOPIK I",
+  "source": "국립국제교육원 TOPIK 누리집(topik.go.kr)의 기본운영 규정, 평가틀 안내, 제96회·제102회 정답 및 배점표로 확인 (2026-12-01, 지필시험 기준)",
+  "officialUrl": "https://www.topik.go.kr/",
+  "nuriUrl": "https://nuri.iksi.or.kr/",
+  "totalPoints": 200,
+  "grades": [
+    { "grade": 1, "min": 80 },
+    { "grade": 2, "min": 140 }
+  ],
+  "sections": [
+    {
+      "id": "listening",
+      "minutes": 40,
+      "points": 100,
+      "groups": [
+        { "type": "L1", "from": 1, "to": 4, "points": [4, 4, 3, 3], "perUnit": 1 },
+        { "type": "L2", "from": 5, "to": 6, "points": [4, 3], "perUnit": 1 },
+        { "type": "L3", "from": 7, "to": 10, "points": [3, 3, 3, 4], "perUnit": 1 },
+        { "type": "L4", "from": 11, "to": 14, "points": [3, 3, 4, 3], "perUnit": 1 },
+        { "type": "L5", "from": 15, "to": 16, "points": [4, 4], "perUnit": 1, "image": true, "fallback": "L6" },
+        { "type": "L6", "from": 17, "to": 21, "points": [3, 3, 3, 3, 3], "perUnit": 1 },
+        { "type": "L7", "from": 22, "to": 24, "points": [3, 3, 3], "perUnit": 1 },
+        { "type": "L8", "from": 25, "to": 26, "points": [3, 4], "perUnit": 2 },
+        { "type": "L9", "from": 27, "to": 28, "points": [3, 4], "perUnit": 2 },
+        { "type": "L10", "from": 29, "to": 30, "points": [3, 4], "perUnit": 2 }
+      ],
+      "mini": [
+        { "types": ["L1"], "units": 2 },
+        { "types": ["L2"], "units": 1 },
+        { "types": ["L3"], "units": 1 },
+        { "types": ["L4"], "units": 1 },
+        { "types": ["L6"], "units": 2 },
+        { "types": ["L7"], "units": 1 },
+        { "types": ["L8", "L9", "L10"], "units": 1 }
+      ]
+    },
+    {
+      "id": "reading",
+      "minutes": 60,
+      "points": 100,
+      "groups": [
+        { "type": "R1", "from": 31, "to": 33, "points": [2, 2, 2], "perUnit": 1 },
+        { "type": "R2", "from": 34, "to": 39, "points": [2, 2, 2, 3, 3, 2], "perUnit": 1 },
+        { "type": "R3", "from": 40, "to": 42, "points": [3, 3, 3], "perUnit": 1 },
+        { "type": "R4", "from": 43, "to": 45, "points": [3, 2, 3], "perUnit": 1 },
+        { "type": "R5", "from": 46, "to": 48, "points": [3, 3, 2], "perUnit": 1 },
+        { "type": "R6", "from": 49, "to": 56, "points": [2, 2, 3, 2, 2, 3, 2, 3], "perUnit": 2 },
+        { "type": "R7", "from": 57, "to": 58, "points": [3, 2], "perUnit": 1 },
+        { "type": "R8", "from": 59, "to": 60, "points": [2, 3], "perUnit": 2 },
+        { "type": "R6", "from": 61, "to": 62, "points": [2, 2], "perUnit": 2 },
+        { "type": "R9", "from": 63, "to": 64, "points": [2, 3], "perUnit": 2 },
+        { "type": "R10", "from": 65, "to": 70, "points": [2, 3, 3, 3, 3, 3], "perUnit": 2 }
+      ],
+      "mini": [
+        { "types": ["R1"], "units": 2 },
+        { "types": ["R2"], "units": 3 },
+        { "types": ["R3"], "units": 1 },
+        { "types": ["R4"], "units": 2 },
+        { "types": ["R5"], "units": 1 },
+        { "types": ["R6"], "units": 1 },
+        { "types": ["R7"], "units": 1 },
+        { "types": ["R8", "R9", "R10"], "units": 1 }
+      ]
+    }
+  ],
+  "types": {
+    "L1": {
+      "name": { "ko": "질문에 대답하기", "vi": "Nghe câu hỏi và chọn câu trả lời", "th": "ฟังคำถามแล้วเลือกคำตอบ", "my": "မေးခွန်းကို နားထောင်ပြီး အဖြေရွေးပါ", "lo": "ຟັງຄຳຖາມແລ້ວເລືອກຄຳຕອບ", "en": "Hear a question, choose the answer" },
+      "inst": { "ko": "다음을 듣고 물음에 맞는 대답을 고르십시오." }
+    },
+    "L2": {
+      "name": { "ko": "이어지는 말 고르기", "vi": "Chọn câu nói tiếp theo", "th": "เลือกคำพูดที่ต่อเนื่อง", "my": "ဆက်ပြောမယ့်စကားကို ရွေးပါ", "lo": "ເລືອກຄຳເວົ້າທີ່ຕໍ່ເນື່ອງ", "en": "Choose what comes next" },
+      "inst": { "ko": "다음을 듣고 이어지는 말을 고르십시오." }
+    },
+    "L3": {
+      "name": { "ko": "장소 고르기", "vi": "Chọn địa điểm", "th": "เลือกสถานที่", "my": "နေရာကို ရွေးပါ", "lo": "ເລືອກສະຖານທີ່", "en": "Choose the place" },
+      "inst": { "ko": "여기는 어디입니까? 알맞은 것을 고르십시오." }
+    },
+    "L4": {
+      "name": { "ko": "무엇에 대한 이야기인지 고르기", "vi": "Chọn chủ đề của cuộc nói chuyện", "th": "เลือกหัวข้อที่พูดถึง", "my": "ဘာအကြောင်းပြောနေလဲ ရွေးပါ", "lo": "ເລືອກຫົວຂໍ້ທີ່ເວົ້າເຖິງ", "en": "Choose the topic" },
+      "inst": { "ko": "다음은 무엇에 대해 말하고 있습니까? 알맞은 것을 고르십시오." }
+    },
+    "L5": {
+      "name": { "ko": "알맞은 그림 고르기", "vi": "Chọn tranh phù hợp", "th": "เลือกภาพที่ตรงกัน", "my": "ကိုက်ညီတဲ့ပုံကို ရွေးပါ", "lo": "ເລືອກຮູບທີ່ກົງກັນ", "en": "Choose the matching picture" },
+      "inst": { "ko": "다음 대화를 듣고 알맞은 그림을 고르십시오." }
+    },
+    "L6": {
+      "name": { "ko": "대화 내용과 같은 것 고르기", "vi": "Chọn câu đúng với nội dung hội thoại", "th": "เลือกข้อที่ตรงกับบทสนทนา", "my": "စကားပြောနဲ့ ကိုက်ညီတာကို ရွေးပါ", "lo": "ເລືອກຂໍ້ທີ່ກົງກັບບົດສົນທະນາ", "en": "Choose what matches the dialogue" },
+      "inst": { "ko": "다음을 듣고 대화 내용과 같은 것을 고르십시오." }
+    },
+    "L7": {
+      "name": { "ko": "여자의 중심 생각 고르기", "vi": "Chọn ý chính của người nữ", "th": "เลือกความคิดหลักของผู้หญิง", "my": "အမျိုးသမီးရဲ့ အဓိကအတွေးကို ရွေးပါ", "lo": "ເລືອກຄວາມຄິດຫຼັກຂອງຜູ້ຍິງ", "en": "Choose the woman's main idea" },
+      "inst": { "ko": "다음을 듣고 여자의 중심 생각을 고르십시오." }
+    },
+    "L8": {
+      "name": { "ko": "안내를 듣고 두 물음에 답하기", "vi": "Nghe thông báo và trả lời hai câu hỏi", "th": "ฟังประกาศแล้วตอบสองคำถาม", "my": "ကြေညာချက်ကို နားထောင်ပြီး မေးခွန်းနှစ်ခု ဖြေပါ", "lo": "ຟັງປະກາດແລ້ວຕອບສອງຄຳຖາມ", "en": "Announcement with two questions" },
+      "inst": { "ko": "다음을 듣고 물음에 답하십시오." }
+    },
+    "L9": {
+      "name": { "ko": "대화를 듣고 두 물음에 답하기 (화제)", "vi": "Nghe hội thoại và trả lời hai câu hỏi (chủ đề)", "th": "ฟังบทสนทนาแล้วตอบสองคำถาม (หัวข้อ)", "my": "စကားပြောကို နားထောင်ပြီး မေးခွန်းနှစ်ခု ဖြေပါ (အကြောင်းအရာ)", "lo": "ຟັງບົດສົນທະນາແລ້ວຕອບສອງຄຳຖາມ (ຫົວຂໍ້)", "en": "Dialogue with two questions (topic)" },
+      "inst": { "ko": "다음을 듣고 물음에 답하십시오." }
+    },
+    "L10": {
+      "name": { "ko": "대화를 듣고 두 물음에 답하기 (이유)", "vi": "Nghe hội thoại và trả lời hai câu hỏi (lý do)", "th": "ฟังบทสนทนาแล้วตอบสองคำถาม (เหตุผล)", "my": "စကားပြောကို နားထောင်ပြီး မေးခွန်းနှစ်ခု ဖြေပါ (အကြောင်းရင်း)", "lo": "ຟັງບົດສົນທະນາແລ້ວຕອບສອງຄຳຖາມ (ເຫດຜົນ)", "en": "Dialogue with two questions (reason)" },
+      "inst": { "ko": "다음을 듣고 물음에 답하십시오." }
+    },
+    "R1": {
+      "name": { "ko": "무엇에 대한 글인지 고르기", "vi": "Chọn chủ đề của đoạn văn", "th": "เลือกหัวข้อของข้อความ", "my": "စာက ဘာအကြောင်းလဲ ရွေးပါ", "lo": "ເລືອກຫົວຂໍ້ຂອງຂໍ້ຄວາມ", "en": "Choose the topic of the text" },
+      "inst": { "ko": "무엇에 대한 내용입니까? 알맞은 것을 고르십시오." }
+    },
+    "R2": {
+      "name": { "ko": "빈칸에 알맞은 말 고르기", "vi": "Chọn từ thích hợp cho chỗ trống", "th": "เลือกคำที่เหมาะกับช่องว่าง", "my": "ကွက်လပ်အတွက် သင့်တော်တဲ့စကားလုံး ရွေးပါ", "lo": "ເລືອກຄຳທີ່ເໝາະກັບຊ່ອງວ່າງ", "en": "Fill in the blank" },
+      "inst": { "ko": "(     )에 들어갈 말로 가장 알맞은 것을 고르십시오." }
+    },
+    "R3": {
+      "name": { "ko": "안내문에서 맞지 않는 것 고르기", "vi": "Chọn câu không đúng với thông báo", "th": "เลือกข้อที่ไม่ตรงกับประกาศ", "my": "ကြေညာစာနဲ့ မကိုက်ညီတာကို ရွေးပါ", "lo": "ເລືອກຂໍ້ທີ່ບໍ່ກົງກັບປະກາດ", "en": "Choose what does not match the notice" },
+      "inst": { "ko": "다음을 읽고 맞지 않는 것을 고르십시오." }
+    },
+    "R4": {
+      "name": { "ko": "글의 내용과 같은 것 고르기", "vi": "Chọn câu đúng với nội dung đoạn văn", "th": "เลือกข้อที่ตรงกับเนื้อหา", "my": "စာပါအကြောင်းအရာနဲ့ ကိုက်ညီတာကို ရွေးပါ", "lo": "ເລືອກຂໍ້ທີ່ກົງກັບເນື້ອຫາ", "en": "Choose what matches the text" },
+      "inst": { "ko": "다음을 읽고 내용이 같은 것을 고르십시오." }
+    },
+    "R5": {
+      "name": { "ko": "중심 생각 고르기", "vi": "Chọn ý chính", "th": "เลือกใจความสำคัญ", "my": "အဓိကအတွေးကို ရွေးပါ", "lo": "ເລືອກໃຈຄວາມສຳຄັນ", "en": "Choose the main idea" },
+      "inst": { "ko": "다음을 읽고 중심 내용을 고르십시오." }
+    },
+    "R6": {
+      "name": { "ko": "글을 읽고 두 물음에 답하기 (빈칸)", "vi": "Đọc và trả lời hai câu hỏi (chỗ trống)", "th": "อ่านแล้วตอบสองคำถาม (ช่องว่าง)", "my": "စာဖတ်ပြီး မေးခွန်းနှစ်ခု ဖြေပါ (ကွက်လပ်)", "lo": "ອ່ານແລ້ວຕອບສອງຄຳຖາມ (ຊ່ອງວ່າງ)", "en": "Text with two questions (blank)" },
+      "inst": { "ko": "다음을 읽고 물음에 답하십시오." }
+    },
+    "R7": {
+      "name": { "ko": "문장 순서 맞추기", "vi": "Sắp xếp thứ tự câu", "th": "เรียงลำดับประโยค", "my": "ဝါကျအစီအစဉ် စီပါ", "lo": "ຮຽງລຳດັບປະໂຫຍກ", "en": "Put the sentences in order" },
+      "inst": { "ko": "다음을 순서에 맞게 나열한 것을 고르십시오." }
+    },
+    "R8": {
+      "name": { "ko": "글을 읽고 두 물음에 답하기 (문장 넣기)", "vi": "Đọc và trả lời hai câu hỏi (chèn câu)", "th": "อ่านแล้วตอบสองคำถาม (แทรกประโยค)", "my": "စာဖတ်ပြီး မေးခွန်းနှစ်ခု ဖြေပါ (ဝါကျထည့်ခြင်း)", "lo": "ອ່ານແລ້ວຕອບສອງຄຳຖາມ (ໃສ່ປະໂຫຍກ)", "en": "Text with two questions (insert a sentence)" },
+      "inst": { "ko": "다음을 읽고 물음에 답하십시오." }
+    },
+    "R9": {
+      "name": { "ko": "글을 읽고 두 물음에 답하기 (글 쓴 이유)", "vi": "Đọc và trả lời hai câu hỏi (mục đích viết)", "th": "อ่านแล้วตอบสองคำถาม (จุดประสงค์ที่เขียน)", "my": "စာဖတ်ပြီး မေးခွန်းနှစ်ခု ဖြေပါ (ရေးရတဲ့အကြောင်းရင်း)", "lo": "ອ່ານແລ້ວຕອບສອງຄຳຖາມ (ຈຸດປະສົງທີ່ຂຽນ)", "en": "Text with two questions (why it was written)" },
+      "inst": { "ko": "다음을 읽고 물음에 답하십시오." }
+    },
+    "R10": {
+      "name": { "ko": "글을 읽고 두 물음에 답하기 (알 수 있는 것)", "vi": "Đọc và trả lời hai câu hỏi (điều có thể biết)", "th": "อ่านแล้วตอบสองคำถาม (สิ่งที่รู้ได้)", "my": "စာဖတ်ပြီး မေးခွန်းနှစ်ခု ဖြေပါ (သိနိုင်တာ)", "lo": "ອ່ານແລ້ວຕອບສອງຄຳຖາມ (ສິ່ງທີ່ຮູ້ໄດ້)", "en": "Text with two questions (what you can tell)" },
+      "inst": { "ko": "다음을 읽고 물음에 답하십시오." }
+    },
+    "LQ": {
+      "name": { "ko": "확인 문제", "vi": "Câu hỏi kiểm tra", "th": "แบบทดสอบ", "my": "စစ်ဆေးမေးခွန်း", "lo": "ແບບທົດສອບ", "en": "Check question" },
+      "inst": { "ko": "알맞은 것을 고르세요." }
+    }
+  }
+}

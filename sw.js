@@ -1,0 +1,83 @@
+// 오프라인 사용: 처음 열 때 앱 파일을 기기에 저장한다.
+// 인터넷이 되면 새 파일을 먼저 받고, 안 되면 저장해 둔 파일을 쓴다.
+// 파일을 고치면 VERSION 숫자를 올린다(node --test tests/ 가 목록이 맞는지 검사한다).
+const VERSION = 'v3-2026-12-02';
+const CACHE = 'hangul-topik-' + VERSION;
+const FILES = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/app.css',
+  'js/app.js',
+  'js/backup.js',
+  'js/bus.js',
+  'js/components.js',
+  'js/data.js',
+  'js/exam.js',
+  'js/i18n.js',
+  'js/personalize.js',
+  'js/store.js',
+  'js/tts.js',
+  'js/ui.js',
+  'js/views/examview.js',
+  'js/views/hangul.js',
+  'js/views/home.js',
+  'js/views/learn.js',
+  'js/views/me.js',
+  'js/views/onboarding.js',
+  'js/views/talk.js',
+  'js/views/topik.js',
+  'data/ui.json',
+  'data/hangul.json',
+  'data/levels.json',
+  'data/dialogues.json',
+  'data/lessons/beginner1.json',
+  'data/topik/blueprint.json',
+  'data/topik/topik1-listening.json',
+  'data/topik/topik1-reading.json',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.addAll(FILES))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('hangul-topik-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+function timeout(ms) {
+  return new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms));
+}
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const res = await Promise.race([fetch(req), timeout(3500)]);
+        if (res && res.ok) cache.put(req, res.clone());
+        return res;
+      } catch {
+        const hit = (await cache.match(req, { ignoreSearch: true })) || (req.mode === 'navigate' ? await cache.match('index.html') : null);
+        if (hit) return hit;
+        return new Response('오프라인이에요. 인터넷에 연결한 뒤 다시 열어 주세요.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
+    })(),
+  );
+});
