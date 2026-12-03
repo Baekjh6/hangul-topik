@@ -114,6 +114,7 @@ export function hangulStep(id) {
     let options = [];
     let answered = false;
     let queue = [];
+    let silent = false; // 소리를 낼 수 없는 화면인지(물음을 그릴 때마다 다시 본다)
 
     const nextTarget = () => {
       if (!queue.length) queue = shuffle(step.items);
@@ -159,12 +160,14 @@ export function hangulStep(id) {
     }
 
     function optionEl(it, i) {
+      // 문장 걸음의 보기: 한글 문장을 크게, 번역은 그 아래 작게 보여 준다(화면의 중심은 한글).
+      // 소리를 낼 수 없는 화면에서는 뜻을 보고 한글 문장을 고르게 하므로 보기에 번역을 붙이지 않는다.
       const b = phrases
         ? h(
             'button',
             { type: 'button', class: 'opt pick', dataset: { key: keyOf(it) } },
             h('span', { class: 'opt-mark' }, MARK[i]),
-            h('span', { class: 'opt-text', lang: getLang() }, pick(it)),
+            h('span', { class: 'opt-text' }, h('span', { class: 'opt-ko' }, it.ko), silent ? null : trEl(it, 'opt-tr')),
           )
         : h('button', { type: 'button', class: 'letter pick' + (it.ch.length > 1 ? ' wide' : ''), dataset: { key: keyOf(it) } }, h('span', { class: 'cell big' }, it.ch));
       b.addEventListener('click', () => choose(it, b));
@@ -173,13 +176,14 @@ export function hangulStep(id) {
 
     function draw() {
       clear(body);
-      // 소리를 낼 수 없는 화면에서는 듣는 대신 글로 보여 준다(글자 걸음은 읽는 법, 문장 걸음은 한국어 문장).
-      const cue = phrases ? target.ko : '[' + target.rom + ']';
+      // 소리를 낼 수 없는 화면에서는 듣는 대신 글로 보여 준다(글자 걸음은 읽는 법, 문장 걸음은 그 문장의 뜻).
+      silent = tts.status() === 'none';
+      const cue = phrases ? pick(target) : '[' + target.rom + ']';
       add(body,
-        h('p', { class: 'lead' }, bi(phrases ? 'hangul.quiz.inst.phrase' : 'hangul.quiz.inst')),
+        h('p', { class: 'lead' }, bi(phrases ? (silent ? 'hangul.quiz.inst.silent' : 'hangul.quiz.inst.phrase') : 'hangul.quiz.inst')),
         h('p', { class: 'count' }, `${round + 1} / ${total}`),
-        tts.status() === 'none'
-          ? h('p', { class: 'cue' }, cue)
+        silent
+          ? h('p', { class: 'cue', lang: phrases ? getLang() : null }, cue)
           : h('button', { class: 'btn listen-btn big', type: 'button', onclick: say }, icon('sound'), bi('hangul.again')),
         h('div', { class: phrases ? 'opts' : 'letters quiz' + (words ? ' words' : '') }, options.map(optionEl)),
       );

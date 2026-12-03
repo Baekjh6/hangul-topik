@@ -1168,6 +1168,14 @@ mark.hl {
   font-weight: 600;
   line-height: 1.45;
 }
+/* 보기 안에 한글 문장과 번역을 위아래로 둘 때 */
+.opt-ko {
+  display: block;
+}
+.opt .opt-tr {
+  margin-top: 0.15rem;
+  text-align: left;
+}
 .opt-mark {
   font-size: 1.15rem;
   flex: none;
