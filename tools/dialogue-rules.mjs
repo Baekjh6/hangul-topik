@@ -5,9 +5,10 @@ import { tProblems } from './lesson-rules.mjs';
 
 const KEYS = ['id', 'rel', 'title', 'situation', 'lines', 'vocab'];
 // 주제 묶음. topic이 없는 회화는 '생활' 묶음이다. 화면의 탭 순서도 이 순서를 따른다.
-export const TOPICS = ['travel', 'work'];
-// 대화 상대(partner)가 나오지 않아도 되는 묶음. 일터에서는 반장님, 선배, 사무실 직원과 말한다.
-export const PARTNER_OPTIONAL = ['work'];
+export const TOPICS = ['travel', 'work', 'office', 'school'];
+// 대화 상대(partner)가 나오지 않아도 되는 묶음. 일터에서는 반장님·선배, 직장에서는 팀장님·동료,
+// 학교에서는 선생님·교수님·반 친구와 말한다.
+export const PARTNER_OPTIONAL = ['work', 'office', 'school'];
 export const needsPartner = (d) => !PARTNER_OPTIONAL.includes(d && d.topic);
 const RELS = ['husband', 'friend', 'both'];
 const SPEAKERS = ['learner', 'partner', 'other'];

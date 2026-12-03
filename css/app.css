@@ -447,6 +447,28 @@ mark.hl {
 .seg-btn.on .bi-sub {
   color: #c9d0d8;
 }
+/* 탭이 다섯 개 이상일 때(회화 묶음): 좁은 화면에서는 한 줄에 세 개씩 접히고(다섯 개면 3 + 2),
+   넓은 화면에서는 한 줄에 다 놓인다. 칸 사이의 줄은 틈으로 그린다. */
+.seg.wrap {
+  flex-wrap: wrap;
+  gap: 1.5px;
+  background: var(--ink);
+}
+.seg.wrap .seg-btn {
+  flex: 1 1 30%;
+  background: var(--sheet);
+}
+@media (min-width: 40rem) {
+  .seg.wrap .seg-btn {
+    flex-basis: 0;
+  }
+}
+.seg.wrap .seg-btn + .seg-btn {
+  border-left: 0;
+}
+.seg.wrap .seg-btn.on {
+  background: var(--ink);
+}
 
 /* 처음 입력 */
 .start {

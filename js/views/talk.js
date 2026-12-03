@@ -10,7 +10,7 @@ import { ttsBanner } from './home.js';
 
 // 주제 묶음. topic이 없는 회화는 '생활'이다. 묶음마다 탭 하나.
 // 탭의 한 줄 설명은 화면 글자 talk.topic.<묶음>.d (생활은 home.talk.d).
-const ORDER = ['daily', 'travel', 'work'];
+const ORDER = ['daily', 'travel', 'work', 'office', 'school'];
 const leadKey = (t) => (t === 'daily' ? 'home.talk.d' : 'talk.topic.' + t + '.d');
 const topicOf = (d) => d.topic || 'daily';
 // 마지막으로 본 묶음. 회화를 읽고 목록으로 돌아오면 그 묶음이 다시 열린다.
@@ -39,7 +39,7 @@ export function talkList() {
     all.length > 1
       ? h(
           'div',
-          { class: 'seg', role: 'tablist' },
+          { class: all.length > 4 ? 'seg wrap' : 'seg', role: 'tablist' },
           all.map((t) => h('button', { type: 'button', class: 'seg-btn', role: 'tab', dataset: { t }, onclick: () => show(t) }, bi('talk.topic.' + t))),
         )
       : null;

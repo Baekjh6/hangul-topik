@@ -1,7 +1,8 @@
 # 회화 작성 지침 (writing guide for practice dialogues)
 
 새 회화를 쓰는 사람(또는 AI 도우미)에게 그대로 건네는 지침이다. 2026-12-02에 회화 d-07~d-24를, 2026-12-03에 여행 회화 d-25~d-36과
-일터 회화 d-37~d-56, 일터 낱말 모음 ws-01~ws-07을 이 지침으로 썼다.
+일터 회화 d-37~d-56, 일터 낱말 모음 ws-01~ws-07, 직장 회화 d-57~d-72와 학교 회화 d-73~d-88, 낱말 모음 ws-08~ws-15를
+이 지침으로 썼다.
 형식 규칙은 `tools/dialogue-rules.mjs`(회화)와 `tools/wordset-rules.mjs`(낱말 모음)가 자동으로 검사한다.
 
 ## What you are writing
@@ -47,8 +48,10 @@ set has 5 each), all in six languages: ko, vi, th, my, lo, en.
 
 `rel` is `husband`, `friend` or `both`. Files are UTF-8 without BOM.
 
-A dialogue of a themed set has one more key right after `rel`: `"topic": "travel"` or `"topic": "work"`. Everyday
-dialogues have no `topic`. The app shows each set under its own tab (생활, 여행, 일터). See "Themed sets" below.
+A dialogue of a themed set has one more key right after `rel`: `"topic"` with the value `"travel"`, `"work"`,
+`"office"` or `"school"`. Everyday dialogues have no `topic`. The app shows each set under its own tab (생활, 여행,
+일터, 직장, 학교). See "Themed sets" below. Ids have two digits (`d-88` is the last one used): before writing past
+`d-99`, change the id rule in `tools/dialogue-rules.mjs`.
 
 ## Rules
 
@@ -153,11 +156,62 @@ contract and pay, law and paperwork) and of the Sejong farm-work course book; ev
   "anh/chị"; people at work, the office clerk of the learner's own workplace included, call the learner by
   name or "bạn". Staff of an outside office or centre (the counselor, the immigration clerk) say "anh/chị".
 
+### The office and school sets (`office`, `school`, 2026-12-03)
+
+`office` (직장, d-57 to d-72): the learner looks for a job and then works in the sales team of a Korean trading
+company. `school` (학교, d-73 to d-88): she prepares for a Korean university and then studies there as an
+international student. The situations follow the unit titles of "바로 배워 바로 쓰는 비즈니스 한국어 1" (job
+hunting, interview, departments and ranks, first greetings, office life, business calls, leave, receiving
+visitors, meetings, business trips, reporting) and the unit topics of "세종학당 유학 한국어 1" (preparing to study
+abroad, counselling, information sessions, scholarships, choosing a major, the welcome party, the campus, clubs
+and festivals, exams and vacation). Only the topics were used: the writers were given situation names and
+words and were told not to open the books. Every sentence is new writing.
+
+- `rel` is `"both"` and, as in the work set, **the partner need not appear** (`PARTNER_OPTIONAL` in
+  `tools/dialogue-rules.mjs`). Each set opens and closes with a dialogue at home with the partner (exactly 8
+  lines, no third speaker); the other fourteen are the learner and one third speaker, 8 to 10 lines.
+- Third speakers and their names. Office: 면접관 (Interviewer), 팀장님 (Team manager), 선배 (Senior coworker),
+  동료 (Coworker), 거래처 직원 (Client company staff), 손님 (Visitor). School: 선생님 (Teacher), 교수님
+  (Professor), 선배 (Senior student), 반 친구 (Classmate), 룸메이트 (Roommate), 학생 (Student), 대학교 직원
+  (University staff), 도서관 직원 (Library staff). One role per dialogue, the same `name` object everywhere.
+- How they talk, office: the manager, the senior and the coworker speak kindly in 해요체 and say
+  "{learner} 씨"; the learner says 팀장님, 선배님, uses 해요체 with coworkers and more 합니다체 (-습니다,
+  -겠습니다) to the manager, the interviewer, a visitor and on the business phone.
+- How they talk, school: the Korean teacher (a woman) and the professor (a man) speak kindly in 해요체; the
+  learner is polite to them with -(으)세요 forms. Seniors, classmates and the roommate speak in friendly 해요체.
+  No 반말 anywhere, although students of the same year really use it.
+- Level: after 초급 2, the same allowed grammar as the work set plus -(으)ㄴ 적이 있어요, -기로 했어요, -게
+  됐어요, -는 동안, -기 때문에, -거나, -(으)ㄴ 지 … 됐어요, N 중이에요, 드리다/계시다/말씀드리다/뵙다. Still left
+  out: reported speech, -거든요, -잖아요, -더라고요, -(으)ㄹ 텐데, -도록, -는 편이다, -아/어 놓다, -아/어 보이다,
+  -는지, 덕분에, -아야겠다/어야겠다, -아지다/어지다 on an adjective (the fixed verbs 친해지다, 없어지다 are used).
+- Facts: an invented company and an invented university. No company, university or brand name, no personal
+  name other than the slots, no phone number, no amount of pay, tuition, fee or scholarship, no statement about
+  what the law or a visa allows, and no admission requirement stated as a general fact about Korea.
+- Exams are 중간고사 and 기말고사, the names students and academic calendars mostly use (중간시험 and 기말시험
+  are also correct Korean).
+- Vietnamese, office: the learner says "tôi" to everyone; 팀장님 is "trưởng nhóm", 선배님 "anh/chị", a coworker
+  "bạn"; they call the learner by name or "bạn". The visitor, the client on the phone and the learner call each
+  other "anh/chị". 부서 is "phòng" where the dialogue is about the 영업부-type departments ("phòng kinh doanh").
+- Vietnamese, school: to the teacher the learner says "em" / "cô", to the professor "em" / "thầy", to a senior
+  "em" / "anh/chị"; classmates, the roommate and an unknown student say "mình" / "bạn" on both sides; to
+  university and library staff the learner says "em" and "anh/chị", the staff say "tôi" / "em" (the admissions
+  staff say "chúng tôi" when they speak for the university). With the partner at home: "tôi" / "bạn".
+- Ranks do not map one to one onto Vietnamese job titles. The glosses used: 부장님 "trưởng phòng", 과장님
+  "trưởng bộ phận (cấp dưới trưởng phòng)", 대리님 "trợ lý (chức vụ trên nhân viên, dưới trưởng bộ phận)",
+  팀장님 "trưởng nhóm". Some Vietnamese word lists give 과장 as "trưởng phòng"; the choice here was made by the
+  second reader from memory and was not checked against an outside source.
+- Checked: every Korean line read once (three lines changed); Vietnamese compared line by line by a second
+  reader (529 dialogue items, 106 word-set items; 11 dialogue lines and 3 glosses changed). Thai, Burmese and
+  Lao were not compared with the Korean. The Burmese and Lao speaker labels were not checked by anyone.
+
 ### Word sets (`data/wordsets.json`)
 
 A themed set may have word lists, shown under the dialogues of its tab. The work set has seven (ws-01 to ws-07:
 protective gear, tools and machines, verbs for work, safety signs, farm and sea, pay and contract, leave and
-documents).
+documents). The office set has four (ws-08 to ws-11: departments and ranks, the office, things you do at the
+office, greetings used at the office) and the school set four (ws-12 to ws-15: university and people, campus,
+classes and exams, admission and school life). ws-11 is a list of set phrases (수고하셨습니다, 먼저
+퇴근하겠습니다, 다녀오겠습니다 …), each glossed with what one says in that language in the same moment.
 
 ```json
 {"id": "ws-01", "topic": "work", "title": {"ko": "보호구와 작업복", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"},
@@ -178,13 +232,28 @@ documents).
   명찰, 지게차, 화기 엄금, 축사, 수당, 퇴직금, 급여 명세서; Lao 장화, 스패너, 나사, 지게차, 삽, 비닐하우스, 그물,
   감전 주의; Thai 안전대, 호미, 수당. Vietnamese was checked by a second reader (no change), who could not
   confirm the sign wording for 추락 주의 ("Cẩn thận ngã cao") against an outside source.
+- Office and school sets, marked as unsure by the writers (nobody has checked these):
+  - Word sets: 대리님 (Thai, Lao), 총무부 (Lao, Burmese), 사장님 (Burmese), 복사기 (Lao), 파일 (glossed as a
+    computer file only, in every language), 출장을 가다 (Thai, Lao), 야근하다 (Burmese), 수고하셨습니다 and
+    다녀오겠습니다 (Thai, Lao), 잘 부탁드립니다 (Burmese), 대학원 (Lao, Burmese), 조교 and 동기 (Burmese),
+    학생회관 and 정문 (Burmese), 캠퍼스 (Thai, Lao), 중간고사, 기말고사, 과제 and 학점 (Burmese), 휴학 (Lao).
+  - Dialogue vocabulary: 이력서 (Burmese, Lao), 부 as a counter for copies (Burmese), 수강 신청 and 필수
+    (Burmese), 복도 (Lao), 필기 and 신나다 (Burmese, Lao), 학번 (all five languages: no one-word equivalent).
+  - Dialogue lines: d-61 line 6 (the copier's 문 translated as "cover": Thai, Lao), d-65 (green tea: Burmese),
+    d-67 line 8 ("by Friday": Burmese), d-69 line 5 (Burmese), d-80 line 8 (roll call: Burmese, Lao), d-82
+    line 4 (Lao).
+  - The Vietnamese of 수고하셨습니다, 다녀오겠습니다, 학생회관 and 휴학 was also marked by the writers; the
+    second reader read them and left them as they are.
+- A dialogue word that is also taught elsewhere in the app keeps the gloss of the first place (lesson lists,
+  then other dialogues); three Burmese glosses were left in the spoken style of these sets instead (출근하다,
+  확인하다, 힘들다: the TOPIK bank has them in the literary "…သည်" form).
 
 ## Before a dialogue goes in
 
 Read each dialogue as a Korean speaker with sample names filled in: is every line something a person would
 say here? Does each translation say what the Korean line says? Are the slots only in the safe forms?
 
-## 지금 들어 있는 상황 (생활 24개, 여행 12개, 일터 20개)
+## 지금 들어 있는 상황 (생활 24개, 여행 12개, 일터 20개, 직장 16개, 학교 16개)
 
 - 남편과: 아침 인사와 오늘 할 일, 장보기 부탁, 저녁 메뉴 정하기, 부모님 댁에 가는 날, 집안일 나누기, 남편의 생일,
   고향에 전화하기, 한국어 숙제
@@ -199,6 +268,12 @@ say here? Does each translation say what the Korean line says? Are the slots onl
   개수 세기, 농장에서 일하기, 보호구 쓰기, 위험한 곳 조심하기, 일하다가 다쳤을 때, 늦을 때 전화하기, 휴가 신청하기,
   연장 근무 부탁받기, 근로 계약서 읽기, 급여 명세서 확인하기, 기숙사에서, 회식, 상담 센터에 전화하기, 체류 기간
   연장하기, 월급날
+- 직장(`topic: "office"`, d-57~d-72): 일자리 찾기, 면접 보기, 입사 첫날, 부서와 사람들, 복사기 쓰기, 동료와 점심 먹기,
+  전화 받고 메모하기, 휴가 전에 일 부탁하기, 손님 맞이하기, 회의 준비하기, 회의에서 의견 말하기, 출장 준비하기, 출장
+  보고하기, 실수했을 때, 먼저 퇴근하기, 회사 이야기
+- 학교(`topic: "school"`, d-73~d-88): 유학 이야기, 선생님과 상담하기, 입학 설명회에서, 장학금 물어보기, 전공 정하기,
+  신입생 환영회, 수강 신청하기, 강의실 찾기, 도서관에서 책 빌리기, 기숙사 룸메이트, 동아리 가입하기, 축제 구경하기,
+  교수님께 질문하기, 조별 발표 준비하기, 시험공부 하기, 방학 계획
 
 여행 묶음을 쓰면서 나온 것(다음 묶음을 쓸 때 정할 것): 직원이 손님을 이름으로 부르는 말("… 님")은 이름 자리 규칙에
 없어서 쓰지 않았다. "신분증이나 여권"처럼 (이)나가 필요한 말은 두 사람의 말로 나누었다. 제3자 이름의 영어는
