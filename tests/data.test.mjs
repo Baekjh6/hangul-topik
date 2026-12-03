@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { particleProblems } from '../js/personalize.js';
 import { setProblems, scriptProblems } from '../tools/bank-rules.mjs';
-import { lessonSetProblems } from '../tools/lesson-rules.mjs';
+import { lessonSetProblems, wordsOf } from '../tools/lesson-rules.mjs';
 import { dialogueSetProblems } from '../tools/dialogue-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -106,6 +106,7 @@ test('TOPIK 문제 은행: 형식, 유형, 중복', () => {
 test('초급 단원: 형식과 이름 자리 규칙', () => {
   const levels = json('data/levels.json');
   const seen = new Set();
+  const known = new Map(); // 앞 단계에서 가르친 단어. 뒤 단계가 다시 가르치면 안 된다.
   for (const lv of levels) {
     isT(lv.title, lv.id + ' 제목');
     assert.ok(Array.isArray(lv.topics) && lv.topics.length, lv.id + ' 주제 목록');
@@ -113,7 +114,9 @@ test('초급 단원: 형식과 이름 자리 규칙', () => {
     const lesson = json('data/' + lv.file);
     assert.ok(lesson.units.length >= 1);
     // 단원 규칙(단어 10~12개, 문법 2~3개, 회화 줄 수, 확인 문제 5개, 이름 자리, 번역 칸 글자, 같은 단어를 두 번 가르치지 않기)은 tools/lesson-rules.mjs에 있다.
-    assert.deepEqual(lessonSetProblems(lesson.units), [], lv.id + ' 단원 규칙');
+    assert.deepEqual(lessonSetProblems(lesson.units, known), [], lv.id + ' 단원 규칙');
+    wordsOf(lesson.units, known);
+    if (lv.note) isT(lv.note, lv.id + ' 안내');
     for (const u of lesson.units) {
       assert.ok(!seen.has(u.id), '중복 단원 ' + u.id);
       seen.add(u.id);

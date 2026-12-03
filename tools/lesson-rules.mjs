@@ -118,11 +118,20 @@ export function lessonUnitProblems(u) {
   return out;
 }
 
-// 한 단계의 단원 전체: 단원 id 중복, 같은 단어를 두 단원에서 가르치지 않음
-export function lessonSetProblems(units) {
+// 단원들이 가르치는 단어를 모은다(단어 → 처음 가르친 단원 id).
+export function wordsOf(units, into = new Map()) {
+  for (const u of units) for (const w of u.vocab || []) if (w && !into.has(w.ko)) into.set(w.ko, u.id);
+  return into;
+}
+
+// 한 단계의 단원 전체: 단원 id 중복, 같은 단어를 두 단원에서 가르치지 않음.
+// known: 앞 단계에서 이미 가르친 단어(단어 → 단원 id). 초급 2는 초급 1의 단어를 다시 가르치지 않는다.
+export function lessonSetProblems(units, known = new Map()) {
   const out = [];
   const ids = new Set();
-  const words = new Map();
+  const words = new Map(known);
+  const prefixes = new Set(units.map((u) => String(u.id || '').split('-')[0]));
+  if (prefixes.size > 1) out.push('한 단계의 단원 id는 앞머리가 같아야 함: ' + [...prefixes].join(', '));
   for (const u of units) {
     out.push(...lessonUnitProblems(u));
     if (ids.has(u.id)) out.push('단원 id가 겹침: ' + u.id);
