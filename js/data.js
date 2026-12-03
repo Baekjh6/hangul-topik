@@ -6,6 +6,7 @@ export const D = {
   levels: [],
   lessons: {}, // 단계 id → {units: []}
   dialogues: [],
+  wordsets: [], // 낱말 모음(회화 묶음에 딸린 단어 목록)
   blueprint: null,
   bank: [], // TOPIK 문제 묶음
   units: new Map(), // 묶음 id → 묶음 (TOPIK + 단원 확인 문제)
@@ -18,16 +19,17 @@ async function getJson(path) {
 }
 
 export async function loadData() {
-  const [ui, hangul, levels, dialogues, blueprint, listening, reading] = await Promise.all([
+  const [ui, hangul, levels, dialogues, wordsets, blueprint, listening, reading] = await Promise.all([
     getJson('data/ui.json'),
     getJson('data/hangul.json'),
     getJson('data/levels.json'),
     getJson('data/dialogues.json'),
+    getJson('data/wordsets.json'),
     getJson('data/topik/blueprint.json'),
     getJson('data/topik/topik1-listening.json'),
     getJson('data/topik/topik1-reading.json'),
   ]);
-  Object.assign(D, { ui, hangul, levels, dialogues, blueprint });
+  Object.assign(D, { ui, hangul, levels, dialogues, wordsets, blueprint });
   D.bank = [...listening, ...reading];
   for (const lv of levels) {
     if (lv.file) D.lessons[lv.id] = await getJson('data/' + lv.file);

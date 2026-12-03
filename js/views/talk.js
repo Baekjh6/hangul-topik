@@ -4,13 +4,14 @@ import { bi, ko, sub, pick } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
 import { D } from '../data.js';
-import { pageHead, trEl, pairBlock, koNodes, koPlain, wordChip } from '../components.js';
+import { pageHead, trEl, pairBlock, koNodes, koPlain, wordChip, wordCard } from '../components.js';
 import { values } from '../personalize.js';
 import { ttsBanner } from './home.js';
 
 // 주제 묶음. topic이 없는 회화는 '생활'이다. 묶음마다 탭 하나.
-const ORDER = ['daily', 'travel'];
-const LEAD = { daily: 'home.talk.d', travel: 'talk.topic.travel.d' };
+// 탭의 한 줄 설명은 화면 글자 talk.topic.<묶음>.d (생활은 home.talk.d).
+const ORDER = ['daily', 'travel', 'work'];
+const leadKey = (t) => (t === 'daily' ? 'home.talk.d' : 'talk.topic.' + t + '.d');
 const topicOf = (d) => d.topic || 'daily';
 // 마지막으로 본 묶음. 회화를 읽고 목록으로 돌아오면 그 묶음이 다시 열린다.
 let current = 'daily';
@@ -33,6 +34,7 @@ export function talkList() {
   if (!all.includes(current)) current = all[0];
   const lead = h('p', { class: 'lead' });
   const rows = h('ul', { class: 'rows' });
+  const wordBox = h('section', { class: 'word-sets' });
   const tabs =
     all.length > 1
       ? h(
@@ -50,7 +52,7 @@ export function talkList() {
         b.classList.toggle('on', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-    const key = LEAD[t] || LEAD.daily;
+    const key = leadKey(t);
     clear(lead);
     add(lead, h('span', { class: 'bi' }, h('span', { class: 'bi-ko' }, ko(key, { partner: names.partner })), h('span', { class: 'bi-sub' }, sub(key, { partner: st.profile.partner }))));
     clear(rows);
@@ -71,11 +73,66 @@ export function talkList() {
         ),
       ),
     );
+    // 그 묶음의 낱말 모음(일터의 보호구, 안전 표지 등). 없는 묶음에는 아무것도 그리지 않는다.
+    const sets = D.wordsets.filter((w) => w.topic === t);
+    clear(wordBox);
+    wordBox.hidden = !sets.length;
+    if (sets.length)
+      add(
+        wordBox,
+        h('h2', null, bi('talk.words')),
+        h(
+          'ul',
+          { class: 'rows' },
+          sets.map((w) =>
+            h(
+              'li',
+              null,
+              h(
+                'a',
+                { class: 'row', href: '#/words/' + w.id },
+                h('span', { class: 'row-text' }, h('span', { class: 'bi' }, h('span', { class: 'bi-ko' }, w.title.ko), trEl(w.title, 'bi-sub'))),
+                h('span', { class: 'row-meta' }, w.words.length + '개'),
+                st.progress[w.id] ? h('span', { class: 'tag ok' }, icon('check')) : null,
+              ),
+            ),
+          ),
+        ),
+      );
   }
 
   show(current);
-  const el = h('div', { class: 'page' }, pageHead(bi('talk.title')), ttsBanner(), tabs, lead, rows);
+  const el = h('div', { class: 'page' }, pageHead(bi('talk.title')), ttsBanner(), tabs, lead, rows, wordBox);
   return { el, nav: 'talk' };
+}
+
+// 낱말 모음 하나: 한글 낱말을 크게, 듣기와 단어장 별표, 그 아래 뜻.
+export function wordSetView(id) {
+  const ws = D.wordsets.find((x) => x.id === id);
+  if (!ws) return talkList();
+  current = ws.topic;
+  const doneBtn = h(
+    'button',
+    {
+      class: 'btn primary big',
+      type: 'button',
+      onclick: () => {
+        store.setProgress(ws.id, {});
+        location.hash = '#/talk';
+      },
+    },
+    bi('words.done'),
+  );
+  const el = h(
+    'div',
+    { class: 'page talk' },
+    pageHead(h('span', { class: 'bi' }, h('span', { class: 'bi-ko' }, ws.title.ko), h('span', { class: 'bi-sub' }, pick(ws.title))), '#/talk'),
+    h('p', { class: 'desc' }, h('span', null, ko('words.hint')), trEl(sub('words.hint'))),
+    ttsBanner(),
+    h('div', { class: 'vocab' }, ws.words.map(wordCard)),
+    doneBtn,
+  );
+  return { el, nav: 'talk', cleanup: () => tts.stop() };
 }
 
 export function talkView(id) {
@@ -85,8 +142,10 @@ export function talkView(id) {
   const st = store.get();
   const names = values(st.profile, 'ko');
   const who = (l) => (l.s === 'learner' ? names.learner : l.s === 'partner' ? names.partner : l.name ? l.name.ko : '');
+  // 이름표가 붙은 사람(반장님, 직원)은 이름표의 뜻을 옆에 작게 붙인다.
+  const whoTr = (l) => (l.s === 'other' && l.name ? trEl(l.name, 'bubble-name-tr') : null);
   const bubbles = d.lines.map((l) =>
-    h('div', { class: 'bubble ' + (l.s === 'learner' ? 'me' : 'them') }, h('span', { class: 'bubble-name' }, who(l)), pairBlock(l.t, { s: l.s })),
+    h('div', { class: 'bubble ' + (l.s === 'learner' ? 'me' : 'them') }, h('span', { class: 'bubble-name' }, who(l), whoTr(l)), pairBlock(l.t, { s: l.s })),
   );
   const playAll = () =>
     tts.speakScript(

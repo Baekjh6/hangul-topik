@@ -1,10 +1,10 @@
 // 학습: 단계 고르기 → 단원 → 단어·문법·회화·확인 문제.
-import { h, icon, toast } from '../ui.js';
-import { bi, ko, sub, pick } from '../i18n.js';
+import { h, icon } from '../ui.js';
+import { bi, ko, pick } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
 import { D, findLessonUnit } from '../data.js';
-import { pageHead, trEl, pairBlock, sayBtn, koNodes, koPlain, questionHead, passageEl, optionsEl, explainEl, recordAnswer } from '../components.js';
+import { pageHead, trEl, pairBlock, koNodes, koPlain, wordCard, questionHead, passageEl, optionsEl, explainEl, recordAnswer } from '../components.js';
 import { values } from '../personalize.js';
 import { ttsBanner } from './home.js';
 
@@ -96,24 +96,7 @@ export function unitView(id) {
     'section',
     { class: 'unit-sec' },
     h('h2', null, bi('unit.vocab')),
-    h(
-      'div',
-      { class: 'vocab' },
-      unit.vocab.map((w) => {
-        const star = h('button', { type: 'button', class: 'chip-add' + (st.words[w.ko] ? ' on' : ''), 'aria-label': ko('word.add') }, icon('star'));
-        star.addEventListener('click', () => {
-          if (store.addWord(w, 'star')) toast(ko('word.added'), sub('word.added'));
-          star.classList.add('on');
-        });
-        return h(
-          'div',
-          { class: 'vocab-card' },
-          h('div', { class: 'vocab-top' }, h('span', { class: 'vocab-ko' }, w.ko), sayBtn(w.ko), star),
-          trEl(w, 'vocab-tr'),
-          w.ex ? h('div', { class: 'vocab-ex' }, h('span', { class: 'ex-ko' }, h('span', null, koNodes(w.ex.ko)), sayBtn(w.ex.ko)), trEl(w.ex)) : null,
-        );
-      }),
-    ),
+    h('div', { class: 'vocab' }, unit.vocab.map(wordCard)),
   );
 
   // 문법

@@ -1,7 +1,8 @@
 # 회화 작성 지침 (writing guide for practice dialogues)
 
-새 회화를 쓰는 사람(또는 AI 도우미)에게 그대로 건네는 지침이다. 2026-12-02에 회화 d-07~d-24를, 2026-12-03에 여행 회화 d-25~d-36을 이 지침으로 썼다.
-형식 규칙은 `tools/dialogue-rules.mjs`가 자동으로 검사한다.
+새 회화를 쓰는 사람(또는 AI 도우미)에게 그대로 건네는 지침이다. 2026-12-02에 회화 d-07~d-24를, 2026-12-03에 여행 회화 d-25~d-36과
+일터 회화 d-37~d-56, 일터 낱말 모음 ws-01~ws-07을 이 지침으로 썼다.
+형식 규칙은 `tools/dialogue-rules.mjs`(회화)와 `tools/wordset-rules.mjs`(낱말 모음)가 자동으로 검사한다.
 
 ## What you are writing
 
@@ -46,8 +47,8 @@ set has 5 each), all in six languages: ko, vi, th, my, lo, en.
 
 `rel` is `husband`, `friend` or `both`. Files are UTF-8 without BOM.
 
-A dialogue of a themed set has one more key right after `rel`: `"topic": "travel"`. Everyday dialogues have no
-`topic`. The app shows each set under its own tab (생활, 여행). See "Themed sets" below.
+A dialogue of a themed set has one more key right after `rel`: `"topic": "travel"` or `"topic": "work"`. Everyday
+dialogues have no `topic`. The app shows each set under its own tab (생활, 여행, 일터). See "Themed sets" below.
 
 ## Rules
 
@@ -124,12 +125,66 @@ is new writing.
 - Same level as the everyday dialogues (rule 2). Words a beginner has not met may appear when the situation
   needs them (예약, 여권, 영수증, 교환, 환불, 승강장, 매진); put those in `vocab`.
 
+### The work set (`work`, 2026-12-03)
+
+The learner has a job in Korea (a factory, a farm) and talks with the people there. The list of situations
+follows the topic areas of the EPS-TOPIK "한국어 표준교재 익힘책 2" (workplace culture, the shop floor, safety,
+contract and pay, law and paperwork) and of the Sejong farm-work course book; every sentence is new writing.
+
+- `rel` is `"both"`. **The partner need not appear**: the husband or friend of the app is not at the workplace.
+  Most dialogues are the learner and one third speaker (`other`), 8 to 10 lines. A few are the learner and the
+  partner at home (the evening before the first day, payday), and one has both (the immigration office).
+- Third speakers and their names: 반장님 (Team leader), 선배 (Senior coworker), 사장님 (Farm owner), 사무실 직원
+  (Office clerk), 관리인 (Dorm manager), 상담원 (Counselor), 직원 (Clerk). One role per dialogue; the whole `name`
+  object is the same in every dialogue that uses the role. The dialogue screen shows the Korean name with its
+  translation small beside it (반장님 Tổ trưởng), so the `name` translations are read by the learner.
+- How they talk: the team leader, the farm owner, the senior coworker and office staff speak kindly in 해요체
+  with -(으)세요 and call the learner "{learner} 씨". The learner says 반장님, 사장님, 선배님 and uses the set
+  phrases 알겠습니다, 감사합니다, 죄송합니다, 잘 부탁드립니다. No 반말, although real workplaces use it.
+- Level: the end of the beginner course. On top of rule 2 the grammar of 초급 2 may be used (-(으)면 돼요/안 돼요,
+  -(으)려면, -(으)ㄹ 때, -기 전에, -(으)ㄴ 후에, -다가, -는데, -(으)ㄹ 것 같아요, -지 말고, 밖에, -게, -아/어
+  있어요, -(으)ㅂ시다 …). Still left out: reported speech (-다고/-라고/-자고 하다), -거든요, -잖아요, -도록,
+  -아/어 놓다, -는지, -아도/어도 in the sense "even if".
+- Facts: invented workplaces. No company or brand name, no phone number other than 119, no amount of pay, fee
+  or tax, no statement about what the law says. Working hours, the payday and room numbers are examples.
+- Vocabulary: exactly 5 words per dialogue. Workplace words the learner has not met (안전모, 지게차, 급여 명세서,
+  체류 기간) go there.
+- Vietnamese: the learner says "tôi"; 반장님 is "tổ trưởng", the farm owner "sếp" when addressed, 선배님 is
+  "anh/chị"; people at work, the office clerk of the learner's own workplace included, call the learner by
+  name or "bạn". Staff of an outside office or centre (the counselor, the immigration clerk) say "anh/chị".
+
+### Word sets (`data/wordsets.json`)
+
+A themed set may have word lists, shown under the dialogues of its tab. The work set has seven (ws-01 to ws-07:
+protective gear, tools and machines, verbs for work, safety signs, farm and sea, pay and contract, leave and
+documents).
+
+```json
+{"id": "ws-01", "topic": "work", "title": {"ko": "보호구와 작업복", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"},
+ "words": [{"ko": "보호구", "vi": "…", "th": "…", "my": "…", "lo": "…", "en": "…"}]}
+```
+
+- 8 to 14 words per set, six languages each, no example sentence, no name slots. A word appears in one set only.
+- A gloss is what a learner's dictionary gives: one or two short equivalents. For words printed on signs
+  (위험, 출입 금지) the gloss is the wording such a sign carries in that language.
+- The same Korean word has the same glosses in the word sets and in the vocabulary of that set's dialogues
+  (the learner's word list keeps one meaning per Korean word); `node --test tests/` checks this.
+- No homonyms of words the app already teaches with another meaning (배 is taught as "stomach", so the boat is
+  고기잡이배; 씨 would collide with "씨" after a name, so the seed is 씨앗).
+- `node tools/add-wordsets.mjs --check <file>`, then `node tools/add-wordsets.mjs <file>`.
+- 포장하다 is in ws-03 with the workplace sense (to pack goods), while lesson b2-u05 teaches it as "to pack food
+  to take out". The learner's word list keeps whichever was starred first.
+- Glosses the writer marked as unsure, to look at first when a native speaker can check: Burmese 귀마개, 앞치마,
+  명찰, 지게차, 화기 엄금, 축사, 수당, 퇴직금, 급여 명세서; Lao 장화, 스패너, 나사, 지게차, 삽, 비닐하우스, 그물,
+  감전 주의; Thai 안전대, 호미, 수당. Vietnamese was checked by a second reader (no change), who could not
+  confirm the sign wording for 추락 주의 ("Cẩn thận ngã cao") against an outside source.
+
 ## Before a dialogue goes in
 
 Read each dialogue as a Korean speaker with sample names filled in: is every line something a person would
 say here? Does each translation say what the Korean line says? Are the slots only in the safe forms?
 
-## 지금 들어 있는 상황 (생활 24개, 여행 12개)
+## 지금 들어 있는 상황 (생활 24개, 여행 12개, 일터 20개)
 
 - 남편과: 아침 인사와 오늘 할 일, 장보기 부탁, 저녁 메뉴 정하기, 부모님 댁에 가는 날, 집안일 나누기, 남편의 생일,
   고향에 전화하기, 한국어 숙제
@@ -140,6 +195,10 @@ say here? Does each translation say what the Korean line says? Are the slots onl
 - 여행(`topic: "travel"`, d-25~d-36): 여행 계획 세우기, 공항에서 탑승 수속하기, 공항버스 표 사기, 지하철 타기,
   기차표 사기, 호텔 체크인하기, 호텔에 부탁하기, 식당에서 주문하기, 산 옷 바꾸기, 고궁 구경하기, 관광 안내소에서,
   잃어버린 물건 찾기
+- 일터(`topic: "work"`, d-37~d-56): 첫 출근 전날, 첫 출근 인사, 기계 켜고 끄기, 도구 빌리기, 상자 옮기기, 창고에서
+  개수 세기, 농장에서 일하기, 보호구 쓰기, 위험한 곳 조심하기, 일하다가 다쳤을 때, 늦을 때 전화하기, 휴가 신청하기,
+  연장 근무 부탁받기, 근로 계약서 읽기, 급여 명세서 확인하기, 기숙사에서, 회식, 상담 센터에 전화하기, 체류 기간
+  연장하기, 월급날
 
 여행 묶음을 쓰면서 나온 것(다음 묶음을 쓸 때 정할 것): 직원이 손님을 이름으로 부르는 말("… 님")은 이름 자리 규칙에
 없어서 쓰지 않았다. "신분증이나 여권"처럼 (이)나가 필요한 말은 두 사람의 말로 나누었다. 제3자 이름의 영어는

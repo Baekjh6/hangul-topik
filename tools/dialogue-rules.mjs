@@ -5,7 +5,10 @@ import { tProblems } from './lesson-rules.mjs';
 
 const KEYS = ['id', 'rel', 'title', 'situation', 'lines', 'vocab'];
 // 주제 묶음. topic이 없는 회화는 '생활' 묶음이다. 화면의 탭 순서도 이 순서를 따른다.
-export const TOPICS = ['travel'];
+export const TOPICS = ['travel', 'work'];
+// 대화 상대(partner)가 나오지 않아도 되는 묶음. 일터에서는 반장님, 선배, 사무실 직원과 말한다.
+export const PARTNER_OPTIONAL = ['work'];
+export const needsPartner = (d) => !PARTNER_OPTIONAL.includes(d && d.topic);
 const RELS = ['husband', 'friend', 'both'];
 const SPEAKERS = ['learner', 'partner', 'other'];
 
@@ -30,7 +33,7 @@ export function dialogueProblems(d) {
 
   const lines = Array.isArray(d.lines) ? d.lines : [];
   if (lines.length < 8 || lines.length > 10) bad(`회화는 8~10줄 (지금 ${lines.length})`);
-  for (const who of ['learner', 'partner']) if (!lines.some((l) => l.s === who)) bad(who + '의 말이 없음');
+  for (const who of needsPartner(d) ? ['learner', 'partner'] : ['learner']) if (!lines.some((l) => l.s === who)) bad(who + '의 말이 없음');
   lines.forEach((l, i) => {
     const name = `${i + 1}줄`;
     if (!SPEAKERS.includes(l.s)) bad(name + ': s는 learner, partner, other');

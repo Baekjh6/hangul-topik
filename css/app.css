@@ -743,6 +743,10 @@ mark.hl {
 .step-title {
   font-size: 1.02rem;
 }
+/* 회화 목록 아래의 단어 모음 */
+.page > .word-sets {
+  margin-top: 1.8rem;
+}
 .planned-list {
   list-style: decimal;
   padding-left: 1.6rem;
@@ -1067,6 +1071,11 @@ mark.hl {
   font-size: 0.76rem;
   font-weight: 800;
   color: var(--ink2);
+}
+.bubble-name .bubble-name-tr {
+  display: inline;
+  margin-left: 0.5em;
+  font-size: 0.74rem;
 }
 .chips {
   display: flex;

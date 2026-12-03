@@ -7,7 +7,8 @@ import path from 'node:path';
 import { particleProblems } from '../js/personalize.js';
 import { setProblems, scriptProblems } from '../tools/bank-rules.mjs';
 import { lessonSetProblems, wordsOf } from '../tools/lesson-rules.mjs';
-import { dialogueSetProblems } from '../tools/dialogue-rules.mjs';
+import { dialogueSetProblems, needsPartner } from '../tools/dialogue-rules.mjs';
+import { wordsetSetProblems, glossConflicts } from '../tools/wordset-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
@@ -184,7 +185,9 @@ test('회화: 형식, 관계, 이름 자리 규칙', () => {
     samePlaceholders(d.title, d.id + ' 제목');
     samePlaceholders(d.situation, d.id + ' 상황');
     assert.ok(d.lines.length >= 4, d.id + ': 줄 수');
-    assert.ok(d.lines.some((l) => l.s === 'learner') && d.lines.some((l) => l.s === 'partner'), d.id + ': 학습자와 상대가 모두 말해야 함');
+    assert.ok(d.lines.some((l) => l.s === 'learner'), d.id + ': 학습자의 말이 없음');
+    // 일터 묶음에서는 대화 상대가 나오지 않아도 된다(반장님, 선배와 말한다).
+    if (needsPartner(d)) assert.ok(d.lines.some((l) => l.s === 'partner'), d.id + ': 학습자와 상대가 모두 말해야 함');
     for (const l of d.lines) {
       assert.ok(['learner', 'partner', 'other'].includes(l.s), d.id + ': 말하는 사람');
       if (l.s === 'other') isT(l.name, d.id + ' 제3자 이름');
@@ -195,6 +198,22 @@ test('회화: 형식, 관계, 이름 자리 규칙', () => {
   }
   const all = JSON.stringify(ds);
   assert.ok(all.includes('{age}') && all.includes('{country}'), '나이와 나라를 쓰는 자기소개 회화가 있어야 함');
+});
+
+test('낱말 모음: 형식, 묶음, 회화의 단어와 뜻이 같은지', () => {
+  const sets = json('data/wordsets.json');
+  // 모음 규칙(낱말 8~14개, 여섯 언어, 같은 낱말을 두 모음에 넣지 않기)은 tools/wordset-rules.mjs에 있다.
+  assert.deepEqual(wordsetSetProblems(sets), [], '낱말 모음 규칙');
+  const ui = json('data/ui.json');
+  for (const k of ['talk.words', 'words.hint', 'words.done']) assert.ok(ui[k], '화면 글자 없음: ' + k);
+  // 낱말 모음은 같은 묶음의 회화 탭 아래에 보인다. 회화가 없는 묶음의 모음은 보일 곳이 없다.
+  const ds = json('data/dialogues.json');
+  const topics = new Set(ds.map((d) => d.topic).filter(Boolean));
+  for (const w of sets) assert.ok(topics.has(w.topic), w.id + ': 회화가 없는 묶음 ' + w.topic);
+  // 같은 낱말의 뜻은 낱말 모음과 그 묶음 회화의 단어에서 같아야 한다(단어장에는 먼저 넣은 뜻만 남는다).
+  const withSets = new Set(sets.map((w) => w.topic));
+  const sources = [...sets.map((w) => ({ where: w.id, words: w.words })), ...ds.filter((d) => withSets.has(d.topic)).map((d) => ({ where: d.id, words: d.vocab }))];
+  assert.deepEqual(glossConflicts(sources), [], '낱말 모음과 회화 단어의 뜻');
 });
 
 test('한글 기초: 글자와 듣고 고르기에 필요한 값', () => {

@@ -180,6 +180,22 @@ export function wordChip(w) {
   );
 }
 
+// 단어 카드: 큰 한글, 듣기, 단어장 별표, 그 아래 번역(예문이 있으면 예문도). 단원의 단어와 낱말 묶음이 같이 쓴다.
+export function wordCard(w) {
+  const star = h('button', { type: 'button', class: 'chip-add' + (store.get().words[w.ko] ? ' on' : ''), 'aria-label': ko('word.add') }, icon('star'));
+  star.addEventListener('click', () => {
+    if (store.addWord(w, 'star')) toast(ko('word.added'), sub('word.added'));
+    star.classList.add('on');
+  });
+  return h(
+    'div',
+    { class: 'vocab-card' },
+    h('div', { class: 'vocab-top' }, h('span', { class: 'vocab-ko' }, w.ko), sayBtn(w.ko), star),
+    trEl(w, 'vocab-tr'),
+    w.ex ? h('div', { class: 'vocab-ex' }, h('span', { class: 'ex-ko' }, h('span', null, koNodes(w.ex.ko)), sayBtn(w.ex.ko)), trEl(w.ex)) : null,
+  );
+}
+
 export function explainEl(unit, q, { chosen } = {}) {
   const ok = chosen === q.answer;
   return h(
