@@ -1,6 +1,6 @@
 # 회화 작성 지침 (writing guide for practice dialogues)
 
-새 회화를 쓰는 사람(또는 AI 도우미)에게 그대로 건네는 지침이다. 2026-12-02에 회화 d-07~d-24를 이 지침으로 썼다.
+새 회화를 쓰는 사람(또는 AI 도우미)에게 그대로 건네는 지침이다. 2026-12-02에 회화 d-07~d-24를, 2026-12-03에 여행 회화 d-25~d-36을 이 지침으로 썼다.
 형식 규칙은 `tools/dialogue-rules.mjs`가 자동으로 검사한다.
 
 ## What you are writing
@@ -45,6 +45,9 @@ set has 5 each), all in six languages: ko, vi, th, my, lo, en.
 ```
 
 `rel` is `husband`, `friend` or `both`. Files are UTF-8 without BOM.
+
+A dialogue of a themed set has one more key right after `rel`: `"topic": "travel"`. Everyday dialogues have no
+`topic`. The app shows each set under its own tab (생활, 여행). See "Themed sets" below.
 
 ## Rules
 
@@ -103,12 +106,30 @@ set has 5 each), all in six languages: ko, vi, th, my, lo, en.
    - en: plain English.
    - Word glosses: dictionary style.
 
+## Themed sets
+
+A themed set gathers the situations of one special-purpose course. The first is `travel` (2026-12-03): the
+learner travels in Korea together with the partner. The list of situations follows the order of situations in
+the Sejong "여행 한국어" course book (airport, transport, lodging, meals, shopping, sightseeing); every sentence
+is new writing.
+
+- `rel` is `"both"`: the partner may be a husband or a friend, so write nothing that fits only one of them.
+- Most travel dialogues have a third speaker who works there (`other`): 8 to 10 lines, the learner does most
+  of the talking with the staff, and the partner speaks at least once. The name of the third speaker is a short
+  role noun: 직원, 역 직원, 호텔 직원, 식당 직원, 가게 직원, 안내소 직원. One role per dialogue.
+- Put the sentences a traveller really needs into the learner's mouth: … 주세요, … 어디예요?, … 얼마예요?,
+  … 있어요?, … 어떻게 가요?, … 해 주세요, … 돼요?
+- Real, well-known place names are fine (서울역, 부산, 제주도, 경복궁). No brand, company or product names.
+- Numbers are spelled as they are said: 칠백오 호, 삼 호선, 열 시 반, 만 이천 원, 두 장, 이 인분.
+- Same level as the everyday dialogues (rule 2). Words a beginner has not met may appear when the situation
+  needs them (예약, 여권, 영수증, 교환, 환불, 승강장, 매진); put those in `vocab`.
+
 ## Before a dialogue goes in
 
 Read each dialogue as a Korean speaker with sample names filled in: is every line something a person would
 say here? Does each translation say what the Korean line says? Are the slots only in the safe forms?
 
-## 지금 들어 있는 상황 (24개)
+## 지금 들어 있는 상황 (생활 24개, 여행 12개)
 
 - 남편과: 아침 인사와 오늘 할 일, 장보기 부탁, 저녁 메뉴 정하기, 부모님 댁에 가는 날, 집안일 나누기, 남편의 생일,
   고향에 전화하기, 한국어 숙제
@@ -116,3 +137,10 @@ say here? Does each translation say what the Korean line says? Are the slots onl
   대접하기, 같이 운동하기
 - 누구와도: 처음 만나서 자기소개하기, 어디 아파요?, 병원에서, 약국에서, 시장에서 과일 사기, 택시 타기, 은행에서
   통장 만들기, 날씨와 우산
+- 여행(`topic: "travel"`, d-25~d-36): 여행 계획 세우기, 공항에서 탑승 수속하기, 공항버스 표 사기, 지하철 타기,
+  기차표 사기, 호텔 체크인하기, 호텔에 부탁하기, 식당에서 주문하기, 산 옷 바꾸기, 고궁 구경하기, 관광 안내소에서,
+  잃어버린 물건 찾기
+
+여행 묶음을 쓰면서 나온 것(다음 묶음을 쓸 때 정할 것): 직원이 손님을 이름으로 부르는 말("… 님")은 이름 자리 규칙에
+없어서 쓰지 않았다. "신분증이나 여권"처럼 (이)나가 필요한 말은 두 사람의 말로 나누었다. 제3자 이름의 영어는
+Clerk, Station staff, Hotel clerk, Server, Shop clerk, Information clerk로 썼다.

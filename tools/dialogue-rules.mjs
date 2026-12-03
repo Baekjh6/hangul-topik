@@ -4,6 +4,8 @@ import { LANGS } from './bank-rules.mjs';
 import { tProblems } from './lesson-rules.mjs';
 
 const KEYS = ['id', 'rel', 'title', 'situation', 'lines', 'vocab'];
+// 주제 묶음. topic이 없는 회화는 '생활' 묶음이다. 화면의 탭 순서도 이 순서를 따른다.
+export const TOPICS = ['travel'];
 const RELS = ['husband', 'friend', 'both'];
 const SPEAKERS = ['learner', 'partner', 'other'];
 
@@ -16,9 +18,13 @@ export function dialogueProblems(d) {
   };
 
   if (!/^d-\d{2}$/.test(d.id || '')) bad('id 모양이 다름 (예: d-07)');
-  for (const k of Object.keys(d)) if (!KEYS.includes(k)) bad('모르는 항목 ' + k);
+  for (const k of Object.keys(d)) if (!KEYS.includes(k) && k !== 'topic') bad('모르는 항목 ' + k);
   for (const k of KEYS) if (!(k in d)) bad('항목 없음 ' + k);
   if (!RELS.includes(d.rel)) bad('rel은 husband, friend, both');
+  if ('topic' in d) {
+    if (!TOPICS.includes(d.topic)) bad('topic은 ' + TOPICS.join(', ') + ' (생활 회화에는 topic을 쓰지 않음)');
+    else if (d.rel !== 'both') bad('topic이 있는 회화의 rel은 both');
+  }
   see(d.title, '제목');
   see(d.situation, '상황');
 

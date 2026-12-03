@@ -164,6 +164,14 @@ test('회화: 형식, 관계, 이름 자리 규칙', () => {
   assert.deepEqual(dialogueSetProblems(ds), [], '회화 규칙');
   const rels = new Set(ds.map((d) => d.rel));
   for (const r of ['husband', 'friend', 'both']) assert.ok(rels.has(r), '관계 ' + r + ' 회화가 없음');
+  // 주제 묶음(여행 등)마다 탭 이름과 한 줄 설명이 화면 글자에 있어야 한다. topic이 없는 회화는 '생활' 탭.
+  const ui = json('data/ui.json');
+  assert.ok(ui['talk.topic.daily'], '화면 글자 없음: talk.topic.daily');
+  assert.ok(ds.some((d) => !d.topic), '생활 회화가 없음');
+  for (const t of new Set(ds.map((d) => d.topic).filter(Boolean))) {
+    assert.ok(ui['talk.topic.' + t], '화면 글자 없음: talk.topic.' + t);
+    assert.ok(ui['talk.topic.' + t + '.d'], '화면 글자 없음: talk.topic.' + t + '.d');
+  }
   const ids = new Set();
   for (const d of ds) {
     assert.ok(!ids.has(d.id), '중복 ' + d.id);

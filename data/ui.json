@@ -83,6 +83,9 @@
   "talk.done": { "ko": "다 읽었어요", "vi": "Tôi đã đọc xong", "th": "อ่านจบแล้ว", "my": "ဖတ်ပြီးပါပြီ", "lo": "ອ່ານຈົບແລ້ວ", "en": "I've finished reading" },
   "talk.rel.husband": { "ko": "남편과", "vi": "Với chồng", "th": "กับสามี", "my": "ခင်ပွန်းနဲ့", "lo": "ກັບຜົວ", "en": "With husband" },
   "talk.rel.friend": { "ko": "친구와", "vi": "Với bạn", "th": "กับเพื่อน", "my": "သူငယ်ချင်းနဲ့", "lo": "ກັບໝູ່", "en": "With a friend" },
+  "talk.topic.daily": { "ko": "생활", "vi": "Đời sống", "th": "ชีวิตประจำวัน", "my": "နေ့စဉ်ဘဝ", "lo": "ຊີວິດປະຈຳວັນ", "en": "Everyday" },
+  "talk.topic.travel": { "ko": "여행", "vi": "Du lịch", "th": "ท่องเที่ยว", "my": "ခရီးသွား", "lo": "ທ່ອງທ່ຽວ", "en": "Travel" },
+  "talk.topic.travel.d": { "ko": "{partner} 씨와 한국을 여행해요", "vi": "Du lịch Hàn Quốc cùng {partner}", "th": "เที่ยวเกาหลีกับ {partner}", "my": "{partner} နဲ့ ကိုရီးယားမှာ ခရီးသွားမယ်", "lo": "ທ່ຽວເກົາຫຼີກັບ {partner}", "en": "Travel around Korea with {partner}" },
   "talk.rel.both": { "ko": "누구와도", "vi": "Với ai cũng được", "th": "กับใครก็ได้", "my": "ဘယ်သူနဲ့မဆို", "lo": "ກັບໃຜກໍໄດ້", "en": "With anyone" },
 
   "topik.title": { "ko": "TOPIK 연습", "vi": "Luyện TOPIK", "th": "ฝึก TOPIK", "my": "TOPIK လေ့ကျင့်ခန်း", "lo": "ຝຶກ TOPIK", "en": "TOPIK practice" },
