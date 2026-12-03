@@ -17,9 +17,10 @@
 
 저장소는 https://github.com/Baekjh6/hangul-topik 이고, `main`에 올린 내용이 그대로 위 주소가 된다(GitHub Pages).
 
-1. `sw.js`의 `VERSION`을 올리고 `node --test tests/`를 실행한다.
+1. `sw.js`의 `VERSION`과 `js/version.js`의 `VERSION`을 같은 값으로 올리고 `node --test tests/`를 실행한다.
 2. `git add -A`, `git commit`, `git push`로 올린다.
-3. 1~2분 뒤 주소에 반영된다. 이미 열어 본 폰에서는 10분쯤 뒤에 앱을 다시 열면 바뀐다.
+3. 1~2분 뒤 주소에 반영된다. 앱을 열어 둔 기기는 화면으로 돌아오거나 화면을 옮길 때 새 버전을 받고("새 버전을 받았어요" 알림), 그다음 화면을 옮길 때 새 버전으로 바뀐다. 시험을 보는 중에는 바뀌지 않는다.
+4. 기기가 쓰고 있는 버전은 "내 공부 → 설정" 맨 아래의 "앱 버전"에 보인다.
 
 원본 PDF와 `.claude/` 폴더는 `.gitignore`에 있어 올라가지 않는다.
 

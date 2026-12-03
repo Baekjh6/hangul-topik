@@ -1,7 +1,7 @@
 // 오프라인 사용: 처음 열 때 앱 파일을 기기에 저장한다.
 // 인터넷이 되면 새 파일을 먼저 받고, 안 되면 저장해 둔 파일을 쓴다.
-// 파일을 고치면 VERSION 숫자를 올린다(node --test tests/ 가 목록이 맞는지 검사한다).
-const VERSION = 'v8-2026-12-03';
+// 파일을 고치면 VERSION 숫자를 올린다. js/version.js의 값도 같이 올린다(node --test tests/ 가 목록과 두 값을 검사한다).
+const VERSION = 'v9-2026-12-03';
 const CACHE = 'hangul-topik-' + VERSION;
 const FILES = [
   './',
@@ -19,6 +19,7 @@ const FILES = [
   'js/store.js',
   'js/tts.js',
   'js/ui.js',
+  'js/version.js',
   'js/views/examview.js',
   'js/views/hangul.js',
   'js/views/home.js',
@@ -45,7 +46,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => c.addAll(FILES))
+      // 브라우저가 따로 저장해 둔 복사본(10분쯤 남는다)을 쓰지 않고 서버의 지금 파일을 받는다.
+      .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'no-cache' }))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -70,7 +72,8 @@ self.addEventListener('fetch', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       try {
-        const res = await Promise.race([fetch(req), timeout(3500)]);
+        // no-cache: 저장해 둔 복사본을 쓰기 전에 서버에 새 파일이 있는지 꼭 물어본다(바뀌지 않았으면 내려받지 않는다).
+        const res = await Promise.race([fetch(req, { cache: 'no-cache' }), timeout(3500)]);
         if (res && res.ok) cache.put(req, res.clone());
         return res;
       } catch {

@@ -1,6 +1,6 @@
 // 앱 시작, 화면 전환(주소의 # 뒤 경로), 메뉴.
-import { h, icon } from './ui.js';
-import { setUi, setLang, bi, ko } from './i18n.js';
+import { h, icon, toast } from './ui.js';
+import { setUi, setLang, bi, ko, sub } from './i18n.js';
 import * as store from './store.js';
 import * as tts from './tts.js';
 import { loadData, D } from './data.js';
@@ -57,6 +57,12 @@ function navEl(active) {
 
 function render() {
   const path = location.hash.replace(/^#/, '') || '/';
+  // 새 버전이 준비되어 있으면 화면을 옮기는 이때 새로 연다(가려던 화면이 새 버전으로 열린다).
+  if (reloadWhenSafe && !path.startsWith('/exam')) {
+    reloadWhenSafe = false;
+    location.reload();
+    return;
+  }
   if (!store.get().profile && path !== '/start') {
     location.replace('#/start');
     return;
@@ -131,8 +137,40 @@ async function boot() {
 
   // 오프라인 사용(홈 화면 추가). 개발용 주소 ?nosw 에서는 등록하지 않는다.
   if ('serviceWorker' in navigator && !location.search.includes('nosw')) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker
+      .register('sw.js')
+      .then(watchUpdates)
+      .catch(() => {});
   }
+}
+
+// 새 버전 받기. 이 앱은 한 번 열면 화면을 새로 열지 않고 계속 쓰기 때문에(폰에서는 며칠씩 열려 있다),
+// 새 버전이 올라와도 열어 둔 화면은 예전 그대로다. 그래서
+//  1) 화면으로 돌아올 때와 화면을 옮길 때 새 버전이 있는지 물어보고,
+//  2) 새 버전이 준비되면 다음에 화면을 옮길 때 한 번 새로 연다(시험을 보는 중에는 하지 않는다).
+let reloadWhenSafe = false;
+function watchUpdates(reg) {
+  let controlled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // 처음 설치될 때의 신호는 새 버전이 아니다.
+    if (!controlled) {
+      controlled = true;
+      return;
+    }
+    reloadWhenSafe = true;
+    if (document.hidden && !location.hash.startsWith('#/exam')) location.reload();
+    else toast(ko('app.updated'), sub('app.updated'));
+  });
+  let last = Date.now();
+  const check = () => {
+    if (Date.now() - last < 60000) return;
+    last = Date.now();
+    reg.update().catch(() => {});
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) check();
+  });
+  window.addEventListener('hashchange', check);
 }
 
 boot();

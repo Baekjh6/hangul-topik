@@ -8,6 +8,7 @@ import { pageHead, trEl, sayBtn, questionHead, passageEl, optionsEl, explainEl, 
 import { rerender } from '../bus.js';
 import { exportFile, importInput } from '../backup.js';
 import { historyList } from './topik.js';
+import { VERSION } from '../version.js';
 
 const TABS = ['words', 'wrong', 'history', 'settings'];
 
@@ -235,6 +236,8 @@ function settingsTab() {
       null,
       h('h2', null, bi('set.about')),
       h('p', { class: 'desc' }, bi('set.about.d')),
+      // 그 기기가 쓰고 있는 버전(새 버전이 반영됐는지 볼 때 쓴다)
+      h('p', { class: 'note app-version' }, ko('set.version') + ' ' + VERSION),
       h('div', { class: 'btn-row' }, h('a', { class: 'btn', href: D.blueprint.nuriUrl, target: '_blank', rel: 'noopener noreferrer' }, bi('set.nuri')), h('a', { class: 'btn', href: D.blueprint.officialUrl, target: '_blank', rel: 'noopener noreferrer' }, bi('topik.official'))),
     ),
     h(

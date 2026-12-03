@@ -218,6 +218,11 @@ test('한글 기초: 글자와 듣고 고르기에 필요한 값', () => {
 
 test('오프라인 목록(sw.js)이 실제 파일과 맞는다', () => {
   const sw = read('sw.js');
+  // 설정 화면에 보이는 버전(js/version.js)과 저장분의 버전(sw.js)은 같은 값이어야 한다.
+  const swVersion = (sw.match(/const VERSION = '([^']+)'/) || [])[1];
+  const appVersion = (read('js/version.js').match(/export const VERSION = '([^']+)'/) || [])[1];
+  assert.ok(swVersion, 'sw.js에 VERSION이 없음');
+  assert.equal(appVersion, swVersion, 'js/version.js와 sw.js의 VERSION이 다름');
   const listed = [...sw.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]).filter((p) => p !== './');
   const actual = ['index.html', 'manifest.webmanifest', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')];
   for (const f of actual) assert.ok(listed.includes(f), 'sw.js 목록에 없음: ' + f);
