@@ -9,6 +9,7 @@ import { home } from './views/home.js';
 import { hangulList, hangulStep } from './views/hangul.js';
 import { learnHub, levelView, unitView } from './views/learn.js';
 import { talkList, talkView, wordSetView } from './views/talk.js';
+import { cultureList, cultureView } from './views/culture.js';
 import { topikHome, practiceView } from './views/topik.js';
 import { examView, resultView } from './views/examview.js';
 import { meView, reviewView } from './views/me.js';
@@ -24,6 +25,8 @@ const ROUTES = [
   [/^\/talk$/, talkList],
   [/^\/talk\/([\w-]+)$/, talkView],
   [/^\/words\/([\w-]+)$/, wordSetView],
+  [/^\/culture$/, cultureList],
+  [/^\/culture\/([\w-]+)$/, cultureView],
   [/^\/topik$/, topikHome],
   [/^\/topik\/practice\/(\w+)$/, practiceView],
   [/^\/exam$/, examView],

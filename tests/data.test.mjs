@@ -9,6 +9,8 @@ import { setProblems, scriptProblems } from '../tools/bank-rules.mjs';
 import { lessonSetProblems, wordsOf } from '../tools/lesson-rules.mjs';
 import { dialogueSetProblems, needsPartner } from '../tools/dialogue-rules.mjs';
 import { wordsetSetProblems, glossConflicts } from '../tools/wordset-rules.mjs';
+import { cultureSetProblems, THEMES } from '../tools/culture-rules.mjs';
+import { cultureQuizUnit } from '../js/data.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
@@ -59,7 +61,7 @@ test('화면 글자: 모든 항목에 여섯 언어가 있고, 코드가 쓰는 
   for (const f of walk('js')) {
     const src = read(f);
     for (const m of src.matchAll(/\b(?:ko|sub|bi)\(\s*'([\w.]+)'/g)) used.add(m[1]);
-    for (const m of src.matchAll(/'((?:nav|start|home|tts|hangul|quiz|learn|level|unit|word|talk|topik|history|practice|exam|result|me|words|wrong|review|set)\.[\w.]+)'/g)) used.add(m[1]);
+    for (const m of src.matchAll(/'((?:nav|start|home|tts|hangul|quiz|learn|level|unit|word|talk|culture|topik|history|practice|exam|result|me|words|wrong|review|set)\.[\w.]+)'/g)) used.add(m[1]);
   }
   for (const k of used) {
     if (k.endsWith('.')) {
@@ -214,6 +216,36 @@ test('낱말 모음: 형식, 묶음, 회화의 단어와 뜻이 같은지', () =
   const withSets = new Set(sets.map((w) => w.topic));
   const sources = [...sets.map((w) => ({ where: w.id, words: w.words })), ...ds.filter((d) => withSets.has(d.topic)).map((d) => ({ where: d.id, words: d.vocab }))];
   assert.deepEqual(glossConflicts(sources), [], '낱말 모음과 회화 단어의 뜻');
+});
+
+test('문화 읽을거리: 형식, 묶음, 확인 문제', () => {
+  const list = json('data/culture.json');
+  assert.ok(list.length >= 6);
+  // 글 규칙(7~9줄, 소리 내어 읽는 줄의 글자, 생각해 보기의 나라 자리, 단어 5개, 확인 문제 3개, 같은 단어를 두 글에 넣지 않기)은 tools/culture-rules.mjs에 있다.
+  assert.deepEqual(cultureSetProblems(list), [], '문화 읽을거리 규칙');
+  // 묶음마다 이름이 화면 글자에 있어야 하고, 묶음마다 글이 있어야 목록이 비지 않는다.
+  const ui = json('data/ui.json');
+  for (const k of ['culture.title', 'culture.lead', 'culture.ask', 'culture.prev', 'culture.next']) assert.ok(ui[k], '화면 글자 없음: ' + k);
+  for (const t of THEMES) {
+    assert.ok(ui['culture.theme.' + t], '화면 글자 없음: culture.theme.' + t);
+    assert.ok(list.some((r) => r.theme === t), '글이 없는 묶음: ' + t);
+  }
+  // 확인 문제는 오답노트에서 다른 문제와 같은 방식으로 다뤄진다: 묶음 모양이 맞고, id가 TOPIK 문제나 단원 확인 문제와 겹치지 않아야 한다.
+  const taken = new Set([...json('data/topik/topik1-listening.json'), ...json('data/topik/topik1-reading.json')].map((u) => u.id));
+  for (const lv of json('data/levels.json')) {
+    if (lv.file) for (const u of json('data/' + lv.file).units) for (const q of u.quiz || []) taken.add(q.id);
+  }
+  for (const r of list) {
+    const u = cultureQuizUnit(r);
+    checkQuizUnit(u, r.id + ' 확인 문제');
+    assert.ok(!taken.has(u.id), '문제 묶음 id가 겹침: ' + u.id);
+    taken.add(u.id);
+    assert.ok(u.passage.length > 100, r.id + ': 오답노트에 보일 지문');
+    isT(r.title, r.id + ' 제목');
+    isT(r.ask, r.id + ' 생각해 보기');
+    samePlaceholders(r.ask, r.id + ' 생각해 보기');
+    for (const T of r.lines) isT(T, `${r.id} "${T && T.ko}"`);
+  }
 });
 
 test('한글 기초: 글자와 듣고 고르기에 필요한 값', () => {

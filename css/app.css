@@ -675,6 +675,12 @@ mark.hl {
   flex-direction: row;
   align-items: center;
 }
+.tile.wide {
+  grid-column: 1 / -1;
+  min-height: 0;
+  flex-direction: row;
+  align-items: center;
+}
 .tile.exam {
   grid-column: 1 / -1;
   min-height: 0;
@@ -1119,6 +1125,73 @@ mark.hl {
 .chip-tr {
   flex: 1;
   min-width: 0;
+}
+
+/* 한국 문화 읽을거리 */
+.page > .culture-group + .culture-group {
+  margin-top: 1.8rem;
+}
+.read-grid {
+  display: grid;
+  gap: 1.6rem;
+}
+.read-sec + .read-sec {
+  margin-top: 1.6rem;
+}
+.read-sec > * + * {
+  margin-top: 0.7rem;
+}
+/* 글 한 편은 공책 한 쪽: 왼쪽에 초록 세로줄, 문장마다 가로줄. 세로줄 왼쪽의 숫자는 문장 번호. */
+.read-sheet {
+  position: relative;
+  counter-reset: sentence;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.read-sheet::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.1rem;
+  width: 1.5px;
+  background: var(--grid);
+  pointer-events: none;
+}
+.read-line {
+  position: relative;
+  counter-increment: sentence;
+  padding: 0.7rem 0.6rem 0.75rem 2.75rem;
+}
+.read-line + .read-line {
+  border-top: 1px solid var(--grid-soft);
+}
+.read-line::before {
+  content: counter(sentence);
+  position: absolute;
+  left: 0;
+  top: 0.95rem;
+  width: 2.1rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--grid);
+  font-variant-numeric: tabular-nums;
+}
+.read-line.speaking {
+  background: #fff6cf;
+}
+.read-line .pair-ko {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  align-items: flex-start;
+}
+.pair.ask {
+  padding: 0.7rem 0.6rem 0.75rem 0.85rem;
+  background: var(--sheet);
+  border-left: 4px solid var(--grid);
 }
 
 /* 문제 */
@@ -1771,7 +1844,8 @@ dialog.ask > * + * {
   .tiles {
     grid-template-columns: repeat(3, 1fr);
   }
-  .tile.exam,
+  /* 한 줄에 셋: 한글·초급·중급 / 고급·회화·문화 / TOPIK은 맨 아래 한 줄을 다 쓴다 */
+  .tile.wide,
   .tile.accent {
     grid-column: auto;
     flex-direction: column;
@@ -1816,8 +1890,14 @@ dialog.ask > * + * {
   .opts {
     grid-template-columns: 1fr 1fr;
   }
-  .page.unit .opts {
+  .page.unit .opts,
+  .page.culture .opts {
     grid-template-columns: 1fr;
+  }
+  .read-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
   }
   .ask-btns {
     flex-direction: row;

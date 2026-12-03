@@ -32,6 +32,7 @@ export function learnHub() {
         return row('#/level/' + lv.id, titleBi(lv.title), units.length ? `${done}/${units.length}` : null, !units.length);
       }),
       row('#/talk', bi('home.talk'), null),
+      D.culture.length ? row('#/culture', bi('culture.title'), `${D.culture.filter((r) => prog[r.id]).length}/${D.culture.length}`) : null,
     ),
   );
   return { el, nav: 'learn' };

@@ -103,6 +103,7 @@ export function home() {
       tile('#/level/inter1', 'home.i', null, { glyph: '중' }),
       tile('#/level/adv1', 'home.a', null, { glyph: '고' }),
       tile('#/talk', 'home.talk', 'home.talk.d', { glyph: '말', params: { partner: v.partner }, subParams: { partner: st.profile.partner }, cls: 'accent' }),
+      tile('#/culture', 'culture.title', 'culture.lead', { glyph: '문', cls: 'wide' }),
       tile('#/topik', 'home.topik', 'home.topik.d', { glyph: '시', cls: 'exam' }),
     ),
     h(
