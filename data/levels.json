@@ -1,6 +1,7 @@
 [
   {
     "id": "beginner1",
+    "prefix": "b1",
     "group": "b",
     "ref": "세종학당 한국어 1 (초급 1, 20과)",
     "file": "lessons/beginner1.json",
@@ -10,6 +11,7 @@
   },
   {
     "id": "beginner2",
+    "prefix": "b2",
     "group": "b",
     "ref": "세종학당 한국어 2 (초급 2, 20과)",
     "file": "lessons/beginner2.json",
@@ -19,6 +21,8 @@
   },
   {
     "id": "inter1",
+    "prefix": "i1",
+    "lazy": true,
     "group": "i",
     "ref": "세종학당 한국어 3A·3B (중급 1, 20과)",
     "title": { "ko": "중급 1", "vi": "Trung cấp 1", "th": "ระดับกลาง 1", "my": "အလယ်အလတ် ၁", "lo": "ລະດັບກາງ 1", "en": "Intermediate 1" },
@@ -26,6 +30,8 @@
   },
   {
     "id": "inter2",
+    "prefix": "i2",
+    "lazy": true,
     "group": "i",
     "ref": "세종학당 한국어 4A·4B (중급 2, 20과)",
     "title": { "ko": "중급 2", "vi": "Trung cấp 2", "th": "ระดับกลาง 2", "my": "အလယ်အလတ် ၂", "lo": "ລະດັບກາງ 2", "en": "Intermediate 2" },
@@ -33,6 +39,8 @@
   },
   {
     "id": "adv1",
+    "prefix": "a1",
+    "lazy": true,
     "group": "a",
     "ref": "세종학당 한국어 5A·5B (고급, 20과)",
     "title": { "ko": "고급 1", "vi": "Cao cấp 1", "th": "ระดับสูง 1", "my": "အဆင့်မြင့် ၁", "lo": "ລະດັບສູງ 1", "en": "Advanced 1" },
@@ -40,6 +48,8 @@
   },
   {
     "id": "adv2",
+    "prefix": "a2",
+    "lazy": true,
     "group": "a",
     "ref": "세종학당 한국어 6A·6B (고급, 20과)",
     "title": { "ko": "고급 2", "vi": "Cao cấp 2", "th": "ระดับสูง 2", "my": "အဆင့်မြင့် ၂", "lo": "ລະດັບສູງ 2", "en": "Advanced 2" },

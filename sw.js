@@ -1,7 +1,8 @@
 // 오프라인 사용: 처음 열 때 앱 파일을 기기에 저장한다.
 // 인터넷이 되면 새 파일을 먼저 받고, 안 되면 저장해 둔 파일을 쓴다.
+// 중급부터의 단원 파일(levels.json의 lazy 단계)은 이 목록에 넣지 않는다. 그 단계를 처음 열 때 받아 저장한다.
 // 파일을 고치면 VERSION 숫자를 올린다. js/version.js의 값도 같이 올린다(node --test tests/ 가 목록과 두 값을 검사한다).
-const VERSION = 'v14-2026-12-04';
+const VERSION = 'v15-2026-12-04';
 const CACHE = 'hangul-topik-' + VERSION;
 const FILES = [
   './',
@@ -60,7 +61,20 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('hangul-topik-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then(async (keys) => {
+        const old = keys.filter((k) => k.startsWith('hangul-topik-') && k !== CACHE);
+        // 열 때 받아 둔 단원 파일(lazy 단계)은 새 저장분으로 옮겨 둔다. 그래야 버전이 바뀐 뒤에도 인터넷 없이 열린다.
+        const cache = await caches.open(CACHE);
+        for (const k of old) {
+          const oc = await caches.open(k);
+          for (const req of await oc.keys()) {
+            if (!new URL(req.url).pathname.includes('/data/lessons/') || (await cache.match(req, { ignoreSearch: true }))) continue;
+            const res = await oc.match(req);
+            if (res) await cache.put(req, res);
+          }
+        }
+        await Promise.all(old.map((k) => caches.delete(k)));
+      })
       .then(() => self.clients.claim()),
   );
 });

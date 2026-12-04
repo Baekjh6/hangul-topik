@@ -3,7 +3,15 @@
 import { LANGS, scriptProblems } from './bank-rules.mjs';
 import { particleProblems } from '../js/personalize.js';
 
-const KEYS = ['id', 'title', 'goal', 'vocab', 'grammar', 'dialogue', 'quiz'];
+const KEYS = ['id', 'title', 'goal', 'vocab', 'grammar', 'dialogue', 'reading', 'quiz'];
+
+// 단계마다 단원 크기. 단원 id 앞머리의 첫 글자(b: 초급, i: 중급)로 고른다.
+// reading: 중급부터 단원마다 짧은 읽기 글 하나(문장 수)와, 그 글을 읽고 푸는 확인 문제 수(맨 뒤에 둔다).
+export const SHAPES = {
+  b: { vocab: [10, 12], grammar: [2, 3], lines: [8, 10], reading: null },
+  i: { vocab: [12, 15], grammar: [2, 3], lines: [10, 12], reading: { lines: [4, 7], quiz: 2 } },
+};
+export const shapeOf = (id) => SHAPES[String(id || '').charAt(0)] || null;
 const PH = /\{(learner|partner|age|country)\}/g;
 const SPEAKERS = ['learner', 'partner', 'other'];
 
@@ -43,14 +51,18 @@ export function lessonUnitProblems(u) {
   };
 
   if (!/^[a-z]\d-u\d{2}$/.test(u.id || '')) bad('id 모양이 다름 (예: b1-u04)');
-  for (const k of Object.keys(u)) if (!KEYS.includes(k)) bad('모르는 항목 ' + k);
-  for (const k of KEYS) if (!(k in u)) bad('항목 없음 ' + k);
+  const S = shapeOf(u.id);
+  if (!S) return [...out, `${u.id}: 이 앞머리의 단원 크기가 SHAPES에 없음`];
+  const need = KEYS.filter((k) => k !== 'reading' || S.reading);
+  for (const k of Object.keys(u)) if (!need.includes(k)) bad('모르는 항목 ' + k);
+  for (const k of need) if (!(k in u)) bad('항목 없음 ' + k);
+  const within = (n, [lo, hi]) => n >= lo && n <= hi;
   see(u.title, '제목', { holdersOk: false });
   see(u.goal, '목표', { holdersOk: false });
 
   // 단어
   const v = Array.isArray(u.vocab) ? u.vocab : [];
-  if (v.length < 10 || v.length > 12) bad(`단어는 10~12개 (지금 ${v.length})`);
+  if (!within(v.length, S.vocab)) bad(`단어는 ${S.vocab.join('~')}개 (지금 ${v.length})`);
   if (new Set(v.map((w) => w && w.ko)).size !== v.length) bad('단어가 겹침');
   for (const w of v) {
     const name = `단어 ${w && w.ko}`;
@@ -62,7 +74,7 @@ export function lessonUnitProblems(u) {
 
   // 문법
   const g = Array.isArray(u.grammar) ? u.grammar : [];
-  if (g.length < 2 || g.length > 3) bad(`문법은 2~3개 (지금 ${g.length})`);
+  if (!within(g.length, S.grammar)) bad(`문법은 ${S.grammar.join('~')}개 (지금 ${g.length})`);
   for (const x of g) {
     const name = `문법 ${x && x.pattern}`;
     if (!x || typeof x.pattern !== 'string' || !x.pattern.trim()) bad('문법: pattern이 없음');
@@ -76,7 +88,7 @@ export function lessonUnitProblems(u) {
   const d = u.dialogue || {};
   see(d.situation, '회화 상황');
   const lines = Array.isArray(d.lines) ? d.lines : [];
-  if (lines.length < 8 || lines.length > 10) bad(`회화는 8~10줄 (지금 ${lines.length})`);
+  if (!within(lines.length, S.lines)) bad(`회화는 ${S.lines.join('~')}줄 (지금 ${lines.length})`);
   for (const who of ['learner', 'partner']) if (!lines.some((l) => l.s === who)) bad('회화에 ' + who + '의 말이 없음');
   lines.forEach((l, i) => {
     const name = `회화 ${i + 1}줄`;
@@ -87,14 +99,29 @@ export function lessonUnitProblems(u) {
     see(l.t, name, { spoken: true });
   });
 
-  // 확인 문제
+  // 읽기 글(중급부터): 제목과 한 문장씩의 줄. 이름 자리는 쓰지 않는다(글은 남의 이야기로 쓴다).
+  if (S.reading) {
+    const r = u.reading || {};
+    see(r.title, '읽기 제목', { holdersOk: false });
+    const rl = Array.isArray(r.lines) ? r.lines : [];
+    if (!within(rl.length, S.reading.lines)) bad(`읽기 글은 ${S.reading.lines.join('~')}문장 (지금 ${rl.length})`);
+    rl.forEach((T, i) => see(T, `읽기 ${i + 1}문장`, { spoken: true, holdersOk: false }));
+    for (const k of Object.keys(r)) if (!['title', 'lines'].includes(k)) bad('읽기: 모르는 항목 ' + k);
+  }
+
+  // 확인 문제. 중급은 맨 뒤 몇 문제가 읽기 글을 읽고 푸는 문제(reading: true)다. 글은 불러올 때 지문으로 붙인다(js/data.js).
   const q = Array.isArray(u.quiz) ? u.quiz : [];
+  const nRead = S.reading ? S.reading.quiz : 0;
   if (q.length !== 5) bad(`확인 문제는 5개 (지금 ${q.length})`);
   const used = { 1: 0, 2: 0, 3: 0, 4: 0 };
   q.forEach((qu, i) => {
     const name = `확인 문제 ${i + 1}`;
     if (qu.id !== `${u.id}-q${i + 1}`) bad(`${name}: id는 ${u.id}-q${i + 1}`);
     if (qu.type !== 'LQ' || qu.passage !== '' || qu.box !== false) bad(name + ': type "LQ", passage "", box false');
+    const wantRead = i >= q.length - nRead;
+    if (wantRead && qu.reading !== true) bad(name + ': 맨 뒤 ' + nRead + '문제는 읽기 글 문제("reading": true)');
+    if (!wantRead && 'reading' in qu) bad(name + ': "reading"은 맨 뒤 읽기 글 문제에만');
+    for (const k of Object.keys(qu)) if (!['id', 'type', 'passage', 'box', 'questions', 'vocab', 'reading'].includes(k)) bad(name + ': 모르는 항목 ' + k);
     const x = Array.isArray(qu.questions) && qu.questions.length === 1 ? qu.questions[0] : null;
     if (!x) return bad(name + ': questions는 물음 하나');
     if (typeof x.q !== 'string' || !/고르세요\.$/.test(x.q.split('\n')[0])) bad(name + ': q의 첫 줄은 "…고르세요."로 끝남');

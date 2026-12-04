@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { particleProblems } from '../js/personalize.js';
 import { setProblems, scriptProblems } from '../tools/bank-rules.mjs';
-import { lessonSetProblems, wordsOf } from '../tools/lesson-rules.mjs';
+import { lessonSetProblems, lessonUnitProblems, wordsOf } from '../tools/lesson-rules.mjs';
 import { dialogueSetProblems, needsPartner } from '../tools/dialogue-rules.mjs';
 import { wordsetSetProblems, glossConflicts } from '../tools/wordset-rules.mjs';
 import { cultureSetProblems, THEMES } from '../tools/culture-rules.mjs';
@@ -113,9 +113,12 @@ test('초급 단원: 형식과 이름 자리 규칙', () => {
   for (const lv of levels) {
     isT(lv.title, lv.id + ' 제목');
     assert.ok(Array.isArray(lv.topics) && lv.topics.length, lv.id + ' 주제 목록');
+    // prefix: 단원 id의 앞머리. 받지 않은 단계의 기록(진도, 오답)을 보고 어느 파일을 받을지 찾는 데 쓴다.
+    assert.match(String(lv.prefix), /^[a-z]\d$/, lv.id + ' prefix');
     if (!lv.file) continue;
     const lesson = json('data/' + lv.file);
     assert.ok(lesson.units.length >= 1);
+    for (const u of lesson.units) assert.ok(u.id.startsWith(lv.prefix + '-'), `${u.id}: ${lv.id}의 prefix(${lv.prefix})로 시작해야 함`);
     // 단원 규칙(단어 10~12개, 문법 2~3개, 회화 줄 수, 확인 문제 5개, 이름 자리, 번역 칸 글자, 같은 단어를 두 번 가르치지 않기)은 tools/lesson-rules.mjs에 있다.
     assert.deepEqual(lessonSetProblems(lesson.units, known), [], lv.id + ' 단원 규칙');
     wordsOf(lesson.units, known);
@@ -286,7 +289,39 @@ test('오프라인 목록(sw.js)이 실제 파일과 맞는다', () => {
   assert.ok(swVersion, 'sw.js에 VERSION이 없음');
   assert.equal(appVersion, swVersion, 'js/version.js와 sw.js의 VERSION이 다름');
   const listed = [...sw.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]).filter((p) => p !== './');
-  const actual = ['index.html', 'manifest.webmanifest', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')];
+  // lazy 단계의 단원 파일은 목록에 넣지 않는다(그 단계를 열 때 받는다).
+  const lazy = json('data/levels.json').filter((lv) => lv.lazy && lv.file).map((lv) => 'data/' + lv.file);
+  const actual = ['index.html', 'manifest.webmanifest', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')].filter((f) => !lazy.includes(f));
+  for (const f of lazy) assert.ok(!listed.includes(f), 'lazy 단계 파일은 sw.js 목록에 넣지 않음: ' + f);
   for (const f of actual) assert.ok(listed.includes(f), 'sw.js 목록에 없음: ' + f);
   for (const f of listed) assert.ok(actual.includes(f), 'sw.js 목록에만 있고 파일이 없음: ' + f);
+});
+
+test('중급 단원 모양: 읽기 글과 읽기 문제(tools/lesson-rules.mjs SHAPES)', () => {
+  // 초급 단원 하나(단어 12개, 회화 10줄)를 중급 id로 바꿔 규칙만 본다. 읽기 글은 문화 읽을거리의 문장을 빌린다.
+  const base = json('data/lessons/beginner2.json').units.find((u) => u.id === 'b2-u05');
+  const r = json('data/culture.json')[0];
+  const check = (id, fn) => {
+    const u = structuredClone(base);
+    u.id = id;
+    u.quiz.forEach((q, i) => (q.id = `${id}-q${i + 1}`));
+    fn(u);
+    return lessonUnitProblems(u);
+  };
+  const addReading = (u) => {
+    u.reading = { title: r.title, lines: r.lines.slice(0, 5) };
+    u.quiz[3].reading = true;
+    u.quiz[4].reading = true;
+  };
+  assert.ok(check('i1-u01', () => {}).some((p) => p.includes('항목 없음 reading')), '중급은 읽기 글이 있어야 함');
+  assert.deepEqual(check('i1-u01', addReading), []);
+  assert.ok(
+    check('i1-u01', (u) => {
+      addReading(u);
+      delete u.quiz[4].reading;
+      u.quiz[0].reading = true;
+    }).some((p) => p.includes('읽기 글 문제')),
+    '읽기 문제는 맨 뒤 두 개',
+  );
+  assert.ok(check('b2-u05', addReading).some((p) => p.includes('모르는 항목 reading')), '초급에는 읽기 글을 두지 않음');
 });

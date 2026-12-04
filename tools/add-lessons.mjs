@@ -52,5 +52,10 @@ if (!units.length) {
 }
 writeFileSync(target, lessonText({ ...lesson, units }));
 console.log(`새 단원 ${fresh.length}개를 넣었습니다. 지금 ${level}: 단원 ${units.length}개, 확인 문제 ${units.reduce((n, u) => n + u.quiz.length, 0)}개`);
-if (isNew || !levels[at].file) console.log(`새 단계 파일입니다. data/levels.json의 ${level}에 "file": "${rel}"을 적고, sw.js의 목록에 'data/${rel}'을 더하세요.`);
+if (isNew || !levels[at].file)
+  console.log(
+    levels[at].lazy
+      ? `새 단계 파일입니다. data/levels.json의 ${level}에 "file": "${rel}"을 적으세요. lazy 단계라 sw.js의 목록에는 넣지 않습니다(그 단계를 열 때 받음).`
+      : `새 단계 파일입니다. data/levels.json의 ${level}에 "file": "${rel}"을 적고, sw.js의 목록에 'data/${rel}'을 더하세요.`,
+  );
 console.log('sw.js와 js/version.js의 VERSION을 올리고 node --test tests/ 를 실행하세요.');

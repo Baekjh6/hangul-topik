@@ -3,7 +3,7 @@ import { h, icon, toast } from './ui.js';
 import { setUi, setLang, bi, ko, sub } from './i18n.js';
 import * as store from './store.js';
 import * as tts from './tts.js';
-import { loadData, D } from './data.js';
+import { loadData, D, ensureLevel, missingLevels } from './data.js';
 import { onboarding } from './views/onboarding.js';
 import { home } from './views/home.js';
 import { hangulList, hangulStep } from './views/hangul.js';
@@ -73,6 +73,16 @@ function render() {
   }
   if (current && current.cleanup) current.cleanup();
   tts.stop();
+  // 이 화면이나 기록(진도, 오답, 풀던 시험)이 가리키는 단계 파일을 아직 받지 않았으면 먼저 받고 다시 그린다.
+  const need = missingLevels(idsInUse(path));
+  if (need.length) {
+    current = null;
+    root.replaceChildren(h('p', { class: 'boot' }, bi('level.loading')));
+    Promise.all(need.map(ensureLevel)).then(() => {
+      if ((location.hash.replace(/^#/, '') || '/') === path) render();
+    });
+    return;
+  }
   let view = null;
   for (const [re, fn] of ROUTES) {
     const m = path.match(re);
@@ -87,6 +97,20 @@ function render() {
   root.replaceChildren(h('div', { class: 'shell' + (view.bare ? ' bare' : '') }, view.bare ? null : navEl(view.nav), h('main', { class: 'main', id: 'main' }, view.el)));
   if (path !== lastPath) window.scrollTo(0, 0);
   lastPath = path;
+}
+
+// 화면 주소와 기록에 나오는 단원·문제 id들. 단계 파일을 받을지 정하는 데 쓴다.
+function idsInUse(path) {
+  const st = store.get();
+  const ids = [...Object.keys(st.progress), ...Object.values(st.wrong).map((w) => w.unitId)];
+  if (st.active && Array.isArray(st.active.items)) for (const it of st.active.items) ids.push(it.unitId);
+  const unit = path.match(/^\/unit\/([\w-]+)$/);
+  if (unit) ids.push(unit[1]);
+  // 단계 화면은 그 단계의 앞머리로 된 id 하나를 넣어 같은 방식으로 찾는다.
+  const level = path.match(/^\/level\/([\w-]+)$/);
+  const lv = level && D.levels.find((l) => l.id === level[1]);
+  if (lv && lv.prefix) ids.push(lv.prefix + '-u00');
+  return ids;
 }
 
 function failScreen(err) {

@@ -4,7 +4,8 @@ export const D = {
   ui: {},
   hangul: { steps: [] },
   levels: [],
-  lessons: {}, // 단계 id → {units: []}
+  lessons: {}, // 단계 id → {units: []}. lazy 단계는 그 단계를 열 때 채운다(ensureLevel).
+  failed: {}, // 받지 못한 lazy 단계 id → true (다시 받기 단추로 지운다)
   dialogues: [],
   wordsets: [], // 낱말 모음(회화 묶음에 딸린 단어 목록)
   culture: [], // 한국 문화 읽을거리
@@ -48,19 +49,68 @@ export async function loadData() {
   ]);
   Object.assign(D, { ui, hangul, levels, dialogues, wordsets, culture, blueprint });
   D.bank = [...listening, ...reading];
-  for (const lv of levels) {
-    if (lv.file) D.lessons[lv.id] = await getJson('data/' + lv.file);
-  }
   D.units = new Map();
   for (const u of D.bank) D.units.set(u.id, u);
-  for (const lesson of Object.values(D.lessons)) {
-    for (const unit of lesson.units) for (const q of unit.quiz || []) D.units.set(q.id, q);
+  // lazy가 아닌 단계(초급)는 처음에 받는다. lazy 단계(중급부터)는 그 단계를 열 때 받는다.
+  for (const lv of levels) {
+    if (lv.file && !lv.lazy) addLesson(lv.id, await getJson('data/' + lv.file));
   }
   for (const r of culture) {
     const u = cultureQuizUnit(r);
     D.units.set(u.id, u);
   }
   return D;
+}
+
+function addLesson(levelId, lesson) {
+  D.lessons[levelId] = lesson;
+  for (const unit of lesson.units)
+    for (const q of unit.quiz || []) {
+      // 읽기 글 문제(중급부터): 오답노트에서도 글을 볼 수 있게 단원의 읽기 글을 지문으로 붙인다.
+      if (q.reading && unit.reading) Object.assign(q, { passage: unit.reading.lines.map((T) => T.ko).join(' '), box: true, label: unit.reading.title.ko });
+      D.units.set(q.id, q);
+    }
+}
+
+// 단원·문제 id의 앞머리(b1, i1 …)로 그 id가 든 단계를 찾는다. levels.json의 prefix 칸.
+export function levelOfId(id) {
+  const p = String(id || '').split('-')[0];
+  return D.levels.find((lv) => lv.file && lv.prefix === p) || null;
+}
+
+// 단계 파일을 아직 받지 않았으면 받는다. 받았거나 받으면 true, 못 받으면 false(D.failed에 적는다).
+const loading = new Map();
+export function ensureLevel(levelId) {
+  if (D.lessons[levelId]) return Promise.resolve(true);
+  const lv = D.levels.find((l) => l.id === levelId);
+  if (!lv || !lv.file) return Promise.resolve(false);
+  if (!loading.has(levelId)) {
+    loading.set(
+      levelId,
+      getJson('data/' + lv.file)
+        .then((lesson) => {
+          addLesson(levelId, lesson);
+          delete D.failed[levelId];
+          return true;
+        })
+        .catch(() => {
+          D.failed[levelId] = true;
+          return false;
+        })
+        .finally(() => loading.delete(levelId)),
+    );
+  }
+  return loading.get(levelId);
+}
+
+// ids(단원·문제 id) 가운데 아직 받지 않은 단계에 든 것이 있으면 그 단계 id들. 받지 못한 단계는 빼서 같은 단계를 거듭 받으려 하지 않는다.
+export function missingLevels(ids) {
+  const out = new Set();
+  for (const id of ids) {
+    const lv = levelOfId(id);
+    if (lv && !D.lessons[lv.id] && !D.failed[lv.id]) out.add(lv.id);
+  }
+  return [...out];
 }
 
 export function getUnit(id) {

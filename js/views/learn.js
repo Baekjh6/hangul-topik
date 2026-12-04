@@ -3,7 +3,7 @@ import { h, icon } from '../ui.js';
 import { bi, ko, pick } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
-import { D, findLessonUnit } from '../data.js';
+import { D, findLessonUnit, levelOfId } from '../data.js';
 import { pageHead, trEl, pairBlock, koNodes, koPlain, wordCard, questionHead, passageEl, optionsEl, explainEl, recordAnswer } from '../components.js';
 import { values } from '../personalize.js';
 import { ttsBanner } from './home.js';
@@ -29,7 +29,8 @@ export function learnHub() {
       D.levels.map((lv) => {
         const units = D.lessons[lv.id] ? D.lessons[lv.id].units : [];
         const done = units.filter((u) => prog[u.id]).length;
-        return row('#/level/' + lv.id, titleBi(lv.title), units.length ? `${done}/${units.length}` : null, !units.length);
+        // 아직 받지 않은 단계(lazy)는 파일이 있으면 "준비 중"이 아니다. 열면 받는다.
+        return row('#/level/' + lv.id, titleBi(lv.title), units.length ? `${done}/${units.length}` : null, !units.length && !lv.file);
       }),
       row('#/talk', bi('home.talk'), null),
       D.culture.length ? row('#/culture', bi('culture.title'), `${D.culture.filter((r) => prog[r.id]).length}/${D.culture.length}`) : null,
@@ -52,6 +53,25 @@ export function levelView(id) {
       ? h('div', { class: 'seg' }, siblings.map((s) => h('a', { class: 'seg-btn' + (s.id === lv.id ? ' on' : ''), href: '#/level/' + s.id }, s.title.ko)))
       : null,
     lv.note ? h('p', { class: 'desc' }, h('span', null, lv.note.ko), trEl(lv.note)) : null,
+    D.failed[lv.id]
+      ? h(
+          'div',
+          { class: 'banner warn', role: 'note' },
+          h('p', null, bi('level.fail')),
+          h(
+            'div',
+            { class: 'btn-row banner-actions' },
+            h('button', {
+              class: 'btn primary',
+              type: 'button',
+              onclick: () => {
+                delete D.failed[lv.id];
+                window.dispatchEvent(new Event('app:render'));
+              },
+            }, bi('level.retry')),
+          ),
+        )
+      : null,
     units.length
       ? h(
           'ol',
@@ -86,7 +106,11 @@ export function levelView(id) {
 
 export function unitView(id) {
   const found = findLessonUnit(id);
-  if (!found) return learnHub();
+  if (!found) {
+    // 단계 파일을 받지 못해 단원이 없으면 그 단계 화면(다시 받기 단추)으로 간다.
+    const lv = levelOfId(id);
+    return lv ? levelView(lv.id) : learnHub();
+  }
   const { levelId, unit } = found;
   const st = store.get();
   const names = values(st.profile, 'ko');
@@ -142,6 +166,28 @@ export function unitView(id) {
     ),
   );
 
+  // 읽기 글(중급부터): 한 문장이 한 줄. 문화 읽을거리와 같은 모양.
+  let reading = null;
+  if (unit.reading) {
+    const rows = unit.reading.lines.map((T) => h('li', { class: 'read-line' }, pairBlock(T)));
+    const playAll = () =>
+      tts.speakScript(
+        unit.reading.lines.map((T) => ({ s: 'N', t: koPlain(T.ko) })),
+        {
+          onLine: (l, i) => rows.forEach((el, j) => el.classList.toggle('speaking', i === j)),
+          onEnd: () => rows.forEach((el) => el.classList.remove('speaking')),
+        },
+      );
+    reading = h(
+      'section',
+      { class: 'unit-sec' },
+      h('h2', null, bi('unit.reading')),
+      h('p', { class: 'desc' }, h('span', null, unit.reading.title.ko), trEl(unit.reading.title)),
+      h('button', { class: 'btn', type: 'button', onclick: playAll }, icon('play'), bi('talk.playAll')),
+      h('ol', { class: 'read-sheet' }, rows),
+    );
+  }
+
   // 확인 문제
   const answers = {};
   const quizBox = h('div', { class: 'quiz' });
@@ -154,7 +200,8 @@ export function unitView(id) {
           'div',
           { class: 'q' },
           questionHead(qu, 0, { no: i + 1 }),
-          passageEl(qu),
+          // 읽기 글 문제는 바로 위 읽기 칸에 글이 있으니 지문을 다시 보이지 않는다.
+          qu.reading ? null : passageEl(qu),
           optionsEl(q, {
             chosen,
             reveal: chosen != null,
@@ -197,7 +244,7 @@ export function unitView(id) {
     pageHead(titleBi(unit.title), '#/level/' + levelId),
     h('p', { class: 'goal' }, h('span', { class: 'goal-label' }, ko('unit.goal')), h('span', null, unit.goal.ko), trEl(unit.goal)),
     ttsBanner(),
-    h('div', { class: 'unit-grid' }, h('div', null, vocab, grammar), h('div', null, dialogue, quiz)),
+    h('div', { class: 'unit-grid' }, h('div', null, vocab, grammar), h('div', null, dialogue, reading, quiz)),
     pager,
   );
   return { el, nav: 'learn', cleanup: () => tts.stop() };
