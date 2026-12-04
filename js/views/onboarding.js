@@ -1,5 +1,5 @@
 // 처음 입력: 국적, 이름, 대화 상대 이름(남편·친구), 나이. 국적을 고르면 설명 언어가 정해진다.
-import { h, clear } from '../ui.js';
+import { h, add, clear } from '../ui.js';
 import { COUNTRIES, bi, ko, sub, setLang, getLang, NEEDS_REVIEW } from '../i18n.js';
 import * as store from '../store.js';
 import { gridWord, backLink } from '../components.js';
@@ -73,7 +73,8 @@ export function onboarding() {
 
   function paint() {
     clear(el);
-    el.append(
+    add(
+      el,
       // 이미 쓰고 있는 사람이 정보를 바꾸러 왔을 때는 그만두고 돌아갈 수 있다.
       editing ? backLink('#/') : null,
       h('header', { class: 'start-head' }, gridWord('한국어'), h('h1', null, bi('start.title'))),
