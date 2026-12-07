@@ -141,13 +141,15 @@ export function listenEl(unit, { limit = Infinity, used = 0, onPlay } = {}) {
   return el;
 }
 
-export function optionsEl(q, { chosen, reveal, onChoose }) {
+// pics: 그림 보기의 그림 주소 네 개(그림 유형). 그때 보기 글은 그림 설명이라 정답을 본 뒤에만 그림 아래에 보인다
+// (풀기 전에 보이면 듣지 않고 글로 풀 수 있다).
+export function optionsEl(q, { chosen, reveal, onChoose, pics }) {
   return h(
     'div',
-    { class: 'opts', role: 'group' },
+    { class: 'opts' + (pics ? ' pics' : ''), role: 'group' },
     q.options.map((text, i) => {
       const n = i + 1;
-      let cls = 'opt';
+      let cls = 'opt' + (pics ? ' pic' : '');
       if (chosen === n) cls += ' chosen';
       if (reveal) {
         if (n === q.answer) cls += ' right';
@@ -157,7 +159,8 @@ export function optionsEl(q, { chosen, reveal, onChoose }) {
         'button',
         { type: 'button', class: cls, disabled: reveal ? true : null, 'aria-pressed': chosen === n ? 'true' : 'false', onclick: () => onChoose && onChoose(n) },
         h('span', { class: 'opt-mark' }, MARK[i]),
-        h('span', { class: 'opt-text' }, text),
+        pics ? h('img', { src: pics[i], alt: reveal ? text : `그림 ${MARK[i]}`, width: 640, height: 640, decoding: 'async' }) : null,
+        !pics || reveal ? h('span', { class: 'opt-text' }, text) : null,
       );
     }),
   );

@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { nativeAge, fill, fillParts, particleProblems } from '../js/personalize.js';
 import * as store from '../js/store.js';
-import { buildExam, grade, canFull, rngFrom, gradeFor } from '../js/exam.js';
+import { buildExam, grade, canFull, rngFrom, gradeFor, slotType, byType } from '../js/exam.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (p) => JSON.parse(readFileSync(path.join(root, p), 'utf8'));
@@ -203,12 +203,12 @@ test('정식 모의시험: 실제와 같은 70문항·100분·200점이고, 네 
       [...L.items, ...R.items].map((x) => x.no),
       Array.from({ length: 70 }, (_, i) => i + 1),
     );
-    // 실제 시험의 번호 자리에 맞는 유형이 온다(그림 유형 15~16번은 대화 유형으로 바꿔 낸다).
+    // 실제 시험의 번호 자리에 맞는 유형이 온다. 그림 유형 15~16번도 지금 은행에는 그림 문제가 있어 그대로 나온다.
     for (const sec of blueprint.sections)
       for (const g of sec.groups)
         for (let no = g.from; no <= g.to; no++) {
           const it = [...L.items, ...R.items][no - 1];
-          assert.equal(it.type, g.image ? g.fallback : g.type, `${no}번 유형`);
+          assert.equal(it.type, g.type, `${no}번 유형`);
         }
     const now = [...new Set(ids(exam))];
     for (const id of now) assert.ok(!seen.has(id), `${round}번째 시험에 이미 나온 묶음이 또 나옴: ${id}`);
@@ -237,4 +237,15 @@ test('채점: 환산 점수와 예상 급수', () => {
   assert.equal(res.grade, 1);
   const readingOnly = buildExam({ blueprint, bank, mode: 'mini', only: ['reading'], rng: rngFrom(2) });
   assert.equal(grade(readingOnly, {}, getUnit, blueprint).grade, null, '영역이 빠진 시험은 급수를 내지 않는다');
+});
+
+test('그림 유형 자리: 그림 문제가 모자라면 대화 유형으로 바꿔 낸다', () => {
+  const g = blueprint.sections[0].groups.find((x) => x.image);
+  assert.equal(slotType(g, byType(bank)), g.type, '지금 은행에는 그림 문제가 넉넉하다');
+  const noPics = bank.filter((u) => u.type !== g.type);
+  assert.equal(slotType(g, byType(noPics)), g.fallback);
+  const exam = buildExam({ blueprint, bank: noPics, mode: 'full', rng: rngFrom(5) });
+  const it = exam.sections[0].items[g.from - 1];
+  assert.equal(it.type, g.fallback, '그림 문제가 없으면 15번 자리는 대화 문제');
+  assert.equal(exam.sections[0].items.length, 30);
 });

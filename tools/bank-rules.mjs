@@ -44,7 +44,7 @@ export function unitProblems(u, blueprint) {
   if (!m) bad('id 모양이 다름 (예: t1-L1-05)');
   else if (m[1] !== u.type) bad(`id와 type이 다름 (${u.type})`);
   const group = blueprint.sections.flatMap((s) => s.groups).find((g) => g.type === u.type);
-  if (!group || group.image) {
+  if (!group) {
     bad('구성표에 없는 유형 ' + u.type);
     return out;
   }
@@ -91,7 +91,8 @@ export function unitProblems(u, blueprint) {
     }
     const n = s.length;
     if (['L1', 'L2'].includes(u.type) && !(n === 1 && s[0].s !== 'N')) bad('대본은 한 줄 (M 또는 F)');
-    if (['L3', 'L4'].includes(u.type) && !(n === 2 && speakersAlternate(s))) bad('대본은 두 줄 (M과 F)');
+    // 그림 유형(L5)도 두 줄 대화다. 보기 글은 그림 설명(정답 확인 뒤와 화면 읽기 프로그램에만 보인다)이고, 그림 파일은 img/topik/<id>-1~4.webp (tests/가 확인한다).
+    if (['L3', 'L4', 'L5'].includes(u.type) && !(n === 2 && speakersAlternate(s))) bad('대본은 두 줄 (M과 F)');
     if (['L6', 'L7'].includes(u.type) && !(n === 4 && speakersAlternate(s))) bad('대본은 네 줄 (M과 F가 번갈아)');
     if (u.type === 'L8' && !(n >= 4 && n <= 8 && s.every((l) => l.s === s[0].s))) bad('대본은 한 사람이 말하는 4~8줄');
     if (['L9', 'L10'].includes(u.type) && !(n === 6 && speakersAlternate(s))) bad('대본은 여섯 줄 (M과 F가 번갈아)');

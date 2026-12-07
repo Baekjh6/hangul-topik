@@ -29,12 +29,20 @@ function groupUnits(g) {
   return (g.to - g.from + 1) / (g.perUnit || 1);
 }
 
+// 시험 자리에 낼 유형. 그림 유형(image)은 은행에 그 자리를 채울 만큼 그림 문제가 있을 때만 내고,
+// 모자라면 fallback 유형(대화 문제)으로 바꿔 낸다.
+export function slotType(g, pool) {
+  if (!g.image) return g.type;
+  return (pool[g.type] || []).length >= groupUnits(g) ? g.type : g.fallback;
+}
+
 // 정식 시험(실제와 같은 문항 수)에 필요한 유형별 묶음 수
-export function fullNeeds(blueprint) {
+export function fullNeeds(blueprint, bank = []) {
+  const pool = byType(bank);
   const need = {};
   for (const sec of blueprint.sections) {
     for (const g of sec.groups) {
-      const t = g.image ? g.fallback : g.type;
+      const t = slotType(g, pool);
       need[t] = (need[t] || 0) + groupUnits(g);
     }
   }
@@ -47,7 +55,7 @@ export function canFull(blueprint, bank, sectionIds) {
   for (const sec of blueprint.sections) {
     if (sectionIds && !sectionIds.includes(sec.id)) continue;
     for (const g of sec.groups) {
-      const t = g.image ? g.fallback : g.type;
+      const t = slotType(g, pool);
       need[t] = (need[t] || 0) + groupUnits(g);
     }
   }
@@ -86,7 +94,7 @@ export function buildExam({ blueprint, bank, mode = 'mini', rng = Math.random, a
     const fullCount = sec.groups.reduce((s, g) => s + (g.to - g.from + 1), 0);
     const plan =
       mode === 'full'
-        ? sec.groups.map((g) => ({ types: [g.image ? g.fallback : g.type], units: groupUnits(g), group: g }))
+        ? sec.groups.map((g) => ({ types: [slotType(g, pool)], units: groupUnits(g), group: g }))
         : sec.mini.map((m) => ({ types: m.types, units: m.units, group: null }));
     const items = [];
     const typeCount = {};

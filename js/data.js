@@ -137,3 +137,11 @@ export function sectionOf(type) {
 export function isListening(unit) {
   return Array.isArray(unit.script) && unit.script.length > 0;
 }
+
+// 그림 유형(구성표의 image 칸)의 묶음이면 보기 그림 네 장의 주소, 아니면 null.
+// 그림은 img/topik/<묶음 id>-1.webp ~ -4.webp 이고, 보기 순서와 같다.
+export function picsOf(unit) {
+  if (!unit || !D.blueprint) return null;
+  const image = D.blueprint.sections.some((s) => s.groups.some((g) => g.type === unit.type && g.image));
+  return image ? [1, 2, 3, 4].map((n) => `img/topik/${unit.id}-${n}.webp`) : null;
+}

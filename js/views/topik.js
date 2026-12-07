@@ -3,7 +3,7 @@ import { h, add, clear, icon, dateText } from '../ui.js';
 import { bi, ko, pick } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
-import { D, typeInfo, isListening } from '../data.js';
+import { D, typeInfo, isListening, picsOf } from '../data.js';
 import { pageHead, trEl, questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer } from '../components.js';
 import { buildExam, canFull, byType, shuffle } from '../exam.js';
 import { ttsBanner } from './home.js';
@@ -121,6 +121,7 @@ export function practiceView(type) {
           { class: 'q' },
           questionHead(unit, qi, { no: unit.questions.length > 1 ? qi + 1 : null }),
           optionsEl(q, {
+            pics: picsOf(unit),
             chosen: answers[qi],
             reveal: answers[qi] != null,
             onChoose: (n) => {

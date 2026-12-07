@@ -1305,6 +1305,44 @@ mark.hl {
   color: var(--ink);
   box-shadow: inset 0 0 0 1.5px var(--seal);
 }
+/* 그림 보기(듣기 15~16번): 폰에서도 두 칸씩, 번호는 그림 왼쪽 위에 얹는다 */
+.opts.pics {
+  grid-template-columns: 1fr 1fr;
+}
+.opt.pic {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.35rem;
+}
+.opt.pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: calc(var(--r) - 3px);
+  background: #fff;
+}
+.opt.pic .opt-mark {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.55rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+.opt.pic.chosen .opt-mark {
+  background: var(--ink);
+  color: #fff;
+}
+.opt.pic .opt-text {
+  padding: 0 0.2rem 0.15rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
 .explain {
   padding: 0.75rem 0.85rem;
   background: var(--sheet);

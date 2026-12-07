@@ -31,7 +31,8 @@
         { "types": ["L2"], "units": 1 },
         { "types": ["L3"], "units": 1 },
         { "types": ["L4"], "units": 1 },
-        { "types": ["L6"], "units": 2 },
+        { "types": ["L5"], "units": 1 },
+        { "types": ["L6"], "units": 1 },
         { "types": ["L7"], "units": 1 },
         { "types": ["L8", "L9", "L10"], "units": 1 }
       ]

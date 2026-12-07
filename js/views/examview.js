@@ -3,7 +3,7 @@ import { h, add, clear, icon, ask, toast, mmss, dateText } from '../ui.js';
 import { bi, ko, sub } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
-import { D, getUnit, isListening } from '../data.js';
+import { D, getUnit, isListening, picsOf } from '../data.js';
 import { questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer, pageHead } from '../components.js';
 import { buildExam, grade } from '../exam.js';
 import { rerender } from '../bus.js';
@@ -135,7 +135,7 @@ export function examView() {
       questionHead(unit, it.qi, { no: it.no, pts: it.pts, exam: true }),
       isSet ? null : listen,
       isSet ? null : passageEl(unit),
-      optionsEl(q, { chosen: a.answers[it.qid], reveal: false, onChoose: (n) => setAnswer(it.qid, n) }),
+      optionsEl(q, { chosen: a.answers[it.qid], reveal: false, onChoose: (n) => setAnswer(it.qid, n), pics: picsOf(unit) }),
       h(
         'div',
         { class: 'exam-nav' },
@@ -370,7 +370,7 @@ export function resultView(id) {
             h('span', { class: 'rv-ans' }, `${ko('result.yours')} ${chosen ? MARK[chosen - 1] : ko('result.none')}`, ok ? '' : `   ${ko('result.answer')} ${MARK[q.answer - 1]}`),
             h('span', { class: 'rv-pts' }, it.pts + '점'),
           ),
-          h('div', { class: 'review-body' }, questionHead(unit, it.qi, { no: it.no }), passageEl(unit), optionsEl(q, { chosen, reveal: true }), explainEl(unit, q, { chosen })),
+          h('div', { class: 'review-body' }, questionHead(unit, it.qi, { no: it.no }), passageEl(unit), optionsEl(q, { chosen, reveal: true, pics: picsOf(unit) }), explainEl(unit, q, { chosen })),
         );
       }),
     ),

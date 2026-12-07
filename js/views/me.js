@@ -3,7 +3,7 @@ import { h, add, clear, icon, ask, toast } from '../ui.js';
 import { bi, ko, sub, LANGS, LANG_NAMES, NEEDS_REVIEW, setLang, getLang } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
-import { D, getUnit, isListening } from '../data.js';
+import { D, getUnit, isListening, picsOf } from '../data.js';
 import { pageHead, trEl, sayBtn, questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer, ttsNoneKey } from '../components.js';
 import { rerender } from '../bus.js';
 import { exportFile, importInput } from '../backup.js';
@@ -103,7 +103,7 @@ function wrongTab() {
               'details',
               { class: 'review-item no' },
               h('summary', null, icon('x'), h('span', { class: 'rv-ans' }, summaryOf(unit, q)), h('span', { class: 'rv-pts' }, ko('wrong.count', { n: w.count }))),
-              h('div', { class: 'review-body' }, questionHead(unit, w.qi), passageEl(unit), optionsEl(q, { chosen: w.chosen, reveal: true }), explainEl(unit, q, { chosen: w.chosen })),
+              h('div', { class: 'review-body' }, questionHead(unit, w.qi), passageEl(unit), optionsEl(q, { chosen: w.chosen, reveal: true, pics: picsOf(unit) }), explainEl(unit, q, { chosen: w.chosen })),
             );
           }),
         )
@@ -321,7 +321,7 @@ export function reviewView() {
       h('p', { class: 'count' }, `${i + 1} / ${ids.length}`),
       isListening(unit) ? listenEl(unit) : null,
       passageEl(unit),
-      h('div', { class: 'q' }, questionHead(unit, w.qi), optionsEl(q, { chosen, reveal: chosen != null, onChoose: pick }), chosen != null ? explainEl(unit, q, { chosen }) : null),
+      h('div', { class: 'q' }, questionHead(unit, w.qi), optionsEl(q, { chosen, reveal: chosen != null, onChoose: pick, pics: picsOf(unit) }), chosen != null ? explainEl(unit, q, { chosen }) : null),
       chosen != null ? h('button', { class: 'btn primary big', type: 'button', onclick: next }, bi('quiz.next')) : null,
     );
     keyHandler = (e) => {

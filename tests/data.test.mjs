@@ -291,7 +291,7 @@ test('오프라인 목록(sw.js)이 실제 파일과 맞는다', () => {
   const listed = [...sw.matchAll(/^\s*'([^']+)',?\s*$/gm)].map((m) => m[1]).filter((p) => p !== './');
   // lazy 단계의 단원 파일은 목록에 넣지 않는다(그 단계를 열 때 받는다).
   const lazy = json('data/levels.json').filter((lv) => lv.lazy && lv.file).map((lv) => 'data/' + lv.file);
-  const actual = ['index.html', 'manifest.webmanifest', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons')].filter((f) => !lazy.includes(f));
+  const actual = ['index.html', 'manifest.webmanifest', ...walk('css'), ...walk('js'), ...walk('data'), ...walk('icons'), ...walk('img')].filter((f) => !lazy.includes(f));
   for (const f of lazy) assert.ok(!listed.includes(f), 'lazy 단계 파일은 sw.js 목록에 넣지 않음: ' + f);
   for (const f of actual) assert.ok(listed.includes(f), 'sw.js 목록에 없음: ' + f);
   for (const f of listed) assert.ok(actual.includes(f), 'sw.js 목록에만 있고 파일이 없음: ' + f);
@@ -324,4 +324,16 @@ test('중급 단원 모양: 읽기 글과 읽기 문제(tools/lesson-rules.mjs S
     '읽기 문제는 맨 뒤 두 개',
   );
   assert.ok(check('b2-u05', addReading).some((p) => p.includes('모르는 항목 reading')), '초급에는 읽기 글을 두지 않음');
+});
+
+test('그림 유형 문제: 보기 그림 네 장이 있고, 쓰지 않는 그림 파일은 없다', () => {
+  const bp = json('data/topik/blueprint.json');
+  const imageTypes = bp.sections.flatMap((s) => s.groups).filter((g) => g.image).map((g) => g.type);
+  const units = json('data/topik/topik1-listening.json').filter((u) => imageTypes.includes(u.type));
+  const want = units.flatMap((u) => [1, 2, 3, 4].map((n) => `img/topik/${u.id}-${n}.webp`));
+  const have = walk('img/topik');
+  for (const f of want) assert.ok(have.includes(f), '그림이 없음: ' + f);
+  for (const f of have) assert.ok(want.includes(f), '쓰지 않는 그림: ' + f);
+  // 보기 글(그림 설명)은 풀기 전에 보이지 않으므로, 해설만 보고도 정답 그림을 알 수 있게 쓴다.
+  for (const u of units) assert.ok(u.questions[0].exp.ko.includes('그림'), u.id + ': 해설에 정답 그림 설명');
 });
