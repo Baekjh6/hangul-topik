@@ -5,11 +5,12 @@ import { particleProblems } from '../js/personalize.js';
 
 const KEYS = ['id', 'title', 'goal', 'vocab', 'grammar', 'dialogue', 'reading', 'quiz'];
 
-// 단계마다 단원 크기. 단원 id 앞머리의 첫 글자(b: 초급, i: 중급)로 고른다.
+// 단계마다 단원 크기. 단원 id 앞머리의 첫 글자(b: 초급, i: 중급, a: 고급)로 고른다.
 // reading: 중급부터 단원마다 짧은 읽기 글 하나(문장 수)와, 그 글을 읽고 푸는 확인 문제 수(맨 뒤에 둔다).
 export const SHAPES = {
   b: { vocab: [10, 12], grammar: [2, 3], lines: [8, 10], reading: null },
   i: { vocab: [12, 15], grammar: [2, 3], lines: [10, 12], reading: { lines: [4, 7], quiz: 2 } },
+  a: { vocab: [12, 15], grammar: [2, 3], lines: [10, 12], reading: { lines: [5, 8], quiz: 2 } },
 };
 export const shapeOf = (id) => SHAPES[String(id || '').charAt(0)] || null;
 const PH = /\{(learner|partner|age|country)\}/g;
