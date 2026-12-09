@@ -1,3 +1,3 @@
 // 앱 버전. sw.js의 VERSION과 같은 값으로 둔다(자동 검사가 확인한다).
 // 설정 화면 맨 아래에 보여서, 그 기기가 어느 버전을 쓰고 있는지 알 수 있다.
-export const VERSION = 'v37-2026-12-09';
+export const VERSION = 'v38-2026-12-09';
