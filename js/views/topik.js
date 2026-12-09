@@ -92,6 +92,13 @@ export function topikHome() {
       h('p', { class: 'desc' }, bi('topik.reading2.d')),
       h('ul', { class: 'rows' }, typeRows(D.blueprint.topik2.groups)),
     ),
+    h(
+      'section',
+      null,
+      h('h2', null, bi('topik.listening2')),
+      h('p', { class: 'desc' }, bi('topik.listening2.d')),
+      h('ul', { class: 'rows' }, typeRows(D.blueprint.topik2listening.groups)),
+    ),
     h('section', null, h('h2', null, bi('topik.history')), historyList(3)),
     h(
       'section',

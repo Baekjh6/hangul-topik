@@ -11,7 +11,7 @@ export const D = {
   culture: [], // 한국 문화 읽을거리
   blueprint: null,
   bank: [], // TOPIK I 문제 묶음
-  bank2: [], // TOPIK II 읽기 문제 묶음(연습용)
+  bank2: [], // TOPIK II 문제 묶음(읽기·듣기, 연습용)
   units: new Map(), // 묶음 id → 묶음 (TOPIK + 단원 확인 문제 + 문화 읽을거리의 확인 문제)
 };
 
@@ -37,7 +37,7 @@ async function getJson(path) {
 }
 
 export async function loadData() {
-  const [ui, hangul, levels, dialogues, wordsets, culture, blueprint, listening, reading, reading2] = await Promise.all([
+  const [ui, hangul, levels, dialogues, wordsets, culture, blueprint, listening, reading, reading2, listening2] = await Promise.all([
     getJson('data/ui.json'),
     getJson('data/hangul.json'),
     getJson('data/levels.json'),
@@ -48,11 +48,12 @@ export async function loadData() {
     getJson('data/topik/topik1-listening.json'),
     getJson('data/topik/topik1-reading.json'),
     getJson('data/topik/topik2-reading.json'),
+    getJson('data/topik/topik2-listening.json'),
   ]);
   Object.assign(D, { ui, hangul, levels, dialogues, wordsets, culture, blueprint });
   D.bank = [...listening, ...reading];
   D.units = new Map();
-  D.bank2 = reading2;
+  D.bank2 = [...listening2, ...reading2];
   for (const u of [...D.bank, ...D.bank2]) D.units.set(u.id, u);
   // lazy가 아닌 단계(초급)는 처음에 받는다. lazy 단계(중급부터)는 그 단계를 열 때 받는다.
   for (const lv of levels) {

@@ -355,3 +355,19 @@ test('TOPIK II 읽기 연습 은행: 형식, 유형, 중복, 화면 글자', () 
   }
   assert.ok(H.reduce((s, u) => s + u.questions.length, 0) >= 30, 'TOPIK II 읽기 30문제 이상');
 });
+
+test('TOPIK II 듣기 연습 은행(시범): 형식, 유형, 대본, 화면 글자', () => {
+  const bp = json('data/topik/blueprint.json');
+  const K = json('data/topik/topik2-listening.json');
+  const others = [...json('data/topik/topik1-listening.json'), ...json('data/topik/topik1-reading.json'), ...json('data/topik/topik2-reading.json')];
+  assert.deepEqual(setProblems([...others, ...K], bp), [], '문제 은행 규칙');
+  const ui = json('data/ui.json');
+  for (const k of ['topik.listening2', 'topik.listening2.d']) assert.ok(ui[k], '화면 글자 없음: ' + k);
+  const types = new Set(bp.topik2listening.groups.map((g) => g.type));
+  for (const u of K) {
+    assert.ok(types.has(u.type), u.id + ': 모르는 유형');
+    assert.match(u.id, /^t2-K\d-\d{2}$/);
+    assert.ok(Array.isArray(u.script) && u.script.length >= 3, u.id + ': 대본 없음');
+  }
+  assert.ok(K.length >= 5);
+});

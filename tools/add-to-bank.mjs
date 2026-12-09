@@ -9,7 +9,7 @@ import { setProblems, summary, LANGS } from './bank-rules.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const at = (p) => path.join(root, p);
-const FILES = { L: 'data/topik/topik1-listening.json', R: 'data/topik/topik1-reading.json', H: 'data/topik/topik2-reading.json' };
+const FILES = { L: 'data/topik/topik1-listening.json', R: 'data/topik/topik1-reading.json', H: 'data/topik/topik2-reading.json', K: 'data/topik/topik2-listening.json' };
 const blueprint = JSON.parse(readFileSync(at('data/topik/blueprint.json'), 'utf8'));
 const J = JSON.stringify;
 
@@ -46,13 +46,13 @@ function unitText(u) {
 }
 export const bankText = (units) => '[\n' + units.map(unitText).join(',\n') + '\n]\n';
 
-const order = [...new Set([...blueprint.sections.flatMap((s) => s.groups.map((g) => g.type)), ...blueprint.topik2.groups.map((g) => g.type)])];
+const order = [...new Set([...blueprint.sections.flatMap((s) => s.groups.map((g) => g.type)), ...blueprint.topik2.groups.map((g) => g.type), ...blueprint.topik2listening.groups.map((g) => g.type)])];
 const num = (id) => Number(id.split('-').pop());
 const sortUnits = (a, b) => order.indexOf(a.type) - order.indexOf(b.type) || num(a.id) - num(b.id);
 
 const files = process.argv.slice(2);
 const readBank = (k) => (existsSync(at(FILES[k])) ? JSON.parse(readFileSync(at(FILES[k]), 'utf8')) : []);
-const bank = { L: readBank('L'), R: readBank('R'), H: readBank('H') };
+const bank = { L: readBank('L'), R: readBank('R'), H: readBank('H'), K: readBank('K') };
 const fresh = [];
 const problems = [];
 for (const f of files) {
@@ -64,14 +64,14 @@ for (const f of files) {
     problems.push(`${f}: 읽을 수 없음 (${e.message})`);
   }
 }
-const all = [...bank.L, ...bank.R, ...bank.H, ...fresh];
+const all = [...bank.L, ...bank.R, ...bank.H, ...bank.K, ...fresh];
 problems.push(...setProblems(all, blueprint));
 if (problems.length) {
   console.log(`넣지 않았습니다. 문제 ${problems.length}개:`);
   for (const p of problems) console.log(' - ' + p);
   process.exit(1);
 }
-for (const k of ['L', 'R', 'H']) {
+for (const k of ['L', 'R', 'H', 'K']) {
   const units = all.filter((u) => u.type[0] === k).sort(sortUnits);
   writeFileSync(at(FILES[k]), bankText(units));
 }

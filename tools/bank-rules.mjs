@@ -40,11 +40,11 @@ export function unitProblems(u, blueprint) {
   if (!u || typeof u !== 'object') return ['묶음이 객체가 아님'];
   const bad = (m) => out.push(`${u.id || '?'}: ${m}`);
 
-  const m = /^t([12])-([LRH]\d+)-(\d{2,3})$/.exec(u.id || '');
+  const m = /^t([12])-([LRHK]\d+)-(\d{2,3})$/.exec(u.id || '');
   if (!m) bad('id 모양이 다름 (예: t1-L1-05, TOPIK II는 t2-H1-05)');
   else if (m[2] !== u.type) bad(`id와 type이 다름 (${u.type})`);
-  else if ((m[1] === '2') !== (u.type[0] === 'H')) bad('t2 묶음은 H 유형, t1 묶음은 L·R 유형');
-  const group = [...blueprint.sections.flatMap((s) => s.groups), ...((blueprint.topik2 || {}).groups || [])].find((g) => g.type === u.type);
+  else if ((m[1] === '2') !== ['H', 'K'].includes(u.type[0])) bad('t2 묶음은 H·K 유형, t1 묶음은 L·R 유형');
+  const group = [...blueprint.sections.flatMap((s) => s.groups), ...((blueprint.topik2 || {}).groups || []), ...((blueprint.topik2listening || {}).groups || [])].find((g) => g.type === u.type);
   if (!group) {
     bad('구성표에 없는 유형 ' + u.type);
     return out;
@@ -58,7 +58,7 @@ export function unitProblems(u, blueprint) {
     const w = `물음${i + 1}`;
     if (typeof q.q !== 'string') bad(w + ': q가 글자가 아님');
     if (qs.length > 1 && !(q.q || '').trim()) bad(w + ': 두 물음 유형은 q가 있어야 함');
-    if (qs.length === 1 && u.type !== 'R8' && (q.q || '').trim()) bad(w + ': 한 물음 유형은 q를 비워 둠');
+    if (qs.length === 1 && !['R8', 'K2'].includes(u.type) && (q.q || '').trim()) bad(w + ': 한 물음 유형은 q를 비워 둠');
     const o = q.options;
     if (!Array.isArray(o) || o.length !== 4 || o.some((x) => typeof x !== 'string' || !x.trim())) bad(w + ': 보기는 글자 4개');
     else if (new Set(o.map((x) => x.trim())).size !== 4) bad(w + ': 보기가 겹침');
@@ -79,7 +79,7 @@ export function unitProblems(u, blueprint) {
     if (new Set(v.map((x) => x && x.ko)).size !== v.length) bad('단어가 겹침');
   }
 
-  if (u.type[0] === 'L') {
+  if (['L', 'K'].includes(u.type[0])) {
     if ('passage' in u || 'box' in u) bad('듣기에는 passage, box를 쓰지 않음');
     const s = u.script;
     if (!Array.isArray(s) || !s.length || s.some((l) => !l || !['M', 'F', 'N'].includes(l.s) || typeof l.t !== 'string' || !l.t.trim())) {
@@ -97,6 +97,12 @@ export function unitProblems(u, blueprint) {
     if (['L6', 'L7'].includes(u.type) && !(n === 4 && speakersAlternate(s))) bad('대본은 네 줄 (M과 F가 번갈아)');
     if (u.type === 'L8' && !(n >= 4 && n <= 8 && s.every((l) => l.s === s[0].s))) bad('대본은 한 사람이 말하는 4~8줄');
     if (['L9', 'L10'].includes(u.type) && !(n === 6 && speakersAlternate(s))) bad('대본은 여섯 줄 (M과 F가 번갈아)');
+    // TOPIK II 듣기(K): K1 세 줄, K2·K4 네 줄 대화, K3 네 줄(대화 또는 한 사람의 안내), K5 여섯 줄 대화
+    if (u.type === 'K1' && !(n === 3 && speakersAlternate(s))) bad('대본은 세 줄 (M과 F가 번갈아)');
+    if (['K2', 'K4'].includes(u.type) && !(n === 4 && speakersAlternate(s))) bad('대본은 네 줄 (M과 F가 번갈아)');
+    if (u.type === 'K3' && !(n === 4 && (speakersAlternate(s) || s.every((l) => l.s === 'N')))) bad('대본은 네 줄 (M과 F가 번갈아, 또는 모두 N)');
+    if (u.type === 'K5' && !(n === 6 && speakersAlternate(s))) bad('대본은 여섯 줄 (M과 F가 번갈아)');
+    if (u.type === 'K2' && !/^(여자|남자)가 이어서 할 행동으로 가장 알맞은 것을 고르십시오\.$/.test((qs[0] || {}).q || '')) bad('물음은 "여자가(남자가) 이어서 할 행동으로 가장 알맞은 것을 고르십시오."');
   } else {
     if ('script' in u) bad('읽기에는 script를 쓰지 않음');
     const p = u.passage;
