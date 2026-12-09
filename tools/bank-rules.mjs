@@ -40,10 +40,11 @@ export function unitProblems(u, blueprint) {
   if (!u || typeof u !== 'object') return ['묶음이 객체가 아님'];
   const bad = (m) => out.push(`${u.id || '?'}: ${m}`);
 
-  const m = /^t1-([LR]\d+)-(\d{2,3})$/.exec(u.id || '');
-  if (!m) bad('id 모양이 다름 (예: t1-L1-05)');
-  else if (m[1] !== u.type) bad(`id와 type이 다름 (${u.type})`);
-  const group = blueprint.sections.flatMap((s) => s.groups).find((g) => g.type === u.type);
+  const m = /^t([12])-([LRH]\d+)-(\d{2,3})$/.exec(u.id || '');
+  if (!m) bad('id 모양이 다름 (예: t1-L1-05, TOPIK II는 t2-H1-05)');
+  else if (m[2] !== u.type) bad(`id와 type이 다름 (${u.type})`);
+  else if ((m[1] === '2') !== (u.type[0] === 'H')) bad('t2 묶음은 H 유형, t1 묶음은 L·R 유형');
+  const group = [...blueprint.sections.flatMap((s) => s.groups), ...((blueprint.topik2 || {}).groups || [])].find((g) => g.type === u.type);
   if (!group) {
     bad('구성표에 없는 유형 ' + u.type);
     return out;
@@ -104,14 +105,14 @@ export function unitProblems(u, blueprint) {
       return out;
     }
     if (typeof u.box !== 'boolean') bad('box는 true/false');
-    if (u.type === 'R2' && count(p, '(     )') !== 1) bad('빈칸 "(     )"(공백 5칸)이 꼭 하나');
+    if (['R2', 'H1'].includes(u.type) && count(p, '(     )') !== 1) bad('빈칸 "(     )"(공백 5칸)이 꼭 하나');
     if (['R3', 'R9'].includes(u.type) && u.box !== true) bad('안내문·편지 유형은 box: true');
     if (u.type === 'R3' && p.split('\n').filter((x) => x.trim()).length < 4) bad('안내문은 네 줄 이상');
-    if (['R6', 'R10'].includes(u.type)) {
+    if (['R6', 'R10', 'H5'].includes(u.type)) {
       if (count(p, '( ㉠ )') !== 1) bad('빈칸 "( ㉠ )"이 꼭 하나');
       if (qs[0] && qs[0].q !== BLANK_Q) bad(`첫 물음은 "${BLANK_Q}"`);
     }
-    if (u.type === 'R7') {
+    if (['R7', 'H3'].includes(u.type)) {
       const lines = p.split('\n');
       if (lines.length !== 4 || !lines.every((x, i) => x.startsWith(`(${SEQ[i]}) `))) bad('지문은 (가)~(라)로 시작하는 네 줄');
       for (const q of qs)

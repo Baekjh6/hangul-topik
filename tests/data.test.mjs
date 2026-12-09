@@ -337,3 +337,21 @@ test('그림 유형 문제: 보기 그림 네 장이 있고, 쓰지 않는 그�
   // 보기 글(그림 설명)은 풀기 전에 보이지 않으므로, 해설만 보고도 정답 그림을 알 수 있게 쓴다.
   for (const u of units) assert.ok(u.questions[0].exp.ko.includes('그림'), u.id + ': 해설에 정답 그림 설명');
 });
+
+test('TOPIK II 읽기 연습 은행: 형식, 유형, 중복, 화면 글자', () => {
+  const bp = json('data/topik/blueprint.json');
+  const H = json('data/topik/topik2-reading.json');
+  const others = [...json('data/topik/topik1-listening.json'), ...json('data/topik/topik1-reading.json')];
+  assert.deepEqual(setProblems([...others, ...H], bp), [], '문제 은행 규칙');
+  const ui = json('data/ui.json');
+  for (const k of ['topik.reading2', 'topik.reading2.d']) assert.ok(ui[k], '화면 글자 없음: ' + k);
+  for (const g of bp.topik2.groups) assert.ok(bp.types[g.type], '구성표에 없는 유형 ' + g.type);
+  const ids = new Set(others.map((u) => u.id));
+  for (const u of H) {
+    assert.ok(!ids.has(u.id), '중복 id ' + u.id);
+    assert.ok(/^t2-H\d+-\d{2}$/.test(u.id) && bp.types[u.type], u.id + ': id와 유형');
+    checkQuizUnit(u, u.id);
+    assert.ok(typeof u.passage === 'string' && u.passage.trim(), u.id + ': 지문');
+  }
+  assert.ok(H.reduce((s, u) => s + u.questions.length, 0) >= 30, 'TOPIK II 읽기 30문제 이상');
+});

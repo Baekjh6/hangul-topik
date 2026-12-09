@@ -45,11 +45,11 @@ export function historyList(limit) {
 
 export function topikHome() {
   const plan = examPlan();
-  const pool = byType(D.bank);
+  const pool = byType([...D.bank, ...D.bank2]);
   const st = store.get();
-  const typeRows = (sec) =>
-    sec.groups
-      .filter((g, i) => sec.groups.findIndex((x) => x.type === g.type) === i)
+  const typeRows = (groups) =>
+    groups
+      .filter((g, i) => groups.findIndex((x) => x.type === g.type) === i)
       .map((g) => {
       const info = typeInfo(g.type);
       const n = (pool[g.type] || []).reduce((s, u) => s + u.questions.length, 0);
@@ -83,7 +83,14 @@ export function topikHome() {
       null,
       h('h2', null, bi('topik.practice')),
       h('p', { class: 'desc' }, bi('topik.practice.d')),
-      D.blueprint.sections.map((sec) => h('div', { class: 'type-group' }, h('h3', null, bi('topik.' + sec.id)), h('ul', { class: 'rows' }, typeRows(sec)))),
+      D.blueprint.sections.map((sec) => h('div', { class: 'type-group' }, h('h3', null, bi('topik.' + sec.id)), h('ul', { class: 'rows' }, typeRows(sec.groups)))),
+    ),
+    h(
+      'section',
+      null,
+      h('h2', null, bi('topik.reading2')),
+      h('p', { class: 'desc' }, bi('topik.reading2.d')),
+      h('ul', { class: 'rows' }, typeRows(D.blueprint.topik2.groups)),
     ),
     h('section', null, h('h2', null, bi('topik.history')), historyList(3)),
     h(
@@ -99,7 +106,7 @@ export function topikHome() {
 
 // 유형별 연습: 한 묶음씩 풀고 바로 정답과 해설을 본다.
 export function practiceView(type) {
-  const pool = shuffle(D.bank.filter((u) => u.type === type));
+  const pool = shuffle([...D.bank, ...D.bank2].filter((u) => u.type === type));
   if (!pool.length) return topikHome();
   const info = typeInfo(type);
   let idx = 0;
