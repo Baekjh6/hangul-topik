@@ -177,7 +177,7 @@ export function grade(exam, answers, getUnit, blueprint) {
     converted,
     outOf,
     complete,
-    grade: complete ? gradeFor(blueprint, converted) : null,
+    grade: complete && (blueprint.grades || []).length ? gradeFor(blueprint, converted) : null,
     correct,
     count,
     wrong,

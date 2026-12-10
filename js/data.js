@@ -10,6 +10,7 @@ export const D = {
   wordsets: [], // 낱말 모음(회화 묶음에 딸린 단어 목록)
   culture: [], // 한국 문화 읽을거리
   blueprint: null,
+  blueprint2: null, // TOPIK II 모의시험 구성표(data/topik/topik2-exam.json)
   bank: [], // TOPIK I 문제 묶음
   bank2: [], // TOPIK II 문제 묶음(읽기·듣기, 연습용)
   units: new Map(), // 묶음 id → 묶음 (TOPIK + 단원 확인 문제 + 문화 읽을거리의 확인 문제)
@@ -37,7 +38,7 @@ async function getJson(path) {
 }
 
 export async function loadData() {
-  const [ui, hangul, levels, dialogues, wordsets, culture, blueprint, listening, reading, reading2, listening2] = await Promise.all([
+  const [ui, hangul, levels, dialogues, wordsets, culture, blueprint, listening, reading, reading2, listening2, blueprint2] = await Promise.all([
     getJson('data/ui.json'),
     getJson('data/hangul.json'),
     getJson('data/levels.json'),
@@ -49,8 +50,9 @@ export async function loadData() {
     getJson('data/topik/topik1-reading.json'),
     getJson('data/topik/topik2-reading.json'),
     getJson('data/topik/topik2-listening.json'),
+    getJson('data/topik/topik2-exam.json'),
   ]);
-  Object.assign(D, { ui, hangul, levels, dialogues, wordsets, culture, blueprint });
+  Object.assign(D, { ui, hangul, levels, dialogues, wordsets, culture, blueprint, blueprint2 });
   D.bank = [...listening, ...reading];
   D.units = new Map();
   D.bank2 = [...listening2, ...reading2];
@@ -148,4 +150,12 @@ export function picsOf(unit) {
   if (!unit || !D.blueprint) return null;
   const image = D.blueprint.sections.some((s) => s.groups.some((g) => g.type === unit.type && g.image));
   return image ? [1, 2, 3, 4].map((n) => `img/topik/${unit.id}-${n}.webp`) : null;
+}
+
+// 모의시험 종류: 'topik1'(TOPIK I) 또는 'topik2'(TOPIK II). 시험 기록의 examId로 구성표와 문제 은행을 찾는다.
+export function blueprintOf(examId) {
+  return examId === 'topik2' ? D.blueprint2 : D.blueprint;
+}
+export function bankOf(examId) {
+  return examId === 'topik2' ? D.bank2 : D.bank;
 }

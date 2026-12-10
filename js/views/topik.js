@@ -3,24 +3,29 @@ import { h, add, clear, icon, dateText } from '../ui.js';
 import { bi, ko, pick } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
-import { D, typeInfo, isListening, picsOf } from '../data.js';
+import { D, typeInfo, isListening, picsOf, blueprintOf, bankOf } from '../data.js';
 import { pageHead, trEl, questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer } from '../components.js';
 import { buildExam, canFull, byType, shuffle } from '../exam.js';
 import { ttsBanner } from './home.js';
 
 // 볼 수 있는 시험 종류(modes)와 지금 고른 것. 문제 은행이 실제 시험만큼 차면 정식도 고를 수 있다.
-export function examPlan() {
+// examId: 'topik1' 또는 'topik2'. 시험 종류마다 고른 모드(정식/축소판)를 따로 기억한다.
+export function examPlan(examId = 'topik1') {
+  const blueprint = blueprintOf(examId);
+  const bank = bankOf(examId);
   const readingOnly = tts.status() === 'none';
   const only = readingOnly ? ['reading'] : null;
   const size = (mode) => {
-    const dry = buildExam({ blueprint: D.blueprint, bank: D.bank, mode, only });
+    const dry = buildExam({ blueprint, bank, mode, only });
     return { mode, count: dry.count, minutes: dry.minutes };
   };
-  const modes = canFull(D.blueprint, D.bank, only) ? [size('full'), size('mini')] : [size('mini')];
-  const want = store.get().settings.examMode;
+  const modes = canFull(blueprint, bank, only) ? [size('full'), size('mini')] : [size('mini')];
+  const want = store.get().settings[examId === 'topik2' ? 'examMode2' : 'examMode'];
   const chosen = modes.find((m) => m.mode === want) || modes[0];
-  return { readingOnly, only, modes, ...chosen };
+  return { examId, blueprint, bank, readingOnly, only, modes, ...chosen };
 }
+
+export const examHref = (examId) => (examId === 'topik2' ? '#/exam/2' : '#/exam');
 
 export function historyList(limit) {
   const exams = store.get().exams.slice().reverse();
@@ -36,7 +41,7 @@ export function historyList(limit) {
           'a',
           { class: 'row', href: '#/result/' + e.id },
           h('span', { class: 'row-text' }, h('b', null, `${e.result.converted} / ${e.result.outOf}`), h('span', { class: 'row-date' }, dateText(e.at))),
-          h('span', { class: 'tag' }, ko(e.mode === 'full' ? 'topik.full' : 'topik.mini')),
+          h('span', { class: 'tag' }, (blueprintOf(e.examId) || D.blueprint).title + ' ' + ko(e.mode === 'full' ? 'topik.full' : 'topik.mini')),
         ),
       ),
     ),
@@ -44,9 +49,25 @@ export function historyList(limit) {
 }
 
 export function topikHome() {
-  const plan = examPlan();
+  const plan = examPlan('topik1');
+  const plan2 = examPlan('topik2');
   const pool = byType([...D.bank, ...D.bank2]);
   const st = store.get();
+  const activeId = st.active ? st.active.examId || 'topik1' : null;
+  const mockCard = (p, desc) =>
+    h(
+      'section',
+      { class: 'mock-card' },
+      h('div', { class: 'mock-top' }, h('h2', null, p.blueprint.title + ' ', ko('topik.mock'))),
+      h(
+        'ul',
+        { class: 'mock-modes' },
+        p.modes.map((m) => h('li', null, h('span', { class: 'tag seal' }, ko('topik.' + m.mode)), h('span', { class: 'mock-info' }, ko('topik.info', { n: m.count, m: m.minutes })))),
+      ),
+      h('p', { class: 'desc' }, bi(desc)),
+      p.readingOnly ? h('p', { class: 'note' }, bi('topik.readingOnly')) : null,
+      h('a', { class: 'btn primary big', href: activeId ? '#/exam' : examHref(p.examId) }, bi(activeId === p.examId ? 'home.resume' : 'topik.start')),
+    );
   const typeRows = (groups) =>
     groups
       .filter((g, i) => groups.findIndex((x) => x.type === g.type) === i)
@@ -65,19 +86,8 @@ export function topikHome() {
     { class: 'page topik' },
     pageHead(bi('topik.title')),
     ttsBanner(),
-    h(
-      'section',
-      { class: 'mock-card' },
-      h('div', { class: 'mock-top' }, h('h2', null, D.blueprint.title + ' ', ko('topik.mock'))),
-      h(
-        'ul',
-        { class: 'mock-modes' },
-        plan.modes.map((m) => h('li', null, h('span', { class: 'tag seal' }, ko('topik.' + m.mode)), h('span', { class: 'mock-info' }, ko('topik.info', { n: m.count, m: m.minutes })))),
-      ),
-      h('p', { class: 'desc' }, bi('topik.mock.d')),
-      plan.readingOnly ? h('p', { class: 'note' }, bi('topik.readingOnly')) : null,
-      h('a', { class: 'btn primary big', href: '#/exam' }, bi(st.active ? 'home.resume' : 'topik.start')),
-    ),
+    mockCard(plan, 'topik.mock.d'),
+    mockCard(plan2, 'topik2.mock.d'),
     h(
       'section',
       null,

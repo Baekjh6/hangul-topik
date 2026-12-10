@@ -371,3 +371,27 @@ test('TOPIK II 듣기 연습 은행(시범): 형식, 유형, 대본, 화면 글�
   }
   assert.ok(K.length >= 5);
 });
+
+test('TOPIK II 모의시험: 정식은 듣기·읽기 50문항씩 200점, 축소판 30문항, 급수 없음', async () => {
+  const { buildExam, canFull, grade, rngFrom } = await import('../js/exam.js');
+  const bp = json('data/topik/topik2-exam.json');
+  const bank = [...json('data/topik/topik2-listening.json'), ...json('data/topik/topik2-reading.json')];
+  const units = new Map(bank.map((u) => [u.id, u]));
+  assert.ok(canFull(bp, bank), '정식 시험을 채울 만큼 문제가 있어야 함');
+  const full = buildExam({ blueprint: bp, bank, mode: 'full', rng: rngFrom(7) });
+  assert.equal(full.short, false);
+  assert.deepEqual(full.sections.map((s) => [s.id, s.items.length, s.minutes]), [['listening', 50, 60], ['reading', 50, 70]]);
+  assert.ok(full.sections.every((s) => s.items.every((it) => it.pts === 2)));
+  assert.equal(new Set(full.sections.flatMap((s) => s.items.map((it) => it.qid))).size, 100, '같은 문항이 두 번 나오면 안 됨');
+  const all = {};
+  for (const s of full.sections) for (const it of s.items) all[it.qid] = units.get(it.unitId).questions[it.qi].answer;
+  const res = grade(full, all, (id) => units.get(id), bp);
+  assert.equal(res.converted, 200);
+  assert.equal(res.outOf, 200);
+  assert.equal(res.grade, null, '쓰기가 없으니 급수는 내지 않음');
+  const mini = buildExam({ blueprint: bp, bank, mode: 'mini', rng: rngFrom(3) });
+  assert.equal(mini.short, false);
+  assert.deepEqual(mini.sections.map((s) => s.items.length), [15, 15]);
+  const ui = json('data/ui.json');
+  for (const k of ['topik2.mock.d', 'topik2.fullNote', 'topik2.miniNote']) assert.ok(ui[k], '화면 글자 없음: ' + k);
+});

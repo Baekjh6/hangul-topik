@@ -1,0 +1,47 @@
+{
+  "id": "topik2",
+  "title": "TOPIK II",
+  "source": "실제 TOPIK II 지필시험의 듣기·읽기 문항 수(각 50문항), 시간(듣기 60분, 읽기 70분), 배점(문항당 2점, 영역당 100점)에 맞춘 앱의 연습 구성. 쓰기(100점)는 없어서 급수는 내지 않는다. 유형별 문항 수는 앱의 문제 은행에 맞춘 것으로 실제 시험의 번호 배치와 같지 않다.",
+  "totalPoints": 200,
+  "grades": [],
+  "sections": [
+    {
+      "id": "listening",
+      "minutes": 60,
+      "points": 100,
+      "groups": [
+        { "type": "K1", "from": 1, "to": 10, "points": [2], "perUnit": 1 },
+        { "type": "K2", "from": 11, "to": 20, "points": [2], "perUnit": 1 },
+        { "type": "K3", "from": 21, "to": 30, "points": [2], "perUnit": 1 },
+        { "type": "K4", "from": 31, "to": 40, "points": [2], "perUnit": 1 },
+        { "type": "K5", "from": 41, "to": 50, "points": [2], "perUnit": 2 }
+      ],
+      "mini": [
+        { "types": ["K1"], "units": 3 },
+        { "types": ["K2"], "units": 3 },
+        { "types": ["K3"], "units": 3 },
+        { "types": ["K4"], "units": 2 },
+        { "types": ["K5"], "units": 2 }
+      ]
+    },
+    {
+      "id": "reading",
+      "minutes": 70,
+      "points": 100,
+      "groups": [
+        { "type": "H1", "from": 1, "to": 12, "points": [2], "perUnit": 1 },
+        { "type": "H2", "from": 13, "to": 22, "points": [2], "perUnit": 1 },
+        { "type": "H3", "from": 23, "to": 28, "points": [2], "perUnit": 1 },
+        { "type": "H4", "from": 29, "to": 34, "points": [2], "perUnit": 1 },
+        { "type": "H5", "from": 35, "to": 50, "points": [2], "perUnit": 2 }
+      ],
+      "mini": [
+        { "types": ["H1"], "units": 4 },
+        { "types": ["H2"], "units": 3 },
+        { "types": ["H3"], "units": 2 },
+        { "types": ["H4"], "units": 2 },
+        { "types": ["H5"], "units": 2 }
+      ]
+    }
+  ]
+}

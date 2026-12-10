@@ -29,7 +29,7 @@ const ROUTES = [
   [/^\/culture\/([\w-]+)$/, cultureView],
   [/^\/topik$/, topikHome],
   [/^\/topik\/practice\/(\w+)$/, practiceView],
-  [/^\/exam$/, examView],
+  [/^\/exam(?:\/(2))?$/, examView],
   [/^\/result\/([\w-]+)$/, resultView],
   [/^\/review$/, reviewView],
   [/^\/me$/, meView],

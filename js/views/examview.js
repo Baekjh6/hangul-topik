@@ -3,11 +3,11 @@ import { h, add, clear, icon, ask, toast, mmss, dateText } from '../ui.js';
 import { bi, ko, sub } from '../i18n.js';
 import * as store from '../store.js';
 import * as tts from '../tts.js';
-import { D, getUnit, isListening, picsOf } from '../data.js';
+import { D, getUnit, isListening, picsOf, blueprintOf } from '../data.js';
 import { questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer, pageHead } from '../components.js';
 import { buildExam, grade } from '../exam.js';
 import { rerender } from '../bus.js';
-import { examPlan, topikHome } from './topik.js';
+import { examPlan, examHref, topikHome } from './topik.js';
 
 const LISTEN_LIMIT = 2;
 const MARK = ['①', '②', '③', '④'];
@@ -16,11 +16,11 @@ function flat(exam) {
   return exam.sections.flatMap((s) => s.items.map((it) => ({ ...it, sec: s.id })));
 }
 
-function rules() {
-  const plan = examPlan();
+function rules(examId) {
+  const plan = examPlan(examId);
   const choose = (mode) => {
     store.update((s) => {
-      s.settings.examMode = mode;
+      s.settings[examId === 'topik2' ? 'examMode2' : 'examMode'] = mode;
     });
     rerender();
   };
@@ -29,10 +29,11 @@ function rules() {
     const avoid = new Set(
       store
         .get()
-        .exams.slice(-3)
+        .exams.filter((e) => (e.examId || 'topik1') === examId)
+        .slice(-3)
         .flatMap((e) => flat(e).map((it) => it.unitId)),
     );
-    const exam = buildExam({ blueprint: D.blueprint, bank: D.bank, mode: plan.mode, only: plan.only, avoid });
+    const exam = buildExam({ blueprint: plan.blueprint, bank: plan.bank, mode: plan.mode, only: plan.only, avoid });
     const now = Date.now();
     store.update((s) => {
       s.active = { ...exam, id: 'e' + now.toString(36), startedAt: now, deadline: now + exam.minutes * 60000, answers: {}, plays: {}, idx: 0 };
@@ -46,7 +47,7 @@ function rules() {
     h(
       'div',
       { class: 'mock-card' },
-      h('div', { class: 'mock-top' }, h('h2', null, D.blueprint.title + ' ', ko('topik.mock')), h('span', { class: 'tag seal' }, ko('topik.' + plan.mode))),
+      h('div', { class: 'mock-top' }, h('h2', null, plan.blueprint.title + ' ', ko('topik.mock')), h('span', { class: 'tag seal' }, ko('topik.' + plan.mode))),
       plan.modes.length > 1
         ? h(
             'div',
@@ -66,16 +67,23 @@ function rules() {
         { class: 'rule-list' },
         ['exam.rule1', 'exam.rule2', plan.readingOnly ? 'topik.readingOnly' : 'exam.rule3', 'exam.rule4'].map((k) => h('li', null, bi(k))),
       ),
-      h('p', { class: 'note' }, bi(plan.mode === 'full' ? 'topik.fullNote' : 'topik.miniNote')),
+      h('p', { class: 'note' }, bi(noteKey(examId, plan.mode))),
       h('button', { class: 'btn primary big', type: 'button', onclick: start }, bi('exam.begin')),
     ),
   );
   return { el, nav: 'topik' };
 }
 
-export function examView() {
+// 결과 아래 안내 글: TOPIK II는 쓰기가 없어 급수를 내지 않는다는 말이 들어간다.
+function noteKey(examId, mode) {
+  return (examId === 'topik2' ? 'topik2.' : 'topik.') + (mode === 'full' ? 'fullNote' : 'miniNote');
+}
+
+// #/exam → TOPIK I, #/exam/2 → TOPIK II. 풀던 시험이 있으면 종류와 상관없이 그것을 이어서 푼다.
+export function examView(which) {
   const a = store.get().active;
-  if (!a) return rules();
+  if (!a) return rules(which === '2' ? 'topik2' : 'topik1');
+  const bp = blueprintOf(a.examId || 'topik1');
   const items = flat(a);
   let idx = Math.min(Math.max(0, a.idx || 0), items.length - 1);
   let ended = false;
@@ -208,7 +216,7 @@ export function examView() {
     clearInterval(timer);
     tts.stop();
     closeDialogs();
-    const res = grade(a, a.answers, getUnit, D.blueprint);
+    const res = grade(a, a.answers, getUnit, bp);
     let wordsAdded = 0;
     for (const it of items) {
       const r = recordAnswer(getUnit(it.unitId), it.qi, a.answers[it.qid] ?? null, 'exam');
@@ -281,7 +289,7 @@ export function examView() {
     h(
       'header',
       { class: 'exam-bar' },
-      h('div', { class: 'exam-title' }, h('b', null, D.blueprint.title), secEl, a.mode === 'mini' ? h('span', { class: 'tag seal' }, ko('topik.mini')) : null),
+      h('div', { class: 'exam-title' }, h('b', null, bp.title), secEl, a.mode === 'mini' ? h('span', { class: 'tag seal' }, ko('topik.mini')) : null),
       h('div', { class: 'exam-time' }, icon('clock'), timerEl),
       h('div', { class: 'exam-actions' }, sheetBtn, h('button', { class: 'btn', type: 'button', onclick: quit }, ko('exam.quit')), h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, ko('exam.submit'))),
     ),
@@ -325,6 +333,7 @@ export function resultView(id) {
   const rec = store.get().exams.find((e) => e.id === id);
   if (!rec) return topikHome();
   const res = rec.result;
+  const examId = rec.examId || 'topik1';
   const items = flat(rec);
   const gradeText = res.grade == null ? null : res.grade > 0 ? ko('result.grade.n', { n: res.grade }) : ko('result.grade.0');
 
@@ -335,7 +344,7 @@ export function resultView(id) {
     h(
       'section',
       { class: 'score-sheet' },
-      h('p', { class: 'score-date' }, dateText(rec.at), ' ', h('span', { class: 'tag seal' }, ko(rec.mode === 'full' ? 'topik.full' : 'topik.mini'))),
+      h('p', { class: 'score-date' }, dateText(rec.at), ' ', h('span', { class: 'tag seal' }, blueprintOf(examId).title + ' ' + ko(rec.mode === 'full' ? 'topik.full' : 'topik.mini'))),
       h('p', { class: 'score-label' }, bi(rec.mode === 'full' ? 'result.scoreFull' : 'result.score'), h('span', { class: 'tag' }, ko('result.ref'))),
       h('p', { class: 'score-big' }, h('b', null, res.converted), h('span', null, ' / ' + res.outOf)),
       gradeText ? h('p', { class: 'score-grade' }, bi('result.grade'), h('b', null, gradeText), h('span', { class: 'tag' }, ko('result.ref'))) : null,
@@ -345,9 +354,9 @@ export function resultView(id) {
         res.sections.map((s) => h('div', { class: 'score-sec' }, bi('topik.' + s.id), h('b', null, `${s.converted} / ${s.outOf}`), h('span', null, `${s.correct} / ${s.count}`))),
       ),
       h('p', { class: 'desc' }, bi('result.correct', { n: res.count, c: res.correct })),
-      h('p', { class: 'note' }, bi(rec.mode === 'full' ? 'topik.fullNote' : 'topik.miniNote')),
+      h('p', { class: 'note' }, bi(noteKey(examId, rec.mode))),
       res.wrong.length ? h('p', { class: 'note' }, bi('result.saved', { n: res.wrong.length, w: rec.wordsAdded || 0 })) : null,
-      h('div', { class: 'btn-row' }, h('a', { class: 'btn', href: '#/me/wrong' }, bi('result.toWrong')), h('a', { class: 'btn primary', href: '#/exam' }, bi('result.again'))),
+      h('div', { class: 'btn-row' }, h('a', { class: 'btn', href: '#/me/wrong' }, bi('result.toWrong')), h('a', { class: 'btn primary', href: examHref(examId) }, bi('result.again'))),
     ),
     h('h2', null, bi('result.review')),
     h(
