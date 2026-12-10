@@ -2,7 +2,7 @@
 // 인터넷이 되면 새 파일을 먼저 받고, 안 되면 저장해 둔 파일을 쓴다.
 // 중급부터의 단원 파일(levels.json의 lazy 단계)은 이 목록에 넣지 않는다. 그 단계를 처음 열 때 받아 저장한다.
 // 파일을 고치면 VERSION 숫자를 올린다. js/version.js의 값도 같이 올린다(node --test tests/ 가 목록과 두 값을 검사한다).
-const VERSION = 'v47-2026-12-10';
+const VERSION = 'v48-2026-12-10';
 const CACHE = 'hangul-topik-' + VERSION;
 const FILES = [
   './',
