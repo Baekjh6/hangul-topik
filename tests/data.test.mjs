@@ -395,3 +395,47 @@ test('TOPIK II 모의시험: 정식은 듣기·읽기 50문항씩 200점, 축소
   const ui = json('data/ui.json');
   for (const k of ['topik2.mock.d', 'topik2.fullNote', 'topik2.miniNote']) assert.ok(ui[k], '화면 글자 없음: ' + k);
 });
+
+test('TOPIK II 쓰기 연습: 문제 형식, 모범 답안 길이와 말투, 화면 글자', async () => {
+  const { charCount, talkEndings } = await import('../js/views/write.js');
+  assert.equal(charCount('가 나\n다'), 4, '띄어쓰기는 세고 줄바꿈은 세지 않음');
+  assert.equal(talkEndings('좋아요. 좋다. 합니다.\n그렇습니다'), 3);
+  const W = json('data/topik/topik2-writing.json');
+  const ui = json('data/ui.json');
+  const L = ['ko', 'vi', 'th', 'my', 'lo', 'en'];
+  for (const [k, t] of Object.entries(W.types)) {
+    for (const l of L) assert.ok(t.name[l] && t.guide[l], k + ': 이름·안내 ' + l);
+    for (const c of t.checks) for (const l of L) assert.ok(ui['write.chk.' + c] && ui['write.chk.' + c][l], '점검 글자 없음: ' + c + ' ' + l);
+  }
+  const ids = new Set();
+  for (const it of W.items) {
+    const t = W.types[it.type];
+    assert.ok(t, it.id + ': 모르는 유형');
+    assert.ok(/^t2-W[1-4]-\d{2}$/.test(it.id) && !ids.has(it.id), it.id + ': id');
+    ids.add(it.id);
+    assert.ok(it.words.length >= 3, it.id + ': 단어');
+    for (const w of it.words) for (const l of L) assert.ok(w[l], it.id + ' ' + w.ko + ': ' + l);
+    if (it.blanks) {
+      assert.deepEqual(it.blanks.map((b) => b.mark), ['㉠', '㉡'], it.id);
+      for (const b of it.blanks) assert.ok(it.text.includes(`( ${b.mark} )`) && b.model, it.id + ': 빈칸 ' + b.mark);
+      if (it.type === 'W2') for (const b of it.blanks) assert.equal(talkEndings(b.model), 0, it.id + ': 52번 답은 -다 글말');
+      if (it.type === 'W1') for (const b of it.blanks) assert.ok(/니다$/.test(b.model), it.id + ': 51번 답은 -습니다 말투');
+    } else {
+      const n = charCount(it.model);
+      assert.ok(n >= t.range[0] && n <= t.range[1], `${it.id}: 모범 답안 ${n}자`);
+      assert.equal(talkEndings(it.model), 0, it.id + ': 모범 답안에 -요/-습니다');
+    }
+    if (it.type === 'W3') assert.ok(it.chart && it.chart.series.every((s) => s.values.length === it.chart.labels.length), it.id + ': 자료');
+    if (it.type === 'W4') assert.equal(it.points.length, 3, it.id + ': 질문 세 개');
+  }
+  for (const k of ['W1', 'W2', 'W3', 'W4']) assert.ok(W.items.filter((it) => it.type === k).length >= 3, k + ' 문제 수');
+  for (const k of ['topik.writing2', 'topik.writing2.d', 'write.done', 'write.paper', 'write.model', 'write.send', 'write.talk', 'write.count']) assert.ok(ui[k], '화면 글자 없음: ' + k);
+});
+
+test('기록 합치기: 쓰기 연습은 더 새로운 쪽을 고른다', async () => {
+  const store = await import('../js/store.js');
+  const a = store.normalize({ writing: { x: { text: 'old', at: 1 }, y: { text: 'mine', at: 5 } } });
+  const m = store.merge(a, { writing: { x: { text: 'new', at: 2 }, y: { text: 'theirs', at: 3 }, z: { text: 'z', at: 1 } } });
+  assert.deepEqual([m.writing.x.text, m.writing.y.text, m.writing.z.text], ['new', 'mine', 'z']);
+  assert.deepEqual(store.normalize({}).writing, {});
+});

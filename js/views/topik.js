@@ -7,6 +7,7 @@ import { D, typeInfo, isListening, picsOf, blueprintOf, bankOf } from '../data.j
 import { pageHead, trEl, questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer } from '../components.js';
 import { buildExam, canFull, byType, shuffle } from '../exam.js';
 import { ttsBanner } from './home.js';
+import { writeRows } from './write.js';
 
 // 볼 수 있는 시험 종류(modes)와 지금 고른 것. 문제 은행이 실제 시험만큼 차면 정식도 고를 수 있다.
 // examId: 'topik1' 또는 'topik2'. 시험 종류마다 고른 모드(정식/축소판)를 따로 기억한다.
@@ -109,6 +110,7 @@ export function topikHome() {
       h('p', { class: 'desc' }, bi('topik.listening2.d')),
       h('ul', { class: 'rows' }, typeRows(D.blueprint.topik2listening.groups)),
     ),
+    h('section', null, h('h2', null, bi('topik.writing2')), h('p', { class: 'desc' }, bi('topik.writing2.d')), h('ul', { class: 'rows' }, writeRows())),
     h('section', null, h('h2', null, bi('topik.history')), historyList(3)),
     h(
       'section',

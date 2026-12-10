@@ -13,6 +13,7 @@ function blank() {
     wrong: {}, // 문제 id → {unitId, qi, src, chosen, count, at, solved}
     words: {}, // 한국어 단어 → {ko, vi, th, my, lo, en, src, at, known}
     active: null, // 풀고 있는 시험
+    writing: {}, // 쓰기 연습 문제 id → {text | blanks, shown, paper, checks, at}
     updatedAt: 0,
   };
 }
@@ -32,6 +33,7 @@ export function normalize(s) {
     exams: Array.isArray(s.exams) ? s.exams : [],
     wrong: s.wrong && typeof s.wrong === 'object' ? s.wrong : {},
     words: s.words && typeof s.words === 'object' ? s.words : {},
+    writing: s.writing && typeof s.writing === 'object' ? s.writing : {},
   };
 }
 
@@ -168,6 +170,10 @@ export function merge(local, incoming) {
   for (const [k, v] of Object.entries(b.words)) {
     const cur = a.words[k];
     if (!cur || (v.at || 0) > (cur.at || 0)) a.words[k] = v;
+  }
+  for (const [k, v] of Object.entries(b.writing)) {
+    const cur = a.writing[k];
+    if (!cur || (v.at || 0) > (cur.at || 0)) a.writing[k] = v;
   }
   return a;
 }

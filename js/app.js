@@ -12,6 +12,7 @@ import { talkList, talkView, wordSetView } from './views/talk.js';
 import { cultureList, cultureView } from './views/culture.js';
 import { topikHome, practiceView } from './views/topik.js';
 import { examView, resultView } from './views/examview.js';
+import { writeView } from './views/write.js';
 import { meView, reviewView } from './views/me.js';
 
 const ROUTES = [
@@ -29,6 +30,7 @@ const ROUTES = [
   [/^\/culture\/([\w-]+)$/, cultureView],
   [/^\/topik$/, topikHome],
   [/^\/topik\/practice\/(\w+)$/, practiceView],
+  [/^\/topik\/write\/(W\d)(?:\/(\d+))?$/, writeView],
   [/^\/exam(?:\/(2))?$/, examView],
   [/^\/result\/([\w-]+)$/, resultView],
   [/^\/review$/, reviewView],

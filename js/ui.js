@@ -49,6 +49,7 @@ const PATHS = {
   play: 'M8 5l11 7-11 7z',
   sheet: 'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16',
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  share: 'M12 15V3M7 8l5-5 5 5M5 12v8h14v-8',
 };
 
 export function icon(name, cls = '') {

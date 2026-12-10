@@ -10,6 +10,7 @@ export const D = {
   wordsets: [], // 낱말 모음(회화 묶음에 딸린 단어 목록)
   culture: [], // 한국 문화 읽을거리
   blueprint: null,
+  writing: null, // TOPIK II 쓰기 연습(data/topik/topik2-writing.json)
   blueprint2: null, // TOPIK II 모의시험 구성표(data/topik/topik2-exam.json)
   bank: [], // TOPIK I 문제 묶음
   bank2: [], // TOPIK II 문제 묶음(읽기·듣기, 연습용)
@@ -38,7 +39,7 @@ async function getJson(path) {
 }
 
 export async function loadData() {
-  const [ui, hangul, levels, dialogues, wordsets, culture, blueprint, listening, reading, reading2, listening2, blueprint2] = await Promise.all([
+  const [ui, hangul, levels, dialogues, wordsets, culture, blueprint, listening, reading, reading2, listening2, blueprint2, writing] = await Promise.all([
     getJson('data/ui.json'),
     getJson('data/hangul.json'),
     getJson('data/levels.json'),
@@ -51,8 +52,9 @@ export async function loadData() {
     getJson('data/topik/topik2-reading.json'),
     getJson('data/topik/topik2-listening.json'),
     getJson('data/topik/topik2-exam.json'),
+    getJson('data/topik/topik2-writing.json'),
   ]);
-  Object.assign(D, { ui, hangul, levels, dialogues, wordsets, culture, blueprint, blueprint2 });
+  Object.assign(D, { ui, hangul, levels, dialogues, wordsets, culture, blueprint, blueprint2, writing });
   D.bank = [...listening, ...reading];
   D.units = new Map();
   D.bank2 = [...listening2, ...reading2];

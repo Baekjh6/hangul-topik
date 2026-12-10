@@ -1990,3 +1990,176 @@ dialog.ask > * + * {
     scroll-behavior: auto !important;
   }
 }
+
+/* TOPIK II 쓰기 연습 */
+.write > * + * {
+  margin-top: 0.9rem;
+}
+.w-nav {
+  display: flex;
+  gap: 0.4rem;
+}
+.w-dot {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  font-weight: 800;
+  color: var(--ink2);
+  text-decoration: none;
+  background: var(--sheet);
+}
+.w-dot.done {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+.w-dot.cur {
+  border-color: var(--indigo);
+  color: #fff;
+  background: var(--indigo);
+}
+.w-problem > * + * {
+  margin-top: 0.7rem;
+}
+.w-points {
+  margin-top: 0.6rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.w-chart {
+  margin: 0;
+  padding: 0.8rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink);
+}
+.w-chart figcaption {
+  display: grid;
+  gap: 0.15rem;
+  text-align: center;
+}
+.w-chart figcaption span,
+.w-src {
+  font-size: 0.85rem;
+  color: var(--ink3);
+}
+.w-chart-svg svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: 0.4rem auto 0;
+}
+.w-note {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px dashed var(--ink3);
+}
+.w-note ul {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.w-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.w-clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+.w-clock.over {
+  color: var(--seal);
+}
+.w-answer {
+  display: grid;
+  gap: 0.5rem;
+}
+.w-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1.5px solid var(--ink3);
+  border-radius: 4px;
+  resize: vertical;
+}
+.w-input:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 1px;
+}
+.w-blank-row {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  align-items: start;
+  gap: 0.4rem;
+}
+.w-blank-row b {
+  padding-top: 0.7rem;
+  font-size: 1.1rem;
+}
+.w-count {
+  font-weight: 700;
+  color: var(--ink2);
+}
+.w-count.ok {
+  color: var(--ok);
+}
+.w-count.low,
+.w-count.over {
+  color: var(--seal);
+}
+.w-warn:empty {
+  display: none;
+}
+.w-saved {
+  font-size: 0.85rem;
+  color: var(--ink3);
+}
+.w-after > * + * {
+  margin-top: 0.7rem;
+}
+.w-model {
+  padding: 0.85rem 1rem;
+  background: var(--ok-soft);
+  border-left: 4px solid var(--ok);
+}
+.w-model p + p {
+  margin-top: 0.4rem;
+}
+.w-alts {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink2);
+}
+.w-useful {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.w-useful li {
+  padding: 0.25rem 0.6rem;
+  background: var(--indigo-soft);
+  border-radius: 999px;
+}
+.w-checks {
+  display: grid;
+  gap: 0.45rem;
+}
+.w-checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.w-checks input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  flex: none;
+}
