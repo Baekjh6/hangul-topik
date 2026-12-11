@@ -14,11 +14,13 @@ export function charCount(text) {
 }
 
 // 글말(-다)로 써야 하는 문제에서 '-요', '-습니다'로 끝난 문장 수
+// '-니다'는 앞 글자가 '습'이거나 받침 ㅂ(합니다, 갑니다)일 때만 센다. '아니다'는 글말이다.
+const hasBieup = (ch) => { const c = ch.charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 === 17; };
 export function talkEndings(text) {
   return String(text || '')
     .split(/(?<=[.!?])\s+|\n+/)
     .map((s) => s.trim().replace(/[.!?'"’”)\s]+$/, ''))
-    .filter((s) => /(요|니다)$/.test(s)).length;
+    .filter((s) => /요$/.test(s) || (/.니다$/.test(s) && hasBieup(s.slice(-3, -2)))).length;
 }
 
 export function writeItems(type) {

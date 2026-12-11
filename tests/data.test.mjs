@@ -400,6 +400,7 @@ test('TOPIK II 쓰기 연습: 문제 형식, 모범 답안 길이와 말투, 화
   const { charCount, talkEndings } = await import('../js/views/write.js');
   assert.equal(charCount('가 나\n다'), 4, '띄어쓰기는 세고 줄바꿈은 세지 않음');
   assert.equal(talkEndings('좋아요. 좋다. 합니다.\n그렇습니다'), 3);
+  assert.equal(talkEndings('그런 것은 아니다. 갑니다. 먹었습니다. 어니다'), 2, "'아니다'는 글말이라 세지 않음");
   const W = json('data/topik/topik2-writing.json');
   const ui = json('data/ui.json');
   const L = ['ko', 'vi', 'th', 'my', 'lo', 'en'];
