@@ -1997,11 +1997,13 @@ dialog.ask > * + * {
 }
 .w-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 .w-dot {
   display: grid;
   place-items: center;
+  flex: none;
   width: 2.2rem;
   height: 2.2rem;
   border: 1.5px solid var(--line);
