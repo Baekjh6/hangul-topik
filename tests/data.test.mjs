@@ -397,7 +397,7 @@ test('TOPIK II 모의시험: 정식은 듣기·읽기 50문항씩 200점, 축소
 });
 
 test('TOPIK II 쓰기 연습: 문제 형식, 모범 답안 길이와 말투, 화면 글자', async () => {
-  const { charCount, talkEndings } = await import('../js/views/write.js');
+  const { charCount, chartMarkup, talkEndings } = await import('../js/views/write.js');
   assert.equal(charCount('가 나\n다'), 4, '띄어쓰기는 세고 줄바꿈은 세지 않음');
   assert.equal(talkEndings('좋아요. 좋다. 합니다.\n그렇습니다'), 3);
   assert.equal(talkEndings('그런 것은 아니다. 갑니다. 먹었습니다. 어니다'), 2, "'아니다'는 글말이라 세지 않음");
@@ -427,6 +427,7 @@ test('TOPIK II 쓰기 연습: 문제 형식, 모범 답안 길이와 말투, 화
       assert.equal(talkEndings(it.model), 0, it.id + ': 모범 답안에 -요/-습니다');
     }
     if (it.type === 'W3') assert.ok(it.chart && it.chart.series.every((s) => s.values.length === it.chart.labels.length), it.id + ': 자료');
+    if (it.type === 'W3') assert.equal((chartMarkup(it.chart).match(/<circle|<rect [^>]*rx=/g) || []).length, it.chart.series.length * it.chart.labels.length, it.id + ': 그래프에 모든 값이 그려진다');
     if (it.type === 'W4') assert.equal(it.points.length, 3, it.id + ': 질문 세 개');
   }
   for (const k of ['W1', 'W2', 'W3', 'W4']) assert.ok(W.items.filter((it) => it.type === k).length >= 3, k + ' 문제 수');

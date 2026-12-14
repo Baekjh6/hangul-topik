@@ -42,7 +42,8 @@ function chartText(c) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // 막대그래프와 꺾은선그래프. 숫자를 그래프 위에 적어서 읽기 쉽게 한다.
-function chartSvg(c) {
+// 그래프 그림(문자열). 꺾은선은 계열마다 선 하나씩 그린다.
+export function chartMarkup(c) {
   const W = 340;
   const H = 210;
   const top = 26;
@@ -54,11 +55,13 @@ function chartSvg(c) {
   const color = ['var(--indigo)', 'var(--seal)'];
   let g = `<line x1="8" y1="${base}" x2="${W - 8}" y2="${base}" stroke="var(--ink3)" stroke-width="1"/>`;
   if (c.kind === 'line') {
-    const s = c.series[0];
-    const pts = s.values.map((v, i) => [x0(i) + slot / 2, y(v)]);
-    g += `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${color[0]}" stroke-width="2.5"/>`;
-    pts.forEach(([px, py], i) => {
-      g += `<circle cx="${px}" cy="${py}" r="4.5" fill="${color[0]}"/><text x="${px}" y="${py - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${s.values[i]}${esc(c.unit)}</text>`;
+    const many = c.series.length > 1;
+    c.series.forEach((s, k) => {
+      const pts = s.values.map((v, i) => [x0(i) + slot / 2, y(v)]);
+      g += `<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${color[k % 2]}" stroke-width="2.5"/>`;
+      pts.forEach(([px, py], i) => {
+        g += `<circle cx="${px}" cy="${py}" r="4.5" fill="${color[k % 2]}"/><text x="${px}" y="${py - 10}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${s.values[i]}${many ? '' : esc(c.unit)}</text>`;
+      });
     });
   } else {
     const n = c.series.length;
@@ -78,13 +81,26 @@ function chartSvg(c) {
       g += `<text x="${x0(i) + slot / 2}" y="${base + 17 + j * 15}" text-anchor="middle" font-size="12.5" fill="var(--ink2)">${esc(t)}</text>`;
     });
   });
+  // 범례는 이름 길이만큼 자리를 잡아 오른쪽 끝에 맞춘다
+  let lx = W - 4;
   const legend =
     c.series.length > 1
-      ? c.series.map((s, k) => `<rect x="${W - 120 + k * 58}" y="4" width="11" height="11" fill="${color[k % 2]}"/><text x="${W - 105 + k * 58}" y="14" font-size="12" fill="var(--ink2)">${esc(s.name)}</text>`).join('')
+      ? c.series
+          .map((s, k) => [s, k])
+          .reverse()
+          .map(([s, k]) => {
+            lx -= Math.max(58, 27 + s.name.length * 12);
+            return `<rect x="${lx}" y="4" width="11" height="11" fill="${color[k % 2]}"/><text x="${lx + 15}" y="14" font-size="12" fill="var(--ink2)">${esc(s.name)}</text>`;
+          })
+          .join('')
       : '';
-  const unit = c.kind === 'line' ? '' : `<text x="10" y="14" font-size="12" fill="var(--ink3)">(단위: ${esc(c.unit)})</text>`;
+  const unit = c.kind === 'line' && c.series.length === 1 ? '' : `<text x="10" y="14" font-size="12" fill="var(--ink3)">(단위: ${esc(c.unit)})</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${unit}${legend}${g}</svg>`;
+}
+
+function chartSvg(c) {
   const box = h('div', { class: 'w-chart-svg' });
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${unit}${legend}${g}</svg>`;
+  box.innerHTML = chartMarkup(c);
   return box;
 }
 
