@@ -88,7 +88,7 @@ export function paperSection(title, sec, { answers, onChoose, listen } = {}) {
   const byQid = new Map();
   const first = sec.items[0];
   const last = sec.items[sec.items.length - 1];
-  const blocks = paperBlocks(sec.items).map((b) => {
+  const blocks = paperBlocks(sec.items, (type) => typeInfo(type).inst.ko).map((b) => {
     const range = b.items.length > 1 ? `[${b.items[0].no}~${b.items[b.items.length - 1].no}]` : `[${b.items[0].no}]`;
     const unit = b.unitId ? getUnit(b.unitId) : null;
     const opt = { pts: b.pts == null, answers, onChoose, listen, set: !!unit };

@@ -2578,3 +2578,16 @@ a.seg-btn {
 .passage u {
   text-underline-offset: 0.25em;
 }
+/* 도표 문제(읽기 10번) */
+.passage-chart {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0.8rem;
+}
+.sheet-paper .passage-chart .w-chart-svg svg {
+  max-width: 340px;
+}
+/* 시험지에서는 번역이 붙은 안내 줄을 빼고, 한국어만 보이게 한다 */
+.sheet-paper .passage-chart .w-src {
+  display: none;
+}

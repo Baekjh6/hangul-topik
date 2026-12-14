@@ -187,13 +187,14 @@ export function grade(exam, answers, getUnit, blueprint) {
 }
 
 // 시험지 모양: 이어지는 같은 유형을 "※ [1~4] 지시문" 한 덩어리로 묶는다. 한 지문에 물음이 둘인 묶음은 따로 한 덩어리가 된다.
+// instOf: 유형이 달라도 지시문이 같으면 한 덩어리로 본다(읽기 9~12번의 글과 도표).
 // pts: 덩어리 안의 배점이 모두 같으면 그 값, 다르면 null(문항마다 적는다).
-export function paperBlocks(items) {
+export function paperBlocks(items, instOf = (type) => type) {
   const out = [];
   for (const it of items) {
     const last = out[out.length - 1];
     const isSet = items.filter((x) => x.unitId === it.unitId).length > 1;
-    if (last && (isSet ? last.unitId === it.unitId : !last.unitId && last.type === it.type)) last.items.push(it);
+    if (last && (isSet ? last.unitId === it.unitId : !last.unitId && instOf(last.type) === instOf(it.type))) last.items.push(it);
     else out.push({ type: it.type, unitId: isSet ? it.unitId : null, items: [it] });
   }
   for (const b of out) b.pts = b.items.every((x) => x.pts === b.items[0].pts) ? b.items[0].pts : null;

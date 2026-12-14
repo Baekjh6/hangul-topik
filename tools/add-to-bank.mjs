@@ -23,6 +23,7 @@ function unitText(u) {
     out.push('    ],');
   } else {
     out.push(`    "passage": ${J(u.passage)},`, `    "box": ${J(u.box)},`);
+    if (u.chart) out.push(`    "chart": ${J(u.chart)},`);
   }
   out.push('    "questions": [');
   u.questions.forEach((q, i) => {

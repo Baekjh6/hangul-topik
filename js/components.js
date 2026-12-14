@@ -1,4 +1,5 @@
 // 여러 화면에서 같이 쓰는 부품: 한글+번역 줄, 듣기 버튼, 문제 보기, 해설.
+import { chartEl } from './chart.js';
 import { h, icon, toast } from './ui.js';
 import { pick, getLang, ko, sub, bi } from './i18n.js';
 import { fill, fillParts } from './personalize.js';
@@ -86,7 +87,9 @@ export function passageEl(unit) {
   if (!unit.passage) return null;
   // 빈칸 괄호는 줄 끝에서 갈라지지 않게 하고, _밑줄_ : 실제 시험의 "밑줄 친 부분"
   const parts = unit.passage.replace(/\(( +|\s[㉠-㉣]\s)\)/g, (m) => m.replace(/ /g, '\u00a0')).split(/_([^_]+)_/);
-  return h('div', { class: 'passage' + (unit.box ? ' box' : '') + (['H7', 'H8'].includes(unit.type) ? ' poster' : '') }, parts.map((t, i) => (i % 2 ? h('u', null, t) : t)));
+  const el = h('div', { class: 'passage' + (unit.box ? ' box' : '') + (['H7', 'H8'].includes(unit.type) ? ' poster' : '') }, parts.map((t, i) => (i % 2 ? h('u', null, t) : t)));
+  // 도표 문제: 글 아래에 그래프를 그린다.
+  return unit.chart ? h('div', { class: 'passage-chart' }, el, chartEl(unit.chart)) : el;
 }
 
 const WHO = { M: '남자', F: '여자', N: '안내' };

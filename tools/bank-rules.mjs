@@ -2,7 +2,7 @@
 // 어긴 것을 글로 돌려준다. 자동 검사(tests/)와 tools/check-batch.mjs가 같이 쓴다.
 
 export const LANGS = ['ko', 'vi', 'th', 'my', 'lo', 'en'];
-const KEYS = ['id', 'type', 'script', 'passage', 'box', 'questions', 'vocab'];
+const KEYS = ['id', 'type', 'script', 'passage', 'box', 'chart', 'questions', 'vocab'];
 const MARKS = ['㉠', '㉡', '㉢', '㉣'];
 const SEQ = ['가', '나', '다', '라'];
 
@@ -118,7 +118,10 @@ export function unitProblems(u, blueprint) {
       if (count(p, '( ㉠ )') !== 1) bad('빈칸 "( ㉠ )"이 꼭 하나');
       if (qs[0] && qs[0].q !== BLANK_Q) bad(`첫 물음은 "${BLANK_Q}"`);
     }
-    if ((u.type === 'H6') !== /_/.test(p) || (u.type === 'H6' && !/^[^_]*_[^_]+_[^_]*$/.test(p))) bad('밑줄(_…_)은 H6에 꼭 하나');
+    const under = ['H6', 'H12'].includes(u.type);
+    if (under !== /_/.test(p) || (under && !/^[^_]*_[^_]+_[^_]*$/.test(p))) bad('밑줄(_…_)은 H6·H12에 꼭 하나');
+    if ((u.type === 'H13') !== !!u.chart) bad('도표(chart)는 H13에만, 꼭 있어야 함');
+    if (u.chart && !(u.chart.title && u.chart.unit && (u.chart.series || []).length && u.chart.series.every((s) => s.values.length === u.chart.labels.length))) bad('도표 형식');
     if (['H7', 'H8'].includes(u.type) && u.box !== true) bad('안내문·기사 제목 유형은 box: true');
     if (u.type === 'H11') {
       if (count(p, '( ㉠ )') !== 1) bad('빈칸 "( ㉠ )"이 꼭 하나');
