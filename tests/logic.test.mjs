@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { nativeAge, fill, fillParts, particleProblems } from '../js/personalize.js';
 import * as store from '../js/store.js';
-import { buildExam, grade, canFull, rngFrom, gradeFor, slotType, byType } from '../js/exam.js';
+import { paperBlocks, buildExam, grade, canFull, rngFrom, gradeFor, slotType, byType } from '../js/exam.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = (p) => JSON.parse(readFileSync(path.join(root, p), 'utf8'));
@@ -164,6 +164,22 @@ test('축소판 모의시험: 문항 수와 시간이 같은 비율로 줄고, �
   for (const it of R.items) assert.ok(it.type.startsWith('R'));
   // 한 묶음의 문제는 붙어 있어야 한다.
   for (let i = 1; i < all.length; i++) if (all[i].qi > 0) assert.equal(all[i - 1].unitId, all[i].unitId);
+});
+
+test('시험지 모양: 같은 유형은 한 덩어리, 두 물음 묶음은 따로, 문항은 빠짐없이 한 번씩', () => {
+  const exam = buildExam({ blueprint, bank, mode: 'full', rng: rngFrom(3) });
+  for (const sec of exam.sections) {
+    const blocks = paperBlocks(sec.items);
+    assert.deepEqual(blocks.flatMap((b) => b.items.map((x) => x.no)), sec.items.map((x) => x.no));
+    for (const b of blocks) {
+      assert.ok(b.items.every((x) => x.type === b.type));
+      if (b.unitId) assert.ok(b.items.length === 2 && b.items.every((x) => x.unitId === b.unitId));
+      if (b.pts != null) assert.ok(b.items.every((x) => x.pts === b.pts));
+    }
+  }
+  // 실제 시험처럼 듣기는 1~4번이 첫 덩어리이고 배점이 섞여 있어 문항마다 점수를 적는다.
+  const [first] = paperBlocks(exam.sections[0].items);
+  assert.deepEqual([first.items.length, first.pts], [4, null]);
 });
 
 test('다시 풀면 문제가 새로 뽑히고, 직전에 푼 묶음은 뒤로 밀린다', () => {

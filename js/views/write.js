@@ -27,7 +27,7 @@ export function writeItems(type) {
   return (D.writing ? D.writing.items : []).filter((it) => it.type === type);
 }
 
-function instText(t, it) {
+export function instText(t, it) {
   return t.inst.replace('{topic}', it.topic || '');
 }
 
@@ -104,7 +104,7 @@ function chartSvg(c) {
   return box;
 }
 
-function chartEl(c) {
+export function chartEl(c) {
   return h(
     'figure',
     { class: 'w-chart' },

@@ -91,6 +91,8 @@ export function buildExam({ blueprint, bank, mode = 'mini', rng = Math.random, a
 
   for (const sec of blueprint.sections) {
     if (only && !only.includes(sec.id)) continue;
+    // TOPIK II 읽기는 실제 시험처럼 1번부터 다시 센다(구성표의 번호가 1에서 시작하는 영역).
+    if (sec.groups[0].from === 1) no = 0;
     const fullCount = sec.groups.reduce((s, g) => s + (g.to - g.from + 1), 0);
     const plan =
       mode === 'full'
@@ -129,7 +131,7 @@ export function buildExam({ blueprint, bank, mode = 'mini', rng = Math.random, a
     short,
     sections,
     minutes: sections.reduce((s, x) => s + x.minutes, 0),
-    count: no,
+    count: sections.reduce((s, x) => s + x.items.length, 0),
   };
 }
 
@@ -182,4 +184,18 @@ export function grade(exam, answers, getUnit, blueprint) {
     count,
     wrong,
   };
+}
+
+// 시험지 모양: 이어지는 같은 유형을 "※ [1~4] 지시문" 한 덩어리로 묶는다. 한 지문에 물음이 둘인 묶음은 따로 한 덩어리가 된다.
+// pts: 덩어리 안의 배점이 모두 같으면 그 값, 다르면 null(문항마다 적는다).
+export function paperBlocks(items) {
+  const out = [];
+  for (const it of items) {
+    const last = out[out.length - 1];
+    const isSet = items.filter((x) => x.unitId === it.unitId).length > 1;
+    if (last && (isSet ? last.unitId === it.unitId : !last.unitId && last.type === it.type)) last.items.push(it);
+    else out.push({ type: it.type, unitId: isSet ? it.unitId : null, items: [it] });
+  }
+  for (const b of out) b.pts = b.items.every((x) => x.pts === b.items[0].pts) ? b.items[0].pts : null;
+  return out;
 }

@@ -61,7 +61,7 @@ test('화면 글자: 모든 항목에 여섯 언어가 있고, 코드가 쓰는 
   for (const f of walk('js')) {
     const src = read(f);
     for (const m of src.matchAll(/\b(?:ko|sub|bi)\(\s*'([\w.]+)'/g)) used.add(m[1]);
-    for (const m of src.matchAll(/'((?:nav|start|home|tts|hangul|quiz|learn|level|unit|word|talk|culture|topik|history|practice|exam|result|me|words|wrong|review|set)\.[\w.]+)'/g)) used.add(m[1]);
+    for (const m of src.matchAll(/'((?:nav|start|home|tts|hangul|quiz|learn|level|unit|word|talk|culture|topik|history|practice|exam|paper|result|me|words|wrong|review|set)\.[\w.]+)'/g)) used.add(m[1]);
   }
   for (const k of used) {
     if (k.endsWith('.')) {

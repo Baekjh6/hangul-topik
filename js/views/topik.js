@@ -68,6 +68,7 @@ export function topikHome() {
       h('p', { class: 'desc' }, bi(desc)),
       p.readingOnly ? h('p', { class: 'note' }, bi('topik.readingOnly')) : null,
       h('a', { class: 'btn primary big', href: activeId ? '#/exam' : examHref(p.examId) }, bi(activeId === p.examId ? 'home.resume' : 'topik.start')),
+      h('a', { class: 'btn', href: '#/paper/' + (p.examId === 'topik2' ? 2 : 1) }, bi('paper.title')),
     );
   const typeRows = (groups) =>
     groups

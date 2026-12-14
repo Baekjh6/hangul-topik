@@ -2165,3 +2165,408 @@ dialog.ask > * + * {
   margin-top: 0.15rem;
   flex: none;
 }
+
+/* 시험지 모양: 모의시험 화면과 인쇄용 시험지 */
+.sheet-paper {
+  padding: 1.1rem 0.9rem 1.6rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: #111;
+}
+.p-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px double #111;
+  font-size: 0.75rem;
+}
+.sheet-paper h2 {
+  display: block;
+  text-align: center;
+}
+.p-head h2 {
+  flex: 1;
+  text-align: center;
+  font-size: 1.15rem;
+  white-space: pre-wrap;
+}
+.p-head-l,
+.p-head-r {
+  flex: 0 0 5.6em;
+}
+.p-head-r {
+  text-align: right;
+}
+.p-block {
+  margin-top: 1.6rem;
+}
+.p-inst {
+  white-space: pre-wrap;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.p-ex {
+  margin: 0.7rem 0 0.3rem;
+  padding: 0.6rem 0.9rem 0.7rem;
+  border: 1px solid #111;
+}
+.p-ex p {
+  white-space: pre-wrap;
+}
+.p-ex-t {
+  text-align: center;
+  font-size: 0.85rem;
+}
+.p-ex-opts,
+.p-opts {
+  display: grid;
+  gap: 0.15rem 1rem;
+}
+.p-ex-opts {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+.p-ex-opts.two,
+.p-opts.two {
+  grid-template-columns: 1fr 1fr;
+}
+.p-item {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.9rem 0 0.4rem;
+  scroll-margin-top: 7.5rem;
+}
+.p-no {
+  flex: none;
+  min-width: 1.7em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.p-body {
+  flex: 1;
+  min-width: 0;
+}
+.p-body > * + * {
+  margin-top: 0.4rem;
+}
+.p-q {
+  font-weight: 500;
+  white-space: pre-wrap;
+}
+.p-pts {
+  margin-left: 0.4em;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.sheet-paper .passage {
+  font-size: 1rem;
+  line-height: 1.75;
+  font-weight: 400;
+}
+.p-block > .passage {
+  margin-top: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #111;
+}
+.sheet-paper .passage.box {
+  border: 1px solid #111;
+}
+.p-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.4rem 0.2rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.p-opt {
+  min-height: 2.75rem;
+  align-items: center;
+}
+button.p-opt:focus-visible {
+  outline: 2px solid var(--indigo);
+}
+.p-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  border: 1px solid #111;
+  border-radius: 50%;
+  font-size: 0.82em;
+  line-height: 1;
+}
+.p-opt.on .p-mark,
+.p-ex .p-mark.on {
+  background: #111;
+  color: #fff;
+}
+.p-opt.on .p-opt-t {
+  font-weight: 700;
+}
+.p-opts.pics {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.p-opt img {
+  width: calc(100% - 1.8rem);
+  max-width: 15rem;
+  height: auto;
+  border: 1px solid #999;
+}
+.p-listen .listen {
+  padding: 0.3rem 0.5rem;
+  gap: 0.5rem;
+  border-width: 1px;
+}
+.p-listen .listen-btn {
+  min-height: 2.4rem;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.9rem;
+}
+.p-listen.on .listen {
+  border-color: var(--seal);
+  box-shadow: 0 0 0 2px var(--seal-soft);
+}
+.run-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+}
+.run-bar .desc {
+  flex-basis: 100%;
+}
+.run-now {
+  font-weight: 700;
+  color: var(--seal);
+}
+.paper-tools > * + *,
+.paper-page > * + * {
+  margin-top: 1rem;
+}
+.paper-chk {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.paper-chk input {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: none;
+}
+a.seg-btn {
+  text-align: center;
+  text-decoration: none;
+}
+.p-cover {
+  text-align: center;
+}
+.p-cover > * + * {
+  margin-top: 1.2rem;
+}
+.p-cover h2 {
+  font-size: 2.6rem;
+  letter-spacing: 0.04em;
+}
+.p-cover-t {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.p-cover table {
+  margin-inline: auto;
+  border-collapse: collapse;
+}
+.p-cover th,
+.p-cover td {
+  padding: 0.35rem 1.2rem;
+  border: 1px solid #111;
+}
+.p-cover-r {
+  list-style: decimal;
+  text-align: left;
+  padding: 0.9rem 1rem 0.9rem 2.2rem;
+  border: 1px solid #111;
+}
+.p-cover-n {
+  font-size: 0.82rem;
+}
+.p-name i {
+  display: inline-block;
+  width: 7rem;
+  border-bottom: 1px solid #111;
+}
+.p-omr > * + *,
+.p-key > * + * {
+  margin-top: 0.8rem;
+}
+.p-omr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr));
+  gap: 0.25rem 1rem;
+  margin-top: 0.4rem;
+}
+.p-omr-row {
+  display: grid;
+  grid-template-columns: 1.9em repeat(4, 1fr);
+  align-items: center;
+}
+.p-key-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.2rem 0.4rem;
+  margin-top: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.p-key-grid small {
+  color: #555;
+}
+.p-exp {
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
+}
+.p-line + .p-inst {
+  margin-top: 1.6rem;
+}
+.p-line {
+  margin-top: 1rem;
+}
+.p-line p {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+.p-line i {
+  flex: 1;
+  border-bottom: 1px solid #111;
+}
+.ms {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-top: 1px solid #888;
+}
+.ms-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(25, 1fr);
+  border-left: 1px solid #888;
+}
+.ms-row i {
+  aspect-ratio: 1;
+  border-right: 1px solid #bbb;
+  border-bottom: 1px solid #888;
+}
+.ms-row span {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 0.55rem;
+  color: #777;
+}
+@media (min-width: 620px) {
+  .sheet-paper {
+    padding: 2rem 2.2rem 2.4rem;
+  }
+  .p-opts.mid,
+  .p-ex-opts.mid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .p-item {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 15mm 14mm 16mm;
+  @bottom-center {
+    content: counter(page);
+    font-size: 9pt;
+  }
+}
+@media print {
+  html {
+    font-size: 10.5pt;
+  }
+  body {
+    background: #fff;
+  }
+  .nav,
+  .no-print,
+  .toast,
+  .p-say,
+  .w-src {
+    display: none !important;
+  }
+  .shell,
+  .main,
+  .page {
+    display: block;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .paper-page > * + * {
+    margin-top: 0;
+  }
+  .sheet-paper {
+    padding: 0;
+    border: 0;
+    break-after: page;
+  }
+  .paper-page > :last-child .sheet-paper {
+    break-after: auto;
+  }
+  .p-item,
+  .p-ex,
+  .p-block > .passage,
+  .p-omr-row,
+  .ms-row,
+  .p-exp > p,
+  .w-chart {
+    break-inside: avoid;
+  }
+  .p-inst,
+  .p-ex,
+  .p-block > .passage {
+    break-after: avoid;
+  }
+  .p-opts.mid,
+  .p-ex-opts.mid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .p-opt {
+    padding: 0.2rem 0;
+  }
+  .p-opts.pics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .p-cover {
+    padding-top: 30mm;
+  }
+  .sheet-paper * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+/* 시험지 안의 듣기 단추는 한 줄로 작게. 폰에서는 단추가 넷이라 답안지 그림을 뺀다. */
+.p-listen .who {
+  display: none;
+}
+@media (max-width: 619px) {
+  .sheet-btn .ic {
+    display: none;
+  }
+  .exam-actions .btn {
+    white-space: nowrap;
+    padding-inline: 0.2rem;
+  }
+}

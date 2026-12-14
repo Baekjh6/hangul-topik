@@ -6,6 +6,7 @@ import * as tts from '../tts.js';
 import { D, getUnit, isListening, picsOf, blueprintOf } from '../data.js';
 import { questionHead, passageEl, optionsEl, explainEl, listenEl, recordAnswer, pageHead } from '../components.js';
 import { buildExam, grade } from '../exam.js';
+import { paperSection, listenRunner } from '../paper.js';
 import { rerender } from '../bus.js';
 import { examPlan, examHref, topikHome } from './topik.js';
 
@@ -87,6 +88,8 @@ export function examView(which) {
   const items = flat(a);
   let idx = Math.min(Math.max(0, a.idx || 0), items.length - 1);
   let ended = false;
+  let paper = null; // 시험지 모양일 때 지금 펼친 영역 { sec, byQid, holders, runner }
+  const asPaper = () => store.get().settings.examLook !== 'one';
 
   const timerEl = h('span', { class: 'timer', role: 'timer' });
   const secEl = h('span', { class: 'exam-sec' });
@@ -104,20 +107,134 @@ export function examView(which) {
     a.answers[qid] = n;
     store.save();
     paintOmr();
-    paintQuestion(false);
+    if (paper) paper.byQid.get(qid)?.paint(n);
+    else paintQuestion(false);
   }
   function go(i) {
     if (i < 0 || i >= items.length) return;
     idx = i;
     a.idx = i;
     store.save();
-    tts.stop();
     root.classList.remove('sheet-open');
+    if (paper && paper.sec === items[i].sec) {
+      // 같은 시험지 안에서는 듣기를 끊지 않고 그 번호로 옮겨 간다.
+      paper.byQid.get(items[i].qid).scrollIntoView({ block: 'start' });
+      paintOmr();
+      return;
+    }
+    if (paper) paper.runner.stop();
+    tts.stop();
     paintQuestion(true);
     paintOmr();
   }
 
+  // 시험지 모양: 지금 영역의 문제를 한 장에 이어서 보여 준다.
+  function paintPaper(scroll) {
+    const sec = a.sections.find((s) => s.id === items[idx].sec);
+    const holders = new Map();
+    const left = (uid) => LISTEN_LIMIT - (a.plays[uid] || 0);
+    const fresh = (uid) => {
+      const box = holders.get(uid);
+      if (!box) return;
+      clear(box);
+      box.append(
+        listenEl(getUnit(uid), {
+          limit: LISTEN_LIMIT,
+          used: a.plays[uid] || 0,
+          onPlay: (c) => {
+            a.plays[uid] = c;
+            store.save();
+            runner.stop();
+            for (const k of holders.keys()) if (k !== uid) fresh(k);
+          },
+        }),
+      );
+    };
+    const runBtn = h('button', { class: 'btn primary', type: 'button', onclick: () => (runner.on ? runner.stop() : (holders.forEach((_, k) => fresh(k)), runner.start())) });
+    const runInfo = h('span', { class: 'run-now', 'aria-live': 'polite' });
+    const paintRun = (now) => {
+      clear(runBtn);
+      add(runBtn, now ? null : icon('play'), h('span', null, ko(now ? 'paper.pause' : 'paper.run')));
+      runInfo.textContent = now ? ko('paper.now', { n: now.no }) : '';
+    };
+    const runner = listenRunner(sec.items, {
+      left,
+      onPlay: (uid) => {
+        a.plays[uid] = (a.plays[uid] || 0) + 1;
+        store.save();
+        fresh(uid);
+      },
+      onState: (now) => {
+        paintRun(now);
+        main.querySelectorAll('.p-listen.on').forEach((x) => x.classList.remove('on'));
+        if (!now) return;
+        holders.get(now.unitId)?.classList.add('on');
+        const i = items.findIndex((x) => x.unitId === now.unitId);
+        if (i !== idx && items[idx].unitId !== now.unitId) {
+          idx = i;
+          a.idx = i;
+          paintOmr();
+          paper.byQid.get(items[i].qid).scrollIntoView({ block: 'center' });
+        }
+      },
+    });
+    const made = paperSection(bp.title, sec, {
+      answers: a.answers,
+      onChoose: (qid, n) => {
+        if (ended) return;
+        idx = items.findIndex((x) => x.qid === qid);
+        a.idx = idx;
+        setAnswer(qid, n);
+      },
+      listen: (unit) => {
+        if (!isListening(unit)) return null;
+        const box = h('div', { class: 'p-listen' });
+        holders.set(unit.id, box);
+        fresh(unit.id);
+        return box;
+      },
+    });
+    paper = { sec: sec.id, byQid: made.byQid, runner };
+    secEl.textContent = ko('topik.' + sec.id);
+    const at = a.sections.indexOf(sec);
+    const jump = (s) => h('button', { class: 'btn', type: 'button', onclick: () => go(items.findIndex((x) => x.sec === s.id)) }, ko('paper.sec', { s: ko('topik.' + s.id) }));
+    paintRun(null);
+    clear(main);
+    add(
+      main,
+      runner.has ? h('div', { class: 'run-bar' }, runBtn, runInfo, h('p', { class: 'desc' }, bi('paper.run.d'))) : null,
+      made.el,
+      h(
+        'div',
+        { class: 'exam-nav' },
+        a.sections[at - 1] ? jump(a.sections[at - 1]) : null,
+        a.sections[at + 1] ? jump(a.sections[at + 1]) : h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, ko('exam.submit')),
+      ),
+    );
+    if (scroll) {
+      if (items[idx].qid === sec.items[0].qid) window.scrollTo(0, 0);
+      else requestAnimationFrame(() => made.byQid.get(items[idx].qid).scrollIntoView({ block: 'start' }));
+    }
+  }
+
+  function changeLook() {
+    const next = asPaper() ? 'one' : 'paper';
+    store.update((s) => {
+      s.settings.examLook = next;
+    });
+    if (paper) paper.runner.stop();
+    tts.stop();
+    paintLook();
+    paintQuestion(true);
+  }
+  function paintLook() {
+    lookBtn.textContent = ko(asPaper() ? 'paper.one' : 'paper.view');
+    main.classList.toggle('as-paper', asPaper());
+  }
+
   function paintQuestion(scroll) {
+    paper = null;
+    if (asPaper()) return paintPaper(scroll);
     const it = items[idx];
     const unit = getUnit(it.unitId);
     const q = unit.questions[it.qi];
@@ -214,6 +331,7 @@ export function examView(which) {
     if (ended) return;
     ended = true;
     clearInterval(timer);
+    if (paper) paper.runner.stop();
     tts.stop();
     closeDialogs();
     const res = grade(a, a.answers, getUnit, bp);
@@ -269,6 +387,7 @@ export function examView(which) {
     if (!ok) return;
     ended = true;
     clearInterval(timer);
+    if (paper) paper.runner.stop();
     tts.stop();
     store.update((s) => {
       s.active = null;
@@ -283,6 +402,7 @@ export function examView(which) {
     if (remain <= 0) finish(true);
   }
 
+  const lookBtn = h('button', { class: 'btn', type: 'button', onclick: changeLook });
   const root = h(
     'div',
     { class: 'exam' },
@@ -291,12 +411,13 @@ export function examView(which) {
       { class: 'exam-bar' },
       h('div', { class: 'exam-title' }, h('b', null, bp.title), secEl, a.mode === 'mini' ? h('span', { class: 'tag seal' }, ko('topik.mini')) : null),
       h('div', { class: 'exam-time' }, icon('clock'), timerEl),
-      h('div', { class: 'exam-actions' }, sheetBtn, h('button', { class: 'btn', type: 'button', onclick: quit }, ko('exam.quit')), h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, ko('exam.submit'))),
+      h('div', { class: 'exam-actions' }, sheetBtn, lookBtn, h('button', { class: 'btn', type: 'button', onclick: quit }, ko('exam.quit')), h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, ko('exam.submit'))),
     ),
     h('div', { class: 'exam-body' }, main, omr),
   );
 
-  paintQuestion(false);
+  paintLook();
+  paintQuestion(idx > 0 && asPaper());
   paintOmr();
   // 이어서 풀 때: 화면에 붙은 뒤에 답안지를 지금 번호 자리로 맞춘다.
   requestAnimationFrame(paintOmr);
@@ -322,6 +443,7 @@ export function examView(which) {
     },
     cleanup: () => {
       clearInterval(timer);
+      if (paper) paper.runner.stop();
       tts.stop();
       closeDialogs();
     },
