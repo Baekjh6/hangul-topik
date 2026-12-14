@@ -39,7 +39,8 @@ function exampleEl(type) {
 function itemEl(it, unit, { pts, answers, onChoose, listen, set }) {
   const q = unit.questions[it.qi];
   const pics = picsOf(unit);
-  const lines = q.q ? q.q.split('\n') : [];
+  // 덩어리 지시문과 똑같은 첫 줄은 되풀이하지 않는다(문장 넣기).
+  const lines = q.q ? q.q.split('\n').filter((l, i) => i || set || l !== typeInfo(unit.type).inst.ko) : [];
   const point = pts ? h('span', { class: 'p-pts' }, `(${it.pts}점)`) : null;
   // 물음 없이 글만 있는 문제는 배점을 글 끝에 붙인다.
   const passage = set ? null : passageEl(unit);

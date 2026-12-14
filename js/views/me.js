@@ -79,7 +79,7 @@ function wordsTab() {
 }
 
 // 오답 한 줄 요약: 물음의 첫 줄(없으면 지문이나 대본의 앞부분). 문화 읽을거리는 물음이 글마다 같아서 글 제목을 앞에 붙인다.
-const summaryOf = (unit, q) => (unit.label ? unit.label + ': ' : '') + (q.q || unit.passage || (unit.script && unit.script[0].t) || '').split('\n')[0].slice(0, 28);
+const summaryOf = (unit, q) => (unit.label ? unit.label + ': ' : '') + (q.q || (unit.passage || '').replace(/_/g, '') || (unit.script && unit.script[0].t) || '').split('\n')[0].slice(0, 28);
 
 function wrongTab() {
   const st = store.get();

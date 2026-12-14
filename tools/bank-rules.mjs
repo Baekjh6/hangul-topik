@@ -58,7 +58,7 @@ export function unitProblems(u, blueprint) {
     const w = `물음${i + 1}`;
     if (typeof q.q !== 'string') bad(w + ': q가 글자가 아님');
     if (qs.length > 1 && !(q.q || '').trim()) bad(w + ': 두 물음 유형은 q가 있어야 함');
-    if (qs.length === 1 && !['R8', 'K2'].includes(u.type) && (q.q || '').trim()) bad(w + ': 한 물음 유형은 q를 비워 둠');
+    if (qs.length === 1 && !['R8', 'H9', 'K2'].includes(u.type) && (q.q || '').trim()) bad(w + ': 한 물음 유형은 q를 비워 둠');
     const o = q.options;
     if (!Array.isArray(o) || o.length !== 4 || o.some((x) => typeof x !== 'string' || !x.trim())) bad(w + ': 보기는 글자 4개');
     else if (new Set(o.map((x) => x.trim())).size !== 4) bad(w + ': 보기가 겹침');
@@ -111,12 +111,18 @@ export function unitProblems(u, blueprint) {
       return out;
     }
     if (typeof u.box !== 'boolean') bad('box는 true/false');
-    if (['R2', 'H1'].includes(u.type) && count(p, '(     )') !== 1) bad('빈칸 "(     )"(공백 5칸)이 꼭 하나');
+    if (['R2', 'H1', 'H10'].includes(u.type) && count(p, '(     )') !== 1) bad('빈칸 "(     )"(공백 5칸)이 꼭 하나');
     if (['R3', 'R9'].includes(u.type) && u.box !== true) bad('안내문·편지 유형은 box: true');
     if (u.type === 'R3' && p.split('\n').filter((x) => x.trim()).length < 4) bad('안내문은 네 줄 이상');
     if (['R6', 'R10', 'H5'].includes(u.type)) {
       if (count(p, '( ㉠ )') !== 1) bad('빈칸 "( ㉠ )"이 꼭 하나');
       if (qs[0] && qs[0].q !== BLANK_Q) bad(`첫 물음은 "${BLANK_Q}"`);
+    }
+    if ((u.type === 'H6') !== /_/.test(p) || (u.type === 'H6' && !/^[^_]*_[^_]+_[^_]*$/.test(p))) bad('밑줄(_…_)은 H6에 꼭 하나');
+    if (['H7', 'H8'].includes(u.type) && u.box !== true) bad('안내문·기사 제목 유형은 box: true');
+    if (u.type === 'H11') {
+      if (count(p, '( ㉠ )') !== 1) bad('빈칸 "( ㉠ )"이 꼭 하나');
+      if (qs.filter((q) => q.q === BLANK_Q).length !== 1) bad(`물음 하나는 "${BLANK_Q}"`);
     }
     if (['R7', 'H3'].includes(u.type)) {
       const lines = p.split('\n');
@@ -127,7 +133,7 @@ export function unitProblems(u, blueprint) {
           if (!/^\([가-라]\)-\([가-라]\)-\([가-라]\)-\([가-라]\)$/.test(o) || new Set(got).size !== 4) bad('보기는 "(다)-(라)-(가)-(나)" 모양: ' + o);
         }
     }
-    if (u.type === 'R8') {
+    if (['R8', 'H9'].includes(u.type)) {
       let at = -1;
       for (const mk of MARKS) {
         const i = p.indexOf(`( ${mk} )`);

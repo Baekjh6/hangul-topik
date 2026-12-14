@@ -2570,3 +2570,11 @@ a.seg-btn {
     padding-inline: 0.2rem;
   }
 }
+/* 안내문·신문 제목 문제: 실제 시험처럼 상자 가운데에 굵게 */
+.passage.poster {
+  text-align: center;
+  font-weight: 700;
+}
+.passage u {
+  text-underline-offset: 0.25em;
+}

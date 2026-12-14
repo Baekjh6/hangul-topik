@@ -84,7 +84,9 @@ const MARK = ['①', '②', '③', '④'];
 
 export function passageEl(unit) {
   if (!unit.passage) return null;
-  return h('div', { class: 'passage' + (unit.box ? ' box' : '') }, unit.passage);
+  // 빈칸 괄호는 줄 끝에서 갈라지지 않게 하고, _밑줄_ : 실제 시험의 "밑줄 친 부분"
+  const parts = unit.passage.replace(/\(( +|\s[㉠-㉣]\s)\)/g, (m) => m.replace(/ /g, '\u00a0')).split(/_([^_]+)_/);
+  return h('div', { class: 'passage' + (unit.box ? ' box' : '') + (['H7', 'H8'].includes(unit.type) ? ' poster' : '') }, parts.map((t, i) => (i % 2 ? h('u', null, t) : t)));
 }
 
 const WHO = { M: '남자', F: '여자', N: '안내' };
