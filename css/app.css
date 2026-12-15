@@ -2591,3 +2591,35 @@ a.seg-btn {
 .sheet-paper .passage-chart .w-src {
   display: none;
 }
+/* 그래프 보기(듣기 3번) */
+.mini-chart {
+  background: #fff;
+  border: 1px solid #999;
+}
+.mini-chart svg {
+  display: block;
+  width: 100%;
+}
+.opt.pic .mini-chart {
+  padding-top: 1.7rem;
+  border: 0;
+}
+.p-opt .mini-chart {
+  flex: 1;
+  min-width: 0;
+  max-width: 15rem;
+}
+/* 시험지의 그림 보기: 번호를 위에 두어 그림을 크게 보인다 */
+.p-opts.pics .p-opt {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+.p-opts.pics .p-mark {
+  align-self: flex-start;
+}
+.p-opts.pics img,
+.p-opts.pics .mini-chart {
+  flex: none;
+  width: 100%;
+}

@@ -3,7 +3,7 @@ import { h } from './ui.js';
 import * as tts from './tts.js';
 import { getUnit, isListening, picsOf, typeInfo } from './data.js';
 import { paperBlocks } from './exam.js';
-import { passageEl } from './components.js';
+import { passageEl, picEl } from './components.js';
 
 const MARK = ['①', '②', '③', '④'];
 const roman = (title) => title.replace(/\bII\b/, 'Ⅱ').replace(/\bI\b/, 'Ⅰ');
@@ -52,7 +52,7 @@ function itemEl(it, unit, { pts, answers, onChoose, listen, set }) {
     q.options.map((text, i) => {
       const inner = [
         h('span', { class: 'p-mark' }, String(i + 1)),
-        pics ? h('img', { src: pics[i], alt: `그림 ${MARK[i]}`, width: 640, height: 640, decoding: 'async' }) : h('span', { class: 'p-opt-t' }, text),
+        pics ? picEl(pics[i], `그림 ${MARK[i]}`) : h('span', { class: 'p-opt-t' }, text),
       ];
       return onChoose
         ? h('button', { type: 'button', class: 'p-opt', 'aria-pressed': 'false', onclick: () => onChoose(it.qid, i + 1) }, inner)

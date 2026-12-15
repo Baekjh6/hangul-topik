@@ -21,6 +21,7 @@ function unitText(u) {
     out.push('    "script": [');
     u.script.forEach((l, i) => out.push(`      {"s": ${J(l.s)}, "t": ${J(l.t)}}${i < u.script.length - 1 ? ',' : ''}`));
     out.push('    ],');
+    if (u.charts) out.push('    "charts": [', u.charts.map((c) => '      ' + J(c)).join(',\n'), '    ],');
   } else {
     out.push(`    "passage": ${J(u.passage)},`, `    "box": ${J(u.box)},`);
     if (u.chart) out.push(`    "chart": ${J(u.chart)},`);

@@ -1,7 +1,7 @@
 {
   "id": "topik2",
   "title": "TOPIK II",
-  "source": "실제 TOPIK II 지필시험의 듣기·읽기 문항 수(각 50문항), 시간(듣기 60분, 읽기 70분), 배점(문항당 2점, 영역당 100점)에 맞춘 앱의 연습 구성. 쓰기(100점)는 없어서 급수는 내지 않는다. 유형의 번호 배치는 실제 시험을 따르되(읽기 5~18번은 공개 자료로 확인, 나머지는 확인 안 됨), 듣기 1~3번 그림·도표와 읽기 9번 안내문은 앱에 없어서 같은 자리의 다른 유형으로 낸다.",
+  "source": "실제 TOPIK II 지필시험의 듣기·읽기 문항 수(각 50문항), 시간(듣기 60분, 읽기 70분), 배점(문항당 2점, 영역당 100점)에 맞춘 앱의 연습 구성. 쓰기(100점)는 없어서 급수는 내지 않는다. 유형의 번호 배치는 실제 시험을 따르되(읽기 5~18번은 공개 자료로 확인, 나머지는 확인 안 됨), 읽기 9번 안내문은 앱에 없어서 같은 자리의 다른 유형으로 낸다.",
   "totalPoints": 200,
   "grades": [],
   "sections": [
@@ -10,15 +10,19 @@
       "minutes": 60,
       "points": 100,
       "groups": [
-        { "type": "K1", "from": 1, "to": 8, "points": [2], "perUnit": 1 },
+        { "type": "K6", "from": 1, "to": 2, "points": [2], "perUnit": 1, "image": true, "fallback": "K1" },
+        { "type": "K7", "from": 3, "to": 3, "points": [2], "perUnit": 1 },
+        { "type": "K1", "from": 4, "to": 8, "points": [2], "perUnit": 1 },
         { "type": "K2", "from": 9, "to": 12, "points": [2], "perUnit": 1 },
         { "type": "K3", "from": 13, "to": 16, "points": [2], "perUnit": 1 },
         { "type": "K4", "from": 17, "to": 20, "points": [2], "perUnit": 1 },
         { "type": "K5", "from": 21, "to": 50, "points": [2], "perUnit": 2 }
       ],
       "mini": [
-        { "types": ["K1"], "units": 3 },
-        { "types": ["K2"], "units": 3 },
+        { "types": ["K6"], "units": 1 },
+        { "types": ["K7"], "units": 1 },
+        { "types": ["K1"], "units": 2 },
+        { "types": ["K2"], "units": 2 },
         { "types": ["K3"], "units": 3 },
         { "types": ["K4"], "units": 2 },
         { "types": ["K5"], "units": 2 }

@@ -2,7 +2,7 @@
 // 어긴 것을 글로 돌려준다. 자동 검사(tests/)와 tools/check-batch.mjs가 같이 쓴다.
 
 export const LANGS = ['ko', 'vi', 'th', 'my', 'lo', 'en'];
-const KEYS = ['id', 'type', 'script', 'passage', 'box', 'chart', 'questions', 'vocab'];
+const KEYS = ['id', 'type', 'script', 'passage', 'box', 'chart', 'charts', 'questions', 'vocab'];
 const MARKS = ['㉠', '㉡', '㉢', '㉣'];
 const SEQ = ['가', '나', '다', '라'];
 
@@ -102,6 +102,11 @@ export function unitProblems(u, blueprint) {
     if (['K2', 'K4'].includes(u.type) && !(n === 4 && speakersAlternate(s))) bad('대본은 네 줄 (M과 F가 번갈아)');
     if (u.type === 'K3' && !(n === 4 && (speakersAlternate(s) || s.every((l) => l.s === 'N')))) bad('대본은 네 줄 (M과 F가 번갈아, 또는 모두 N)');
     if (u.type === 'K5' && !(n === 6 && speakersAlternate(s))) bad('대본은 여섯 줄 (M과 F가 번갈아)');
+    // K6 그림(보기 글은 그림 설명, 그림 파일은 img/topik/), K7 그래프 보기 네 개(charts)
+    if (u.type === 'K6' && !(n === 3 && speakersAlternate(s))) bad('대본은 세 줄 (M과 F가 번갈아)');
+    if (u.type === 'K7' && !(n >= 3 && n <= 5 && s.every((l) => l.s === s[0].s))) bad('대본은 한 사람이 말하는 3~5줄');
+    if ((u.type === 'K7') !== !!u.charts) bad('그래프 보기(charts)는 K7에만, 꼭 있어야 함');
+    if (u.charts && !(u.charts.length === 4 && u.charts.every((c) => ['line', 'bar'].includes(c.kind) && c.title && c.labels.length >= 3 && c.values.length === c.labels.length && c.values.every((v) => v >= 0 && v <= 100) && (c.kind === 'line' || (c.unit && c.values.reduce((a, b) => a + b, 0) === 100))))) bad('그래프 보기 형식 (막대의 합은 100)');
     if (u.type === 'K2' && !/^(여자|남자)가 이어서 할 행동으로 가장 알맞은 것을 고르십시오\.$/.test((qs[0] || {}).q || '')) bad('물음은 "여자가(남자가) 이어서 할 행동으로 가장 알맞은 것을 고르십시오."');
   } else {
     if ('script' in u) bad('읽기에는 script를 쓰지 않음');

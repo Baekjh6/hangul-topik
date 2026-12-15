@@ -1,5 +1,5 @@
 // 여러 화면에서 같이 쓰는 부품: 한글+번역 줄, 듣기 버튼, 문제 보기, 해설.
-import { chartEl } from './chart.js';
+import { chartEl, miniChartEl } from './chart.js';
 import { h, icon, toast } from './ui.js';
 import { pick, getLang, ko, sub, bi } from './i18n.js';
 import { fill, fillParts } from './personalize.js';
@@ -146,6 +146,11 @@ export function listenEl(unit, { limit = Infinity, used = 0, onPlay } = {}) {
   return el;
 }
 
+// 그림 보기 하나: 그림 주소면 그림, 자료면 작은 그래프
+export function picEl(p, label) {
+  return typeof p === 'string' ? h('img', { src: p, alt: label, width: 640, height: 640, decoding: 'async' }) : miniChartEl(p, label);
+}
+
 // pics: 그림 보기의 그림 주소 네 개(그림 유형). 그때 보기 글은 그림 설명이라 정답을 본 뒤에만 그림 아래에 보인다
 // (풀기 전에 보이면 듣지 않고 글로 풀 수 있다).
 export function optionsEl(q, { chosen, reveal, onChoose, pics }) {
@@ -164,7 +169,7 @@ export function optionsEl(q, { chosen, reveal, onChoose, pics }) {
         'button',
         { type: 'button', class: cls, disabled: reveal ? true : null, 'aria-pressed': chosen === n ? 'true' : 'false', onclick: () => onChoose && onChoose(n) },
         h('span', { class: 'opt-mark' }, MARK[i]),
-        pics ? h('img', { src: pics[i], alt: reveal ? text : `그림 ${MARK[i]}`, width: 640, height: 640, decoding: 'async' }) : null,
+        pics ? picEl(pics[i], reveal ? text : `그림 ${MARK[i]}`) : null,
         !pics || reveal ? h('span', { class: 'opt-text' }, text) : null,
       );
     }),

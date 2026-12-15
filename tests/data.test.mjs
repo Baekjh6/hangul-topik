@@ -328,8 +328,8 @@ test('중급 단원 모양: 읽기 글과 읽기 문제(tools/lesson-rules.mjs S
 
 test('그림 유형 문제: 보기 그림 네 장이 있고, 쓰지 않는 그림 파일은 없다', () => {
   const bp = json('data/topik/blueprint.json');
-  const imageTypes = bp.sections.flatMap((s) => s.groups).filter((g) => g.image).map((g) => g.type);
-  const units = json('data/topik/topik1-listening.json').filter((u) => imageTypes.includes(u.type));
+  const imageTypes = [...bp.sections.flatMap((s) => s.groups), ...bp.topik2listening.groups].filter((g) => g.image).map((g) => g.type);
+  const units = [...json('data/topik/topik1-listening.json'), ...json('data/topik/topik2-listening.json')].filter((u) => imageTypes.includes(u.type));
   const want = units.flatMap((u) => [1, 2, 3, 4].map((n) => `img/topik/${u.id}-${n}.webp`));
   const have = walk('img/topik');
   for (const f of want) assert.ok(have.includes(f), '그림이 없음: ' + f);

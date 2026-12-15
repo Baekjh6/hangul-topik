@@ -77,3 +77,29 @@ export function chartEl(c) {
     h('p', { class: 'w-src' }, bi('write.chartSrc')),
   );
 }
+
+// 그래프 보기(듣기 3번): 작은 칸 네 개에 들어가므로 글자를 크게 하고, 꺾은선에는 숫자를 적지 않는다.
+export function miniChartEl(c, label) {
+  const W = 220;
+  const H = 190;
+  const t = (x, y, s, o = '') => `<text x="${x}" y="${y}" font-size="15" ${o}>${esc(s)}</text>`;
+  let g = t(W / 2, 20, c.title, 'text-anchor="middle" font-weight="700"');
+  if (c.kind === 'line') {
+    const x = (i) => 34 + ((W - 68) / (c.labels.length - 1)) * i;
+    const y = (v) => 158 - v * 1.2;
+    g += `<path d="M14,40 V162 H${W - 10}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+    g += `<polyline points="${c.values.map((v, i) => x(i) + ',' + y(v)).join(' ')}" fill="none" stroke="#000" stroke-width="3"/>`;
+    g += c.values.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5"/>` + t(x(i), 181, c.labels[i], 'text-anchor="middle"')).join('');
+  } else {
+    const max = Math.max(...c.values);
+    const row = 154 / c.labels.length;
+    c.labels.forEach((l, i) => {
+      const y = 46 + row * i;
+      const w = (150 * c.values[i]) / max;
+      g += t(10, y, l) + `<rect x="10" y="${y + 6}" width="${w}" height="16" fill="#777"/>` + t(16 + w, y + 20, c.values[i] + c.unit, 'font-weight="700"');
+    });
+  }
+  const box = h('div', { class: 'mini-chart' });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}</svg>`;
+  return box;
+}

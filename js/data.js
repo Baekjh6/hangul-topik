@@ -150,7 +150,10 @@ export function isListening(unit) {
 // 그림은 img/topik/<묶음 id>-1.webp ~ -4.webp 이고, 보기 순서와 같다.
 export function picsOf(unit) {
   if (!unit || !D.blueprint) return null;
-  const image = D.blueprint.sections.some((s) => s.groups.some((g) => g.type === unit.type && g.image));
+  // 그래프 보기(charts)는 파일이 아니라 자료로 그린다.
+  if (unit.charts) return unit.charts;
+  const groups = [...D.blueprint.sections.flatMap((s) => s.groups), ...D.blueprint.topik2listening.groups];
+  const image = groups.some((g) => g.type === unit.type && g.image);
   return image ? [1, 2, 3, 4].map((n) => `img/topik/${unit.id}-${n}.webp`) : null;
 }
 
