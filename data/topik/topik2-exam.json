@@ -48,7 +48,8 @@
         { "type": "H4", "from": 35, "to": 38, "points": [2], "perUnit": 1 },
         { "type": "H9", "from": 39, "to": 41, "points": [2], "perUnit": 1 },
         { "type": "H12", "from": 42, "to": 43, "points": [2], "perUnit": 2 },
-        { "type": "H5", "from": 44, "to": 47, "points": [2], "perUnit": 2 },
+        { "type": "H15", "from": 44, "to": 45, "points": [2], "perUnit": 2 },
+        { "type": "H16", "from": 46, "to": 47, "points": [2], "perUnit": 2 },
         { "type": "H11", "from": 48, "to": 50, "points": [2], "perUnit": 3 }
       ],
       "mini": [

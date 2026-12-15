@@ -119,7 +119,7 @@ export function unitProblems(u, blueprint) {
     if (['R2', 'H1', 'H10'].includes(u.type) && count(p, '(     )') !== 1) bad('빈칸 "(     )"(공백 5칸)이 꼭 하나');
     if (['R3', 'R9'].includes(u.type) && u.box !== true) bad('안내문·편지 유형은 box: true');
     if (u.type === 'R3' && p.split('\n').filter((x) => x.trim()).length < 4) bad('안내문은 네 줄 이상');
-    if (['R6', 'R10', 'H5'].includes(u.type)) {
+    if (['R6', 'R10', 'H5', 'H15'].includes(u.type)) {
       if (count(p, '( ㉠ )') !== 1) bad('빈칸 "( ㉠ )"이 꼭 하나');
       if (qs[0] && qs[0].q !== BLANK_Q) bad(`첫 물음은 "${BLANK_Q}"`);
     }
@@ -128,6 +128,8 @@ export function unitProblems(u, blueprint) {
     if ((u.type === 'H13') !== !!u.chart) bad('도표(chart)는 H13에만, 꼭 있어야 함');
     if (u.chart && !(u.chart.title && u.chart.unit && (u.chart.series || []).length && u.chart.series.every((s) => s.values.length === u.chart.labels.length))) bad('도표 형식');
     if (['H7', 'H8'].includes(u.type) && u.box !== true) bad('안내문·기사 제목 유형은 box: true');
+    // 읽기 44~47번: 앞 번호의 두 물음(H5)보다 길어야 한다
+    if (['H15', 'H16'].includes(u.type) && p.length < 320) bad(`지문이 짧음 (${p.length}자, 320자 이상)`);
     if (u.type === 'H11') {
       if (count(p, '( ㉠ )') !== 1) bad('빈칸 "( ㉠ )"이 꼭 하나');
       if (qs.filter((q) => q.q === BLANK_Q).length !== 1) bad(`물음 하나는 "${BLANK_Q}"`);
