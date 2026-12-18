@@ -74,6 +74,14 @@ function take(cands, n, rng, avoid, used) {
   return got;
 }
 
+// 같은 유형이라도 앞 번호에는 짧은 글(maxLen), 뒤 번호에는 긴 글(minLen)을 낸다.
+// 길이에 맞는 묶음이 자리 수보다 적으면 길이를 따지지 않는다.
+function fitLength(cands, g, used) {
+  if (!g || !(g.minLen || g.maxLen)) return cands;
+  const fit = cands.filter((u) => (u.passage || '').length >= (g.minLen || 0) && (u.passage || '').length <= (g.maxLen || Infinity));
+  return fit.filter((u) => !used.has(u.id)).length >= groupUnits(g) ? fit : cands;
+}
+
 // mode: 'full' = 실제 시험과 같은 구성, 'mini' = 구성표의 축소판
 // only: 볼 영역 id 목록(없으면 전체). avoid: 최근에 푼 묶음 id.
 export function buildExam({ blueprint, bank, mode = 'mini', rng = Math.random, avoid = new Set(), only = null }) {
@@ -101,7 +109,7 @@ export function buildExam({ blueprint, bank, mode = 'mini', rng = Math.random, a
     const items = [];
     const typeCount = {};
     for (const p of plan) {
-      const cands = p.types.flatMap((t) => pool[t] || []);
+      const cands = fitLength(p.types.flatMap((t) => pool[t] || []), p.group, used);
       const got = take(cands, p.units, rng, avoid, used);
       if (got.length < p.units) short = true;
       got.sort((x, y) => order[x.type] - order[y.type]);

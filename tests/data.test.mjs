@@ -396,6 +396,29 @@ test('TOPIK II 모의시험: 정식은 듣기·읽기 50문항씩 200점, 축소
   for (const k of ['topik2.mock.d', 'topik2.fullNote', 'topik2.miniNote']) assert.ok(ui[k], '화면 글자 없음: ' + k);
 });
 
+test('TOPIK II 모의시험: 세 번 연속으로 새 묶음만 나오고, 뒤 번호에는 긴 글이 나온다', async () => {
+  const { buildExam, rngFrom } = await import('../js/exam.js');
+  const bp = json('data/topik/topik2-exam.json');
+  const bank = [...json('data/topik/topik2-listening.json'), ...json('data/topik/topik2-reading.json')];
+  const units = new Map(bank.map((u) => [u.id, u]));
+  const seen = new Set();
+  for (let round = 1; round <= 3; round++) {
+    const exam = buildExam({ blueprint: bp, bank, mode: 'full', rng: rngFrom(round), avoid: new Set(seen) });
+    for (const sec of exam.sections) {
+      for (const id of new Set(sec.items.map((x) => x.unitId))) {
+        assert.ok(!seen.has(id), `${round}번째 시험에 이미 나온 묶음: ${id}`);
+        seen.add(id);
+      }
+      for (const g of bp.sections.find((s) => s.id === sec.id).groups)
+        for (const it of sec.items.slice(g.from - 1, g.to)) {
+          const n = (units.get(it.unitId).passage || '').length;
+          if (g.minLen) assert.ok(n >= g.minLen, `${it.no}번 글이 짧음: ${it.unitId}`);
+          if (g.maxLen) assert.ok(n <= g.maxLen, `${it.no}번 글이 김: ${it.unitId}`);
+        }
+    }
+  }
+});
+
 test('TOPIK II 쓰기 연습: 문제 형식, 모범 답안 길이와 말투, 화면 글자', async () => {
   const { charCount, chartMarkup, talkEndings } = await import('../js/views/write.js');
   assert.equal(charCount('가 나\n다'), 4, '띄어쓰기는 세고 줄바꿈은 세지 않음');
