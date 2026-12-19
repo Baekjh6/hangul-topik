@@ -16,7 +16,8 @@
         { "type": "K2", "from": 9, "to": 12, "points": [2], "perUnit": 1 },
         { "type": "K3", "from": 13, "to": 16, "points": [2], "perUnit": 1 },
         { "type": "K4", "from": 17, "to": 20, "points": [2], "perUnit": 1 },
-        { "type": "K5", "from": 21, "to": 50, "points": [2], "perUnit": 2 }
+        { "type": "K5", "from": 21, "to": 40, "points": [2], "perUnit": 2 },
+        { "type": "K8", "from": 41, "to": 50, "points": [2], "perUnit": 2 }
       ],
       "mini": [
         { "types": ["K6"], "units": 1 },

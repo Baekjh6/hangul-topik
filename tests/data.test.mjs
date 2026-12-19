@@ -411,6 +411,7 @@ test('TOPIK II 모의시험: 세 번 연속으로 새 묶음만 나오고, 뒤 �
       }
       for (const g of bp.sections.find((s) => s.id === sec.id).groups)
         for (const it of sec.items.slice(g.from - 1, g.to)) {
+          if (sec.id === 'listening' && it.no > 40) assert.equal(units.get(it.unitId).type, 'K8', `듣기 ${it.no}번은 강연`);
           const n = (units.get(it.unitId).passage || '').length;
           if (g.minLen) assert.ok(n >= g.minLen, `${it.no}번 글이 짧음: ${it.unitId}`);
           if (g.maxLen) assert.ok(n <= g.maxLen, `${it.no}번 글이 김: ${it.unitId}`);

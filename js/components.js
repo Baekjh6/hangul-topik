@@ -93,13 +93,19 @@ export function passageEl(unit) {
 }
 
 const WHO = { M: '남자', F: '여자', N: '안내' };
+// 같은 사람이 이어서 말하면(안내, 강연) 첫 줄에만 누가 말하는지 쓴다.
+const scriptLines = (unit) =>
+  unit.script.map((l, i, all) => {
+    const same = i > 0 && all[i - 1].s === l.s;
+    return h('p', { class: 'script-line' + (same ? ' same' : '') }, same ? null : h('b', null, WHO[l.s] || ''), ' ', l.t);
+  });
 export function scriptEl(unit) {
   if (!isListening(unit)) return null;
   return h(
     'div',
     { class: 'script' },
     h('p', { class: 'script-title' }, bi('result.script')),
-    unit.script.map((l) => h('p', { class: 'script-line' }, h('b', null, WHO[l.s] || ''), ' ', l.t)),
+    scriptLines(unit),
   );
 }
 
@@ -110,7 +116,7 @@ export function listenEl(unit, { limit = Infinity, used = 0, onPlay } = {}) {
       'div',
       { class: 'listen none' },
       h('p', { class: 'note' }, bi(ttsNoneKey())),
-      h('div', { class: 'script' }, unit.script.map((l) => h('p', { class: 'script-line' }, h('b', null, WHO[l.s] || ''), ' ', l.t))),
+      h('div', { class: 'script' }, scriptLines(unit)),
     );
   }
   let count = used;

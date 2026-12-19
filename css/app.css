@@ -1373,6 +1373,9 @@ mark.hl {
   font-weight: 800;
   color: var(--ink2);
 }
+.script-line.same {
+  margin-top: 0.6em;
+}
 .script-line b {
   font-size: 0.78rem;
   color: var(--indigo-d);

@@ -102,6 +102,8 @@ export function unitProblems(u, blueprint) {
     if (['K2', 'K4'].includes(u.type) && !(n === 4 && speakersAlternate(s))) bad('대본은 네 줄 (M과 F가 번갈아)');
     if (u.type === 'K3' && !(n === 4 && (speakersAlternate(s) || s.every((l) => l.s === 'N')))) bad('대본은 네 줄 (M과 F가 번갈아, 또는 모두 N)');
     if (u.type === 'K5' && !(n === 6 && speakersAlternate(s))) bad('대본은 여섯 줄 (M과 F가 번갈아)');
+    // K8 강연(듣기 41~50번): 한 사람이 길게 말한다
+    if (u.type === 'K8' && !(n >= 5 && n <= 8 && s.every((l) => l.s === s[0].s) && s.reduce((a, l) => a + l.t.length, 0) >= 300)) bad('강연은 한 사람이 말하는 5~8줄, 모두 300자 이상');
     // K6 그림(보기 글은 그림 설명, 그림 파일은 img/topik/), K7 그래프 보기 네 개(charts)
     if (u.type === 'K6' && !(n === 3 && speakersAlternate(s))) bad('대본은 세 줄 (M과 F가 번갈아)');
     if (u.type === 'K7' && !(n >= 3 && n <= 5 && s.every((l) => l.s === s[0].s))) bad('대본은 한 사람이 말하는 3~5줄');
